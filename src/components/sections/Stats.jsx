@@ -17,15 +17,15 @@ const stats = [
     description: "Integrated across product workflows",
   },
   {
-    value: "2",
+    value: "3",
     label: "Full-stack projects",
-    description: "Built from idea to deployment",
+    description: "Product ideas brought to life",
   },
 ];
 
 function Stats() {
   return (
-    <section className="relative border-y border-[#24272A] bg-[#08090A] px-5 sm:px-8 section-fade">
+    <section className="relative bg-[#eeeae1] px-5 sm:px-8">
       <div className="mx-auto max-w-6xl">
         <div className="grid grid-cols-2 lg:grid-cols-4">
           {stats.map((stat, index) => (
@@ -38,30 +38,23 @@ function Stats() {
                 duration: 0.5,
                 delay: index * 0.08,
               }}
-              whileHover={{
-                backgroundColor: "rgba(139, 92, 246, 0.04)",
-              }}
-              className={`group relative px-4 py-8 transition-colors duration-300 sm:px-6 sm:py-10 ${
-                index < stats.length - 1 ? "border-r border-[#24272A]" : ""
-              } ${index === 1 ? "max-lg:border-r-0" : ""} ${
-                index === 2 ? "max-lg:border-t border-[#24272A]" : ""
-              } ${index === 3 ? "max-lg:border-t border-[#24272A]" : ""}`}
+              className="group relative px-4 py-8 transition-colors duration-300 sm:px-6 sm:py-10"
             >
-              {/* Purple Hover Accent */}
-              <div className="absolute left-0 top-0 h-px w-0 bg-[#8B5CF6] transition-all duration-300 group-hover:w-full" />
+              {/* Accent line on hover */}
+              <div className="absolute left-0 top-0 h-px w-0 bg-[#b66043] transition-all duration-300 group-hover:w-full" />
 
               {/* Number */}
-              <p className="text-3xl font-semibold tracking-[-0.04em] text-white transition-colors duration-300 group-hover:text-[#A78BFA] sm:text-4xl">
+              <p className="font-serif text-3xl tracking-[-0.04em] text-[#292923] transition-colors duration-300 group-hover:text-[#b66043] sm:text-4xl">
                 {stat.value}
               </p>
 
               {/* Label */}
-              <p className="mt-2 text-sm font-medium text-[#C5C8CC] transition-colors duration-300 group-hover:text-white">
+              <p className="mt-2 text-sm font-medium text-[#4c4a43]">
                 {stat.label}
               </p>
 
               {/* Description */}
-              <p className="mt-1.5 text-xs leading-5 text-[#555B61] transition-colors duration-300 group-hover:text-[#777D84]">
+              <p className="mt-1.5 text-xs leading-5 text-[#77746c]">
                 {stat.description}
               </p>
             </motion.div>

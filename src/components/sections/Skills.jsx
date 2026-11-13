@@ -39,6 +39,10 @@ const categories = [
         name: "SCSS",
         description: "Structured and maintainable styling",
       },
+      {
+        name: "TypeScript",
+        description: "Typed frontend application development",
+      },
     ],
   },
   {
@@ -101,6 +105,14 @@ const categories = [
         name: "Unit Testing",
         description: "Testing application behavior with Vitest",
       },
+      {
+        name: "Playwright",
+        description: "Automated browser and end-to-end workflows",
+      },
+      {
+        name: "Vitest",
+        description: "Frontend unit testing",
+      },
     ],
   },
   {
@@ -119,6 +131,10 @@ const categories = [
       {
         name: "MySQL",
         description: "Relational data modeling and queries",
+      },
+      {
+        name: "Python",
+        description: "Scripting and application development",
       },
       {
         name: "REST APIs",
@@ -151,6 +167,18 @@ const categories = [
         name: "Prettier",
         description: "Consistent code formatting",
       },
+      {
+        name: "Docker & AWS",
+        description: "Containers and cloud infrastructure",
+      },
+      {
+        name: "CI/CD",
+        description: "Build and delivery workflows",
+      },
+      {
+        name: "Agile & Scrum",
+        description: "Collaborative product development",
+      },
     ],
   },
 ];
@@ -167,10 +195,10 @@ function Skills() {
   return (
     <section
       id="skills"
-      className="section-fade relative overflow-hidden bg-[#08090A] px-5 py-16 sm:px-8 lg:py-20"
+      className="relative overflow-hidden bg-[#f7f5ef] px-5 pt-10 pb-14 sm:px-8 lg:pt-12 lg:pb-16"
     >
       {/* Background Glow */}
-      <div className="pointer-events-none absolute right-[-250px] top-1/4 h-[500px] w-[500px] rounded-full bg-[#8B5CF6]/5 blur-[140px]" />
+      <div className="pointer-events-none absolute right-[-250px] top-1/4 h-[500px] w-[500px] rounded-full bg-[#b66043]/[0.025] blur-[140px]" />
 
       <div className="relative mx-auto max-w-6xl">
         {/* Header */}
@@ -181,18 +209,16 @@ function Skills() {
           transition={{ duration: 0.6 }}
           className="max-w-2xl"
         >
-          <p className="mb-3 text-xs font-medium tracking-[0.2em] text-[#8B5CF6]">
+          <p className="mb-3 text-xs font-medium tracking-[0.2em] text-[#b66043]">
             ENGINEERING
           </p>
 
-          <h2 className="text-4xl font-semibold tracking-[-0.04em] text-[#F5F5F5] sm:text-5xl">
-            Tools I use to build.
+          <h2 className="font-serif text-4xl font-normal tracking-[-0.04em] text-[#292923] sm:text-5xl">
+            My everyday toolkit.
           </h2>
 
-          <p className="mt-4 text-base leading-7 text-[#92979D]">
-            A practical toolkit shaped by building production applications,
-            solving performance problems, and working across the product
-            lifecycle.
+          <p className="mt-4 text-base leading-7 text-[#69675f]">
+            The technologies I reach for most, picked up through building products with real people and real constraints.
           </p>
         </motion.div>
 
@@ -210,8 +236,8 @@ function Skills() {
                   onClick={() => setActiveCategory(category.id)}
                   className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-medium transition-all duration-300 ${
                     isActive
-                      ? "border-[#8B5CF6]/40 bg-[#8B5CF6]/10 text-[#C4B5FD]"
-                      : "border-[#24272A] bg-[#0D0F11] text-[#6B7178] hover:border-[#8B5CF6]/20 hover:text-white"
+                      ? "border-[#b66043]/40 bg-[#b66043]/10 text-[#a6533a]"
+                      : "border-[#ded9ce] bg-[#f1eee6] text-[#79766d] hover:border-[#b66043]/20 hover:text-[#292923]"
                   }`}
                 >
                   <Icon size={14} />
@@ -229,31 +255,31 @@ function Skills() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}
-          className="mt-5 overflow-hidden rounded-3xl border border-[#24272A] bg-[#0D0F11]"
+          className="mt-5 overflow-hidden rounded-3xl bg-[#f1eee6]"
         >
           {/* Panel Header */}
-          <div className="flex items-center justify-between border-b border-[#24272A] px-6 py-5 sm:px-8">
+          <div className="flex items-center justify-between px-6 py-5 sm:px-8">
             <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#8B5CF6]/20 bg-[#8B5CF6]/5">
-                <ActiveIcon size={17} className="text-[#A78BFA]" />
+              <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#b66043]/20 bg-[#b66043]/5">
+                <ActiveIcon size={17} className="text-[#a6533a]" />
               </div>
 
               <div>
-                <p className="text-sm font-medium text-white">{active.label}</p>
+                <p className="text-sm font-medium text-[#292923]">{active.label}</p>
 
-                <p className="mt-0.5 text-[11px] text-[#555B61]">
+                <p className="mt-0.5 text-[11px] text-[#8a867b]">
                   {active.skills.length} capabilities
                 </p>
               </div>
             </div>
 
-            <span className="hidden text-[10px] uppercase tracking-[0.15em] text-[#555B61] sm:block">
+            <span className="hidden text-[10px] uppercase tracking-[0.15em] text-[#8a867b] sm:block">
               Selected toolkit
             </span>
           </div>
 
           {/* Skills Grid */}
-          <div className="grid gap-px bg-[#24272A] sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {active.skills.map((skill, index) => (
               <motion.div
                 key={skill.name}
@@ -263,25 +289,25 @@ function Skills() {
                   duration: 0.35,
                   delay: index * 0.05,
                 }}
-                className="group relative bg-[#0D0F11] p-6 transition-colors duration-300 hover:bg-[#111315]"
+                className="group relative rounded-xl bg-[#f7f5ef] p-6 transition-colors duration-300 hover:bg-[#ebe6dc]"
               >
                 {/* Number */}
-                <span className="text-[10px] text-[#3F4246]">
+                <span className="text-[10px] text-[#aaa497]">
                   {String(index + 1).padStart(2, "0")}
                 </span>
 
                 {/* Skill */}
-                <h3 className="mt-6 text-sm font-medium text-white">
+                <h3 className="mt-6 text-sm font-medium text-[#292923]">
                   {skill.name}
                 </h3>
 
                 {/* Description */}
-                <p className="mt-2 text-xs leading-5 text-[#62676D] transition-colors duration-300 group-hover:text-[#777D84]">
+                <p className="mt-2 text-xs leading-5 text-[#62676D] transition-colors duration-300 group-hover:text-[#77746c]">
                   {skill.description}
                 </p>
 
                 {/* Hover Accent */}
-                <div className="mt-5 h-px w-0 bg-[#8B5CF6] transition-all duration-300 group-hover:w-8" />
+                <div className="mt-5 h-px w-0 bg-[#b66043] transition-all duration-300 group-hover:w-8" />
               </motion.div>
             ))}
           </div>
@@ -293,10 +319,10 @@ function Skills() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-8 flex flex-col gap-4 rounded-2xl border border-[#24272A] bg-white/[0.015] p-6 sm:flex-row sm:items-center sm:justify-between sm:px-8"
+          className="mt-8 flex flex-col gap-4 rounded-2xl border border-[#ded9ce] bg-[#ece8df] p-6 sm:flex-row sm:items-center sm:justify-between sm:px-8"
         >
           <div>
-            <p className="text-sm font-medium text-white">
+            <p className="text-sm font-medium text-[#292923]">
               Always learning, always refining.
             </p>
 
@@ -308,7 +334,7 @@ function Skills() {
 
           <a
             href="#contact"
-            className="group flex shrink-0 items-center gap-2 text-xs font-medium text-[#A78BFA] transition-colors hover:text-white"
+            className="group flex shrink-0 items-center gap-2 text-xs font-medium text-[#a6533a] transition-colors hover:text-[#292923]"
           >
             Let&apos;s connect
             <ArrowUpRight

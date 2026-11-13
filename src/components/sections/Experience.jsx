@@ -15,7 +15,7 @@ const productAreas = [
     icon: Target,
     title: "Goals",
     description:
-      "Worked on goal creation and validation workflows, including AI-assisted experiences and automatic goal status updates.",
+      "Built NOVA AI workflows for goal creation and validation, with review and approval, editing, and direct creation of approved goals in the dashboard.",
   },
   {
     icon: Users,
@@ -48,7 +48,7 @@ const engineeringHighlights = [
     icon: BrainCircuit,
     title: "AI-assisted workflows",
     description:
-      "Worked on AI-powered product experiences including goal creation and validation workflows.",
+      "Integrated the AG-UI protocol for streamed NOVA AI responses and live updates as agents work through goal creation and validation.",
   },
   {
     icon: Check,
@@ -56,16 +56,22 @@ const engineeringHighlights = [
     description:
       "Owned frontend work from understanding requirements and designing UI flows through API integration, testing, and delivery.",
   },
+  {
+    icon: Check,
+    title: "Test automation",
+    description:
+      "Built Playwright end-to-end flows for eNPS surveys and automated compensation-cycle data setup through Appsmith.",
+  },
 ];
 
 function Experience() {
   return (
     <section
       id="experience"
-      className="section-fade relative overflow-hidden bg-[#08090A] px-5 py-16 sm:px-8 lg:py-20"
+      className="relative overflow-hidden bg-[#f7f5ef] px-5 pt-12 pb-8 sm:px-8 lg:pt-14 lg:pb-8"
     >
       {/* Background Glow */}
-      <div className="pointer-events-none absolute left-[-250px] top-1/3 h-[500px] w-[500px] rounded-full bg-[#8B5CF6]/5 blur-[140px]" />
+      <div className="pointer-events-none absolute left-[-250px] top-1/3 h-[500px] w-[500px] rounded-full bg-[#b66043]/[0.025] blur-[140px]" />
 
       <div className="relative mx-auto max-w-6xl">
         {/* Header */}
@@ -76,18 +82,16 @@ function Experience() {
           transition={{ duration: 0.6 }}
           className="mb-10 max-w-2xl"
         >
-          <p className="mb-3 text-xs font-medium tracking-[0.2em] text-[#8B5CF6]">
+          <p className="mb-3 text-xs font-medium tracking-[0.2em] text-[#b66043]">
             EXPERIENCE
           </p>
 
-          <h2 className="text-4xl font-semibold tracking-[-0.04em] text-[#F5F5F5] sm:text-5xl">
-            Building products at scale.
+          <h2 className="font-serif text-4xl font-normal tracking-[-0.04em] text-[#292923] sm:text-5xl">
+            What I’ve been working on.
           </h2>
 
-          <p className="mt-4 text-base leading-7 text-[#92979D]">
-            Frontend engineering experience across enterprise SaaS workflows,
-            with a focus on product quality, performance, and scalable UI
-            architecture.
+          <p className="mt-4 text-base leading-7 text-[#69675f]">
+            I’ve grown from intern to Software Engineer at Peoplebox, working on product experiences, AI-assisted goal workflows, and automated testing.
           </p>
         </motion.div>
 
@@ -97,59 +101,59 @@ function Experience() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="overflow-hidden rounded-3xl border border-[#24272A] bg-[#0D0F11]"
+          className="overflow-hidden rounded-3xl bg-[#f1eee6]"
         >
-          <div className="p-6 sm:p-8 lg:p-12">
+          <div className="p-6 pb-8 sm:p-8 sm:pb-8 lg:p-12 lg:pb-8">
             {/* Company Header */}
-            <div className="flex flex-col gap-6 border-b border-[#24272A] pb-8 sm:flex-row sm:items-start sm:justify-between">
+            <div className="flex flex-col gap-6 pb-8 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#8B5CF6]/20 bg-[#8B5CF6]/10 text-sm font-bold text-[#A78BFA]">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#b66043]/20 bg-[#b66043]/10 text-sm font-bold text-[#a6533a]">
                     P
                   </div>
 
                   <div>
-                    <h3 className="text-xl font-semibold text-white">
+                    <h3 className="text-xl font-semibold text-[#292923]">
                       Peoplebox.ai
                     </h3>
 
-                    <p className="mt-1 text-xs text-[#6B7178]">
+                    <p className="mt-1 text-xs text-[#79766d]">
                       Enterprise SaaS
                     </p>
                   </div>
                 </div>
 
                 <div className="mt-6">
-                  <p className="text-2xl font-semibold tracking-tight text-[#F5F5F5]">
-                    Associate Software Engineer
+                  <p className="text-2xl font-semibold tracking-tight text-[#292923]">
+                    Software Engineer
                   </p>
 
-                  <p className="mt-2 text-sm text-[#777D84]">
-                    Previously Software Engineering Intern
+                  <p className="mt-2 text-sm text-[#77746c]">
+                    Peoplebox.ai · Bengaluru, India
                   </p>
                 </div>
               </div>
 
               <div className="sm:text-right">
-                <p className="text-sm font-medium text-[#F5F5F5]">
-                  Jan 2025 — Present
+                <p className="text-sm font-medium text-[#292923]">
+                  Jul 2026 — Present
                 </p>
 
                 <div className="mt-2 flex flex-wrap gap-2 sm:justify-end">
-                  <span className="rounded-full border border-[#24272A] bg-white/[0.02] px-3 py-1 text-[10px] text-[#777D84]">
+                  <span className="rounded-full border border-[#ded9ce] bg-[#e9e5dc] px-3 py-1 text-[10px] text-[#77746c]">
                     Intern · Jan 2025 — Jun 2025
                   </span>
 
-                  <span className="rounded-full border border-[#8B5CF6]/20 bg-[#8B5CF6]/5 px-3 py-1 text-[10px] text-[#A78BFA]">
-                    Associate · Jul 2025 — Present
+                  <span className="rounded-full border border-[#b66043]/20 bg-[#b66043]/5 px-3 py-1 text-[10px] text-[#a6533a]">
+                    Associate · Jul 2025 — Jun 2026
                   </span>
                 </div>
               </div>
             </div>
 
             {/* Product Areas */}
-            <div className="border-b border-[#24272A] py-8">
-              <p className="mb-5 text-xs uppercase tracking-[0.18em] text-[#555B61]">
+            <div className="py-8">
+              <p className="mb-5 text-xs uppercase tracking-[0.18em] text-[#8a867b]">
                 Product areas
               </p>
 
@@ -167,24 +171,24 @@ function Experience() {
                         duration: 0.45,
                         delay: index * 0.06,
                       }}
-                      className="group rounded-2xl border border-[#24272A] bg-white/[0.015] p-5 transition-all duration-300 hover:border-[#8B5CF6]/25 hover:bg-[#8B5CF6]/[0.025]"
+                      className="group rounded-xl bg-[#f7f5ef] p-5 transition-colors duration-300 hover:bg-[#ebe6dc]"
                     >
                       <div className="flex items-start justify-between">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#8B5CF6]/20 bg-[#8B5CF6]/5">
-                          <Icon size={17} className="text-[#A78BFA]" />
+                        <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#b66043]/20 bg-[#b66043]/5">
+                          <Icon size={17} className="text-[#a6533a]" />
                         </div>
 
                         <ArrowUpRight
                           size={15}
-                          className="text-[#3F4246] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#A78BFA]"
+                          className="text-[#aaa497] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#a6533a]"
                         />
                       </div>
 
-                      <h4 className="mt-5 text-sm font-medium text-white">
+                      <h4 className="mt-5 text-sm font-medium text-[#292923]">
                         {item.title}
                       </h4>
 
-                      <p className="mt-2 text-xs leading-5 text-[#6B7178] transition-colors duration-300 group-hover:text-[#777D84]">
+                      <p className="mt-2 text-xs leading-5 text-[#79766d] transition-colors duration-300 group-hover:text-[#77746c]">
                         {item.description}
                       </p>
                     </motion.div>
@@ -197,17 +201,17 @@ function Experience() {
             <div className="py-8">
               <div className="mb-5 flex items-end justify-between">
                 <div>
-                  <p className="text-xs uppercase tracking-[0.18em] text-[#555B61]">
+                  <p className="text-xs uppercase tracking-[0.18em] text-[#8a867b]">
                     Engineering focus
                   </p>
 
-                  <p className="mt-2 text-sm text-[#777D84]">
+                  <p className="mt-2 text-sm text-[#77746c]">
                     How I approach frontend work in production.
                   </p>
                 </div>
               </div>
 
-              <div className="grid gap-px overflow-hidden rounded-2xl border border-[#24272A] bg-[#24272A] md:grid-cols-3">
+              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 {engineeringHighlights.map((item, index) => {
                   const Icon = item.icon;
 
@@ -221,17 +225,17 @@ function Experience() {
                         duration: 0.5,
                         delay: index * 0.08,
                       }}
-                      className="group bg-[#0D0F11] p-6 transition-colors duration-300 hover:bg-[#111315]"
+                      className="group bg-[#f1eee6] p-6 transition-colors duration-300 hover:bg-[#ebe6dc]"
                     >
-                      <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#8B5CF6]/20 bg-[#8B5CF6]/5">
-                        <Icon size={17} className="text-[#A78BFA]" />
+                      <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#b66043]/20 bg-[#b66043]/5">
+                        <Icon size={17} className="text-[#a6533a]" />
                       </div>
 
-                      <h4 className="mt-5 text-sm font-medium text-white">
+                      <h4 className="mt-5 text-sm font-medium text-[#292923]">
                         {item.title}
                       </h4>
 
-                      <p className="mt-2 text-xs leading-6 text-[#6B7178] transition-colors duration-300 group-hover:text-[#777D84]">
+                      <p className="mt-2 text-xs leading-6 text-[#79766d] transition-colors duration-300 group-hover:text-[#77746c]">
                         {item.description}
                       </p>
                     </motion.div>
@@ -240,78 +244,41 @@ function Experience() {
               </div>
             </div>
 
-            {/* Survey Detail */}
-            <div className="border-t border-[#24272A] pt-8">
-              <div className="rounded-2xl border border-[#8B5CF6]/15 bg-[#8B5CF6]/[0.025] p-6 sm:p-7">
-                <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-                  <div>
-                    <p className="text-xs uppercase tracking-[0.18em] text-[#A78BFA]">
-                      Survey work
-                    </p>
-
-                    <h4 className="mt-2 text-xl font-semibold text-white">
-                      eNPS from creation to insights
-                    </h4>
-
-                    <p className="mt-3 max-w-3xl text-sm leading-6 text-[#777D84]">
-                      Worked across the eNPS workflow from survey creation and
-                      launch through results exploration. Built experiences for
-                      viewing results through different comparisons, including
-                      departments and managers across multiple attributes, along
-                      with charts and other result visualizations.
-                    </p>
-                  </div>
-
-                  <div className="shrink-0 rounded-xl border border-[#24272A] bg-[#0D0F11] px-4 py-3">
-                    <p className="text-[10px] uppercase tracking-[0.15em] text-[#555B61]">
-                      Focus
-                    </p>
-
-                    <p className="mt-1 text-xs font-medium text-[#C5C8CC]">
-                      Product experience
-                    </p>
-                  </div>
-                </div>
-              </div>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {[
+                "AG-UI streaming for live NOVA AI goal flows",
+                "Playwright automation for eNPS survey journeys",
+                "Faster load on data-heavy Goals & Surveys pages",
+              ].map((outcome) => (
+                <span
+                  key={outcome}
+                  className="rounded-full border border-[#ded9ce] bg-[#f7f5ef] px-3 py-1.5 text-[10px] leading-snug text-[#69675f] sm:text-[11px]"
+                >
+                  {outcome}
+                </span>
+              ))}
             </div>
 
-            {/* Performance Detail */}
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-[#24272A] bg-white/[0.015] p-6">
-                <p className="text-xs uppercase tracking-[0.18em] text-[#555B61]">
-                  Surveys
+            <div className="mt-5 grid gap-3 sm:grid-cols-2">
+              <article className="rounded-2xl bg-[#f7f5ef] p-5 sm:p-6">
+                <p className="text-xs uppercase tracking-[0.16em] text-[#a6533a]">Goals · NOVA AI + AG-UI</p>
+                <h4 className="mt-2 text-base font-medium text-[#292923]">AI-assisted goal creation and validation</h4>
+                <p className="mt-2 text-sm leading-6 text-[#79766d]">
+                  Built flows for AI-assisted planning, goal review and editing, and creating approved goals in the dashboard. AG-UI streams agent responses and progress updates live.
                 </p>
-
-                <h4 className="mt-3 text-base font-medium text-white">
-                  Faster survey overview
-                </h4>
-
-                <p className="mt-2 text-sm leading-6 text-[#6B7178]">
-                  Worked on improving the loading experience of the Surveys
-                  overview page and making data-heavy workflows more responsive.
+              </article>
+              <article className="rounded-2xl bg-[#f7f5ef] p-5 sm:p-6">
+                <p className="text-xs uppercase tracking-[0.16em] text-[#a6533a]">Surveys · eNPS</p>
+                <h4 className="mt-2 text-base font-medium text-[#292923]">From survey setup to useful insights</h4>
+                <p className="mt-2 text-sm leading-6 text-[#79766d]">
+                  Worked across survey creation, benchmarking, responses, and analytics, including department and manager comparisons. Also improved loading on the data-heavy Surveys overview.
                 </p>
-              </div>
-
-              <div className="rounded-2xl border border-[#24272A] bg-white/[0.015] p-6">
-                <p className="text-xs uppercase tracking-[0.18em] text-[#555B61]">
-                  Goals
-                </p>
-
-                <h4 className="mt-3 text-base font-medium text-white">
-                  Faster Goals experience
-                </h4>
-
-                <p className="mt-2 text-sm leading-6 text-[#6B7178]">
-                  Worked on improving Goals page loading and responsiveness
-                  while building goal creation, validation, and automatic status
-                  update workflows.
-                </p>
-              </div>
+              </article>
             </div>
 
             {/* Delivery */}
-            <div className="mt-8 flex flex-col gap-4 border-t border-[#24272A] pt-7 sm:flex-row sm:items-center sm:justify-between">
-              <p className="max-w-2xl text-sm leading-6 text-[#6B7178]">
+            <div className="mt-8 flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+              <p className="max-w-2xl text-sm leading-6 text-[#79766d]">
                 Worked closely with Product, Design, and Backend teams to turn
                 requirements into responsive, production-ready frontend
                 experiences.
@@ -319,7 +286,7 @@ function Experience() {
 
               <a
                 href="#contact"
-                className="group flex shrink-0 items-center gap-2 text-sm font-medium text-[#A78BFA] transition-colors hover:text-white"
+                className="group flex shrink-0 items-center gap-2 text-sm font-medium text-[#a6533a] transition-colors hover:text-[#292923]"
               >
                 Let&apos;s connect
                 <ArrowUpRight

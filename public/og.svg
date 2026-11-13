@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Premitha Chennupati  Frontend engineer">
+  <rect width="1200" height="630" fill="#f7f5ef"/>
+  <rect x="80" y="80" width="48" height="4" fill="#b66043"/>
+  <text x="80" y="200" fill="#292923" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="400">Premitha Chennupati</text>
+  <text x="80" y="280" fill="#b66043" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-style="italic">I make the web feel a little simpler.</text>
+  <text x="80" y="350" fill="#69675f" font-family="system-ui, sans-serif" font-size="28">Frontend engineer · Bengaluru, India</text>
+</svg>
