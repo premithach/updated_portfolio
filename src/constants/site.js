@@ -12,3 +12,8 @@ export function absoluteUrl(path) {
   const normalized = path.startsWith("/") ? path : `/${path}`;
   return SITE_URL ? `${SITE_URL}${normalized}` : normalized;
 }
+export const profiles = {
+  github: "https://github.com/premithach",
+  linkedin: "https://www.linkedin.com/in/premitha/",
+  email: "premithachennupati@gmail.com",
+};

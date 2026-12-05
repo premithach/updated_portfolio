@@ -11,11 +11,11 @@ function Skills() {
     <section id="skills" aria-labelledby="skills-heading" className="px-5 py-9 sm:px-8 lg:py-12">
       <div className="mx-auto max-w-6xl">
         <h2 id="skills-heading" className="mb-5 font-serif text-4xl tracking-[-0.04em] text-[#292923] sm:text-5xl">Technical skills</h2>
-        <dl className="divide-y divide-[#ded9ce] border-y border-[#ded9ce]">
+        <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {groups.map(({ title, skills }) => (
-            <div key={title} className="grid gap-1 py-3 sm:grid-cols-[11rem_1fr] sm:gap-4">
+            <div key={title} className="rounded-xl border border-[#ded9ce] bg-[#fbf9f5] px-4 py-3">
               <dt className="text-sm font-semibold leading-6 text-[#292923]">{title}</dt>
-              <dd className="text-sm leading-6 text-[#59564d]">{skills}</dd>
+              <dd className="mt-1 text-sm leading-6 text-[#59564d]">{skills}</dd>
             </div>
           ))}
         </dl>

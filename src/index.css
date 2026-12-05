@@ -13,7 +13,7 @@
   --paper: #f7f5ef;
   --ink: #292923;
   --muted: #69675f;
-  --accent: #b66043;
+  --accent: #984c34;
   --rule: #ded9ce;
 }
 
@@ -35,4 +35,8 @@ button:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+.portfolio-hero {
+  background: linear-gradient(155deg, #efe9de, #f7f5ef 68%);
 }

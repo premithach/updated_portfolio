@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { useModalA11y } from "../../hooks/useModalA11y";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
   Clock3,
@@ -34,7 +34,7 @@ function ProjectBrowserFrame({ siteUrl, children }) {
           <span className="h-2.5 w-2.5 rounded-full bg-[#d2cabe]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#d2cabe]" />
         </div>
-        <div className="hidden max-w-[min(100%,16rem)] truncate rounded-md border border-[#ded9ce] bg-[#ebe6dc] px-6 py-1 text-[10px] text-[#8a867b] sm:block">
+        <div className="hidden max-w-[min(100%,16rem)] truncate rounded-md border border-[#ded9ce] bg-[#ebe6dc] px-6 py-1 text-[10px] text-[#59564d] sm:block">
           {siteUrl}
         </div>
         <div className="w-10 shrink-0" />
@@ -55,9 +55,9 @@ function QueueLessPreview() {
     <ProjectBrowserFrame siteUrl="queueless-seven-puce.vercel.app">
         <div className="mb-4 flex items-center justify-between">
           <div className="text-sm font-bold text-[#292923]">
-            Queue<span className="text-[#b66043]">Less</span>
+            Queue<span className="text-[#984c34]">Less</span>
           </div>
-          <div className="hidden items-center gap-4 text-[10px] text-[#79766d] sm:flex">
+          <div className="hidden items-center gap-4 text-[10px] text-[#59564d] sm:flex">
             <span>Discover</span>
             <span>My Queues</span>
             <span>History</span>
@@ -66,7 +66,7 @@ function QueueLessPreview() {
         </div>
 
         <div className="mb-3">
-          <p className="text-[10px] uppercase tracking-[0.18em] text-[#b66043]">
+          <p className="text-[10px] uppercase tracking-[0.18em] text-[#984c34]">
             Find services nearby
           </p>
           <h3 className="mt-1.5 text-lg font-semibold tracking-tight text-[#292923] sm:text-xl">
@@ -75,14 +75,14 @@ function QueueLessPreview() {
         </div>
 
         <div className="mb-3 flex items-center gap-2 rounded-xl border border-[#ded9ce] bg-[#ebe6dc] px-3 py-2.5">
-          <Search size={14} className="text-[#79766d]" />
-          <span className="text-xs text-[#8a867b]">
+          <Search size={14} className="text-[#59564d]" />
+          <span className="text-xs text-[#59564d]">
             Search hospitals, salons, restaurants...
           </span>
         </div>
 
-        <div className="mb-3 flex items-center gap-2 text-[10px] text-[#79766d]">
-          <MapPin size={12} className="text-[#b66043]" />
+        <div className="mb-3 flex items-center gap-2 text-[10px] text-[#59564d]">
+          <MapPin size={12} className="text-[#984c34]" />
           Nearby services
         </div>
 
@@ -110,18 +110,18 @@ function ServiceCard({ title, category, people, wait }) {
       <div className="mb-3 flex items-start justify-between">
         <div>
           <h4 className="text-xs font-medium text-[#292923]">{title}</h4>
-          <p className="mt-1 text-[10px] text-[#79766d]">{category}</p>
+          <p className="mt-1 text-[10px] text-[#59564d]">{category}</p>
         </div>
         <span className="rounded-full bg-[#e9e5dc] px-2 py-1 text-[9px] text-[#544b40]">
           Open
         </span>
       </div>
       <div className="space-y-1.5">
-        <div className="flex items-center gap-1.5 text-[10px] text-[#77746c]">
+        <div className="flex items-center gap-1.5 text-[10px] text-[#59564d]">
           <Users size={11} />
           {people}
         </div>
-        <div className="flex items-center gap-1.5 text-[10px] text-[#77746c]">
+        <div className="flex items-center gap-1.5 text-[10px] text-[#59564d]">
           <Clock3 size={11} />
           {wait}
         </div>
@@ -139,7 +139,7 @@ function ApplyFlowPreview() {
     <ProjectBrowserFrame siteUrl="ApplyFlow · in progress">
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.18em] text-[#b66043]">
+            <p className="text-[10px] uppercase tracking-[0.18em] text-[#984c34]">
               Dashboard
             </p>
 
@@ -148,7 +148,7 @@ function ApplyFlowPreview() {
             </h3>
           </div>
 
-          <div className="rounded-lg border border-[#b66043]/20 bg-[#b66043]/10 px-2.5 py-1.5 text-[9px] text-[#a6533a]">
+          <div className="rounded-lg border border-[#b66043]/20 bg-[#b66043]/10 px-2.5 py-1.5 text-[9px] text-[#87442f]">
             12 active
           </div>
         </div>
@@ -161,11 +161,11 @@ function ApplyFlowPreview() {
 
         <div className="min-h-0 flex-1 overflow-hidden rounded-xl border border-[#ded9ce] bg-[#e9e5dc] p-3 sm:p-4">
           <div className="mb-3 flex items-center justify-between">
-            <span className="text-[10px] text-[#77746c]">
+            <span className="text-[10px] text-[#59564d]">
               Application pipeline
             </span>
 
-            <BriefcaseBusiness size={13} className="text-[#b66043]" />
+            <BriefcaseBusiness size={13} className="text-[#984c34]" />
           </div>
 
           <div className="space-y-1.5">
@@ -201,7 +201,7 @@ function PantryPreview() {
     <ProjectBrowserFrame siteUrl="pantry-at-home.vercel.app">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.18em] text-[#b66043]">
+            <p className="text-[10px] uppercase tracking-[0.18em] text-[#984c34]">
               Your kitchen
             </p>
             <h3 className="mt-1.5 text-lg font-semibold text-[#292923] sm:text-xl">
@@ -227,15 +227,15 @@ function PantryPreview() {
                 key={item.name}
                 className="flex items-center gap-3 rounded-xl border border-[#ded9ce] bg-[#f7f5ef] px-3 py-3"
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e9e5dc] text-[#a6533a]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e9e5dc] text-[#87442f]">
                   <Icon size={16} />
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-medium text-[#292923]">{item.name}</p>
-                  <p className="mt-0.5 text-[10px] text-[#8a867b]">{item.detail}</p>
+                  <p className="mt-0.5 text-[10px] text-[#59564d]">{item.detail}</p>
                 </div>
                 <span
-                  className={`text-[9px] ${item.urgent ? "text-[#a6533a]" : "text-[#69675f]"}`}
+                  className={`text-[9px] ${item.urgent ? "text-[#87442f]" : "text-[#69675f]"}`}
                 >
                   {item.status}
                 </span>
@@ -252,7 +252,7 @@ function MiniStat({ label, value }) {
     <div className="rounded-xl border border-[#ded9ce] bg-[#ebe6dc] p-3">
       <p className="text-lg font-semibold text-[#292923]">{value}</p>
 
-      <p className="mt-1 text-[9px] text-[#8a867b]">{label}</p>
+      <p className="mt-1 text-[9px] text-[#59564d]">{label}</p>
     </div>
   );
 }
@@ -263,10 +263,10 @@ function PipelineRow({ company, companyName, stage }) {
       <div>
         <p className="text-[10px] font-medium text-[#292923]">{company}</p>
 
-        <p className="mt-0.5 text-[9px] text-[#8a867b]">{companyName}</p>
+        <p className="mt-0.5 text-[9px] text-[#59564d]">{companyName}</p>
       </div>
 
-      <span className="rounded-full bg-[#b66043]/10 px-2 py-1 text-[8px] text-[#a6533a]">
+      <span className="rounded-full bg-[#b66043]/10 px-2 py-1 text-[8px] text-[#87442f]">
         {stage}
       </span>
     </div>
@@ -274,7 +274,7 @@ function PipelineRow({ company, companyName, stage }) {
 }
 
 const projectPrimaryAction =
-  "group/link flex items-center gap-2 rounded-full bg-[#b66043] px-4 py-2.5 text-xs font-semibold text-white transition-all hover:bg-[#984c34]";
+  "group/link flex items-center gap-2 rounded-full bg-[#984c34] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#773b29]";
 const projectSecondaryAction =
   "flex items-center gap-2 rounded-xl border border-[#ded9ce] px-4 py-2.5 text-xs font-semibold text-[#292923] transition-colors hover:border-[#b66043]/30 hover:bg-[#b66043]/5";
 
@@ -288,7 +288,7 @@ function ProjectStatusBadge({ status }) {
   }
 
   return (
-    <span className="rounded-full bg-[#b66043]/10 px-2.5 py-1 text-[10px] font-medium text-[#a6533a]">
+    <span className="rounded-full bg-[#b66043]/10 px-2.5 py-1 text-[10px] font-medium text-[#87442f]">
       In progress
     </span>
   );
@@ -297,36 +297,38 @@ function ProjectStatusBadge({ status }) {
 const testAutomationProject = {
   title: "AI-Powered Test Automation Platform",
   status: "in-progress",
-  tagline: "From software requirements to Playwright tests.",
+  tagline: "React and FastAPI foundation for a QA automation workflow.",
   description:
-    "Manual QA takes time to translate requirements into coverage. I’m building a React and FastAPI workflow that uses the OpenAI API to draft structured test cases and generate Playwright scripts.",
-  technologies: [
-    "React", "JavaScript", "Python", "FastAPI", "OpenAI API",
-    "PostgreSQL", "Playwright", "TanStack AI", "AG-UI",
-  ],
+    "Manual QA takes time to translate requirements into coverage. The public repository contains a React frontend and FastAPI backend foundation. The planned workflow uses the OpenAI API to draft test cases and generate Playwright scripts for review.",
+  technologies: ["React", "JavaScript", "Python", "FastAPI"],
+  plannedTechnologies: "OpenAI API, PostgreSQL, Playwright, Docker, TanStack AI, AG-UI",
   githubUrl: "https://github.com/premithach/ai-powered-test-automation-platform",
 };
 
 const testAutomationFeatures = [
   {
     icon: Sparkles,
-    title: "Test case generation",
-    description: "In development. Draft positive, negative, boundary, and edge cases from software requirements.",
-  },
-  {
-    icon: GitBranch,
-    title: "Playwright script generation",
-    description: "In development. Use approved cases and application context from GitHub to generate Playwright scripts.",
+    title: "Requirements to test cases",
+    status: "In development",
+    description: "Draft positive, negative, boundary, and edge cases from software requirements.",
   },
   {
     icon: Users,
-    title: "Human approval",
-    description: "The workflow calls for a reviewer to approve cases before script generation. Implementation status is unverified.",
+    title: "Human review and approval",
+    status: "Implementation unverified",
+    description: "The planned workflow calls for a reviewer to approve cases before script generation.",
+  },
+  {
+    icon: GitBranch,
+    title: "AI-generated Playwright scripts",
+    status: "In development",
+    description: "Use approved cases and application context from GitHub to generate Playwright scripts.",
   },
   {
     icon: Package,
-    title: "Isolated Docker execution",
-    description: "Containerized test runs are part of the design. End-to-end execution has not been verified.",
+    title: "Isolated Docker test runs",
+    status: "Real environment validation pending",
+    description: "Isolated execution is part of the design. The public repository does not contain a Docker runner or end-to-end run evidence.",
   },
 ];
 
@@ -336,12 +338,31 @@ function TestAutomationPreview() {
       <div className="grid gap-2">
         {testAutomationFeatures.map(({ icon: Icon, title }) => (
           <div key={title} className="flex items-center gap-3 rounded-xl border border-[#ded9ce] bg-[#f7f5ef] px-4 py-4">
-            <Icon size={18} aria-hidden="true" className="shrink-0 text-[#a6533a]" />
+            <Icon size={18} aria-hidden="true" className="shrink-0 text-[#87442f]" />
             <span className="text-sm font-medium text-[#292923]">{title}</span>
           </div>
         ))}
       </div>
     </ProjectBrowserFrame>
+  );
+}
+
+function ProjectWorkflow({ title, steps }) {
+  return (
+    <figure className="flex flex-col justify-center rounded-xl border border-[#ded9ce] bg-[#eeeae1] p-4 sm:p-5">
+      <figcaption className="mb-3 text-xs font-semibold text-[#59564d]">{title}</figcaption>
+      <ol className="grid gap-1.5">
+        {steps.map(({ label, status }) => (
+          <li key={label} className="flex items-center justify-between gap-2 rounded-lg border border-[#e3dbcf] bg-[#fbf9f5] px-2.5 py-2 text-xs">
+            <span className="flex items-center gap-2 font-medium text-[#292923]">
+              <span className="size-1.5 shrink-0 rounded-full bg-[#984c34]" aria-hidden="true" />
+              {label}
+            </span>
+            {status && <span className="text-right text-[#59564d]">{status}</span>}
+          </li>
+        ))}
+      </ol>
+    </figure>
   );
 }
 
@@ -355,48 +376,47 @@ function ProjectCard({
   liveDemoUrl,
   githubUrl,
   onViewProject,
-  delay = 0,
+  workflow,
+  plannedTechnologies,
+  featured = false,
 }) {
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.45, delay }}
-      className="flex bg-[#fbf9f5] flex-col rounded-3xl border border-[#ded9ce] p-5 transition-shadow hover:shadow-lg sm:p-7"
-    >
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <span className="grid size-11 place-items-center rounded-xl border border-[#e4d6c8] bg-[#f3e9df] text-[#a6533a]">
-          <Icon size={21} aria-hidden="true" />
-        </span>
-        <ProjectStatusBadge status={status} />
+    <article className={`grid gap-4 rounded-2xl border bg-[#fbf9f5] p-5 transition-colors hover:border-[#b3a496] ${
+      featured ? "border-[#ba8c79] md:col-span-2 md:grid-cols-[1.2fr_1fr] lg:col-span-3 lg:gap-10 lg:p-8" : "border-[#ded9ce]"
+    }`}>
+      <div className="min-w-0">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <span className="grid size-9 place-items-center rounded-lg border border-[#e4d6c8] bg-[#f3e9df] text-[#984c34]">
+            <Icon size={17} aria-hidden="true" />
+          </span>
+          <ProjectStatusBadge status={status} />
+        </div>
+        <h3 className={`font-serif tracking-tight text-[#292923] ${featured ? "text-3xl sm:text-4xl" : "text-2xl"}`}>{title}</h3>
+        <p className="mt-2 text-sm font-medium text-[#4c4a43]">{tagline}</p>
+        <p className="mt-2 text-sm leading-6 text-[#59564d]">{description}</p>
       </div>
 
-      <h3 className="font-serif text-3xl font-normal tracking-[-0.04em] text-[#292923] sm:text-4xl">
-        {title}
-      </h3>
-      <p className="mt-2 text-base text-[#4c4a43]">{tagline}</p>
-      <p className="mt-2 text-sm leading-6 text-[#69675f]">{description}</p>
+      <ProjectWorkflow {...workflow} />
 
-      <div className="mt-auto pt-4">
-        <div className="flex flex-wrap gap-2">
+      <div className={`self-end ${featured ? "md:col-span-2" : ""}`}>
+        <ul aria-label="Technology stack" className="flex flex-wrap gap-1.5">
           {technologies.map((technology) => (
-            <span
-              key={technology}
-              className="rounded-full border border-[#ded9ce] px-3 py-1 text-[11px] text-[#69675f]"
-            >
+            <li key={technology} className="rounded-full border border-[#ded9ce] px-2.5 py-1 text-[11px] text-[#59564d]">
               {technology}
-            </span>
+            </li>
           ))}
-        </div>
+        </ul>
 
+        {plannedTechnologies && (
+          <p className="mt-2 text-xs leading-5 text-[#59564d]"><strong>Planned integrations:</strong> {plannedTechnologies}</p>
+        )}
         <ProjectActionButtons
           liveDemoUrl={liveDemoUrl}
           onViewProject={onViewProject}
           githubUrl={githubUrl}
         />
       </div>
-    </motion.article>
+    </article>
   );
 }
 
@@ -472,6 +492,7 @@ function ProjectModalActions({ liveDemoUrl, githubUrl }) {
 
 function ProjectModalShell({ onClose, status, title, subtitle, description, children, liveDemoUrl, githubUrl, preview: Preview }) {
   const panelRef = useRef(null);
+  const reducedMotion = useReducedMotion();
   useModalA11y({ isOpen: true, onClose, panelRef });
 
   const statusDot =
@@ -484,6 +505,7 @@ function ProjectModalShell({ onClose, status, title, subtitle, description, chil
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
+        transition={{ duration: reducedMotion ? 0 : 0.2 }}
         className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 px-5 py-8 backdrop-blur-sm"
         onClick={onClose}
       >
@@ -495,7 +517,7 @@ function ProjectModalShell({ onClose, status, title, subtitle, description, chil
           initial={{ opacity: 0, y: 20, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 20, scale: 0.97 }}
-          transition={{ duration: 0.25 }}
+          transition={{ duration: reducedMotion ? 0 : 0.25 }}
           onClick={(event) => event.stopPropagation()}
           className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-[#f1eee6] p-6 shadow-2xl sm:p-8"
         >
@@ -503,7 +525,7 @@ function ProjectModalShell({ onClose, status, title, subtitle, description, chil
             type="button"
             onClick={onClose}
             aria-label="Close project details"
-            className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-lg border border-[#ded9ce] text-[#77746c] transition-colors hover:border-[#b66043]/30 hover:text-[#292923]"
+            className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-lg border border-[#ded9ce] text-[#59564d] transition-colors hover:border-[#b66043]/30 hover:text-[#292923]"
           >
             <X size={17} />
           </button>
@@ -512,7 +534,7 @@ function ProjectModalShell({ onClose, status, title, subtitle, description, chil
             <span className={`h-2 w-2 rounded-full ${statusDot}`} />
             <span
               className={`text-xs font-medium uppercase tracking-[0.15em] ${
-                status === "live" ? "text-[#544b40]" : "text-[#a6533a]"
+                status === "live" ? "text-[#544b40]" : "text-[#87442f]"
               }`}
             >
               {statusLabel}
@@ -528,7 +550,7 @@ function ProjectModalShell({ onClose, status, title, subtitle, description, chil
 
           <p className="mt-2 text-base text-[#4c4a43]">{subtitle}</p>
 
-          <p className="mt-5 max-w-2xl text-sm leading-7 text-[#77746c]">{description}</p>
+          <p className="mt-5 max-w-2xl text-sm leading-7 text-[#59564d]">{description}</p>
 
           {children}
 
@@ -561,7 +583,7 @@ function QueueLessModal({ onClose }) {
       preview={QueueLessPreview}
     >
       <div className="mt-8">
-        <p className="text-xs uppercase tracking-[0.18em] text-[#8a867b]">What it does</p>
+        <p className="text-xs uppercase tracking-[0.18em] text-[#59564d]">What it does</p>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <FeatureItem
@@ -588,7 +610,7 @@ function QueueLessModal({ onClose }) {
       </div>
 
       <div className="mt-8">
-        <p className="text-xs uppercase tracking-[0.18em] text-[#8a867b]">Technology</p>
+        <p className="text-xs uppercase tracking-[0.18em] text-[#59564d]">Technology</p>
 
         <div className="mt-4 flex flex-wrap gap-2">
           {["React", "TypeScript", "Node.js", "MySQL"].map((technology) => (
@@ -617,7 +639,7 @@ function ApplyFlowModal({ onClose }) {
       preview={ApplyFlowPreview}
     >
       <div className="mt-8">
-        <p className="text-xs uppercase tracking-[0.18em] text-[#8a867b]">
+        <p className="text-xs uppercase tracking-[0.18em] text-[#59564d]">
           What I&apos;m building
         </p>
 
@@ -646,7 +668,7 @@ function ApplyFlowModal({ onClose }) {
       </div>
 
       <div className="mt-8">
-        <p className="text-xs uppercase tracking-[0.18em] text-[#8a867b]">
+        <p className="text-xs uppercase tracking-[0.18em] text-[#59564d]">
           Technology
         </p>
 
@@ -685,7 +707,7 @@ function PantryModal({ onClose }) {
       preview={PantryPreview}
     >
       <div className="mt-8">
-        <p className="text-xs uppercase tracking-[0.18em] text-[#8a867b]">
+        <p className="text-xs uppercase tracking-[0.18em] text-[#59564d]">
           What it does
         </p>
 
@@ -714,7 +736,7 @@ function PantryModal({ onClose }) {
       </div>
 
       <div className="mt-8">
-        <p className="text-xs uppercase tracking-[0.18em] text-[#8a867b]">
+        <p className="text-xs uppercase tracking-[0.18em] text-[#59564d]">
           Technology
         </p>
 
@@ -737,12 +759,12 @@ function FeatureItem({ icon: Icon, title, description }) {
   return (
     <div className="rounded-xl border border-[#ded9ce] bg-[#ece8df] p-4">
       <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#b66043]/20 bg-[#b66043]/5">
-        <Icon size={15} className="text-[#a6533a]" />
+        <Icon size={15} className="text-[#87442f]" />
       </div>
 
       <h4 className="mt-4 text-sm font-medium text-[#292923]">{title}</h4>
 
-      <p className="mt-1 text-xs leading-5 text-[#79766d]">{description}</p>
+      <p className="mt-1 text-xs leading-5 text-[#59564d]">{description}</p>
     </div>
   );
 }
@@ -769,17 +791,25 @@ function Projects() {
           <h2 id="projects-heading" className="mb-5 font-serif text-4xl tracking-[-0.04em] text-[#292923] sm:text-5xl">
             Projects
           </h2>
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             <ProjectCard
               {...testAutomationProject}
               icon={Sparkles}
+              featured
+              workflow={{
+                title: "Test workflow · implementation status",
+                steps: [
+                  { label: "React and FastAPI foundation", status: "Present in public repository" },
+                  ...testAutomationFeatures.map(({ title, status }) => ({ label: title, status })),
+                ],
+              }}
               onViewProject={() => setShowTestAutomation(true)}
             />
 
             <ProjectCard
-              delay={0.08}
               title="QueueLess"
               icon={Clock3}
+              workflow={{ title: "Customer and business workflow", steps: [{ label: "Discover nearby services" }, { label: "Join a queue remotely" }, { label: "Track live position and wait time" }, { label: "Manage queue tokens" }] }}
               status="live"
               tagline="Real-time queue management platform."
               description="Physical queues make it hard to plan a visit. I built a React and TypeScript interface with Node.js and MySQL for nearby service discovery, remote queueing, live positions, and business token management."
@@ -790,9 +820,9 @@ function Projects() {
             />
 
             <ProjectCard
-              delay={0.15}
               title="ApplyFlow"
               icon={BriefcaseBusiness}
+              workflow={{ title: "Application workflow", steps: [{ label: "Track applications and interviews" }, { label: "Organize follow-ups" }, { label: "Compare skills to job requirements" }] }}
               status="in-progress"
               tagline="Skill-based job application tracker."
               description="Job seekers often track applications across spreadsheets and inboxes. I’m building a React and Redux Toolkit dashboard backed by Rails and MySQL for application stages, interviews and follow-ups, and skill compatibility."
@@ -808,9 +838,9 @@ function Projects() {
             />
 
             <ProjectCard
-              delay={0}
               title="Pantry at Home"
               icon={Leaf}
+              workflow={{ title: "Kitchen inventory workflow", steps: [{ label: "Track ingredients and use-by dates" }, { label: "Plan shopping" }, { label: "Find recipes from available food" }] }}
               status="live"
               tagline="Home kitchen inventory & meal inspiration."
               description="Food is easy to forget once it’s put away. I built a kitchen inventory dashboard with React, Node.js, and MySQL to track ingredients and use-by dates, manage shopping, and suggest recipes."
@@ -823,7 +853,7 @@ function Projects() {
 
           <div className="flex flex-wrap items-center justify-between gap-4 py-5 text-sm text-[#69675f]">
             <span>Want to see how this portfolio is put together?</span>
-            <a href="https://github.com/premithach/updated_portfolio" target="_blank" rel="noreferrer" className="group inline-flex items-center gap-2 font-medium text-[#4c4a43] hover:text-[#b66043]">
+            <a href="https://github.com/premithach/updated_portfolio" target="_blank" rel="noreferrer" className="group inline-flex items-center gap-2 font-medium text-[#4c4a43] hover:text-[#984c34]">
               <SiGithub size={15} /> Portfolio source <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </div>
@@ -839,8 +869,8 @@ function Projects() {
         >
           <p className="mt-6 text-sm font-semibold text-[#292923]">Development and validation status</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            {testAutomationFeatures.map((feature) => (
-              <FeatureItem key={feature.title} {...feature} />
+            {testAutomationFeatures.map(({ title, icon, status, description }) => (
+              <FeatureItem key={title} title={title} icon={icon} description={`${status}. ${description}`} />
             ))}
           </div>
         </ProjectModalShell>

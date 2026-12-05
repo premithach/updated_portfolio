@@ -10,7 +10,6 @@ import Experience from "./components/sections/Experience";
 import Skills from "./components/sections/Skills";
 import About from "./components/sections/About";
 import Contact from "./components/sections/Contact";
-import SiteMeta from "./components/common/SiteMeta";
 
 function App() {
   useEffect(() => {
@@ -21,7 +20,6 @@ function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="overflow-x-clip bg-[#f7f5ef]">
-        <SiteMeta />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-[#292923] focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white focus:outline-none focus:ring-2 focus:ring-[#b66043] focus:ring-offset-2 focus:ring-offset-[#f7f5ef]"
@@ -32,11 +30,11 @@ function App() {
 
         <Navbar />
 
-        <main id="main">
+        <main id="main" tabIndex={-1}>
           <Hero />
-          <Stats />
           <Projects />
           <Experience />
+          <Stats />
           <About />
           <Skills />
           <Contact />

@@ -1,26 +1,37 @@
-import { ArrowUpRight, Download, Mail } from "lucide-react";
-import { RESUME_FILENAME, RESUME_HREF } from "../../constants/site";
+import { ArrowUpRight, Download } from "lucide-react";
+import { RESUME_FILENAME, RESUME_HREF, profiles } from "../../constants/site";
 
 function Hero() {
   return (
-    <section id="top" className="px-5 pb-10 pt-28 sm:px-8 lg:pb-14 lg:pt-36">
+    <section id="top" className="portfolio-hero px-5 pb-10 pt-27 sm:px-8 sm:pb-14 lg:pt-33">
       <div className="mx-auto max-w-6xl">
-        <p className="mb-4 text-sm font-medium text-[#69675f]">Premitha Chennupati · Bengaluru, India</p>
-        <h1 className="max-w-4xl font-serif text-[clamp(2.65rem,6vw,5.25rem)] leading-[1.02] tracking-[-0.055em] text-[#292923]">
-          Software engineer building <span className="text-[#984c34]">web and AI applications.</span>
+        <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium">
+          <p className="flex items-center gap-3 text-[#59564d]">
+            <span className="h-px w-7 bg-[#984c34]" aria-hidden="true" />
+            Premitha Chennupati · Bengaluru, India
+          </p>
+          <p className="rounded-full border border-[#d9c4b7] bg-[#f6eee6] px-3 py-1 text-xs text-[#773b29]">
+            Available to start immediately
+          </p>
+        </div>
+        <h1 className="max-w-[19ch] font-serif text-[clamp(2.55rem,6vw,5rem)] leading-[1.02] tracking-[-0.052em] text-[#292923]">
+          Software Engineer building scalable web applications and <span className="text-[#984c34]">AI-powered products.</span>
         </h1>
-        <p className="mt-5 max-w-2xl text-base leading-7 text-[#524d45] sm:text-lg">
-          I have about two years of experience at Peoplebox.ai, building production interfaces with React and TypeScript. My projects extend into full-stack development with Python, FastAPI, Node.js, and SQL, including AI-assisted test automation.
-        </p>
-        <div className="mt-7 flex flex-wrap items-center gap-3">
+        <div className="mt-6 grid gap-5 border-t border-[#ded9ce] pt-5 md:grid-cols-[1fr_auto] md:items-end">
+          <p className="max-w-2xl text-base leading-7 text-[#524d45]">
+            Around two years at Peoplebox.ai building production interfaces with React, JavaScript, and TypeScript. My projects extend across the stack with Python, FastAPI, Node.js, SQL, and AI-assisted test automation.
+          </p>
+          <div className="flex flex-wrap gap-4 text-sm font-medium text-[#59564d]">
+            <a href={profiles.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-[#984c34]">GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
+            <a href={profiles.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 hover:text-[#984c34]">LinkedIn <ArrowUpRight size={14} aria-hidden="true" /></a>
+          </div>
+        </div>
+        <div className="mt-6 flex flex-wrap gap-3">
           <a href="#work" className="inline-flex items-center gap-2 rounded-full bg-[#984c34] px-5 py-3 text-sm font-semibold text-white hover:bg-[#773b29]">
             View projects <ArrowUpRight size={16} aria-hidden="true" />
           </a>
           <a href={RESUME_HREF} download={RESUME_FILENAME} className="inline-flex items-center gap-2 rounded-full border border-[#cfc7b9] px-4 py-3 text-sm font-medium text-[#292923] hover:bg-[#eeeae1]">
             <Download size={16} aria-hidden="true" /> Download resume
-          </a>
-          <a href="#contact" className="inline-flex items-center gap-2 rounded-full px-4 py-3 text-sm font-medium text-[#292923] hover:bg-[#eeeae1]">
-            <Mail size={16} aria-hidden="true" /> Contact
           </a>
         </div>
       </div>

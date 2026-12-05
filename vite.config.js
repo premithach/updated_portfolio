@@ -28,7 +28,7 @@ export default defineConfig(({ mode }) => {
                 email: "mailto:premithachennupati@gmail.com",
                 sameAs: [
                   "https://github.com/premithach",
-                  "https://www.linkedin.com/in/premitha-chennupati/",
+                  "https://www.linkedin.com/in/premitha/",
                 ],
                 address: {
                   "@type": "PostalAddress",

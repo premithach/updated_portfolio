@@ -1,21 +1,24 @@
-const stats = [
-  { value: "2", label: "Years of experience" },
-  { value: "20+", label: "Reusable React components" },
-  { value: "30+", label: "REST APIs integrated" },
-  { value: "4", label: "Personal projects" },
+const achievements = [
+  { value: "3 weeks", label: "From technical design to production for the eNPS platform" },
+  { value: "20+", label: "Reusable React components built" },
+  { value: "30+", label: "REST APIs integrated across product modules" },
+  { value: "Playwright", label: "Automated QA workflows" },
 ];
 
 function Stats() {
   return (
-    <section aria-label="Engineering highlights" className="bg-[#eeeae1] px-5 sm:px-8">
-      <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-5 py-5 lg:grid-cols-4 lg:py-6">
-        {stats.map(({ value, label }) => (
-          <div key={label} className="flex flex-col">
-            <dt className="order-2 mt-1 text-xs font-medium leading-5 text-[#59564d] sm:text-sm">{label}</dt>
-            <dd className="font-serif text-3xl tracking-tight text-[#292923] sm:text-4xl">{value}</dd>
-          </div>
-        ))}
-      </dl>
+    <section id="achievements" aria-labelledby="achievements-heading" className="px-5 py-9 sm:px-8 lg:py-12">
+      <div className="mx-auto max-w-6xl">
+        <h2 id="achievements-heading" className="mb-5 font-serif text-4xl tracking-[-0.04em] text-[#292923]">Engineering achievements</h2>
+        <ul className="grid gap-px overflow-hidden rounded-2xl border border-[#ded9ce] bg-[#ded9ce] sm:grid-cols-2 lg:grid-cols-4">
+          {achievements.map(({ value, label }) => (
+            <li key={value} className="bg-[#f1eee6] p-5">
+              <p className="font-serif text-3xl tracking-tight text-[#984c34]">{value}</p>
+              <p className="mt-2 text-sm leading-6 text-[#59564d]">{label}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

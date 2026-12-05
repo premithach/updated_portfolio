@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { RESUME_FILENAME, RESUME_HREF } from "../../constants/site";
 import { useActiveSection } from "../../hooks/useActiveSection";
@@ -17,13 +17,14 @@ const trackedSections = navItems.map(({ sectionId }) => sectionId);
 function navLinkClass(isActive) {
   return `text-sm transition-colors duration-200 ${
     isActive
-      ? "font-medium text-[#b66043]"
-      : "text-[#69675f] hover:text-[#b66043]"
+      ? "font-medium text-[#984c34]"
+      : "text-[#69675f] hover:text-[#984c34]"
   }`;
 }
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const reducedMotion = useReducedMotion();
   const menuButton = useRef(null);
   const activeSection = useActiveSection(trackedSections);
 
@@ -51,7 +52,7 @@ function Navbar() {
           onClick={closeMenu}
           className="font-serif text-xl italic tracking-[-0.04em] text-[#292923]"
         >
-          premitha<span className="text-[#b66043]">.</span>
+          premitha<span className="text-[#984c34]">.</span>
         </a>
 
         {/* Desktop Navigation */}
@@ -74,7 +75,7 @@ function Navbar() {
           download={RESUME_FILENAME}
           target="_blank"
           rel="noreferrer"
-          className="group hidden items-center gap-1.5 rounded-full border border-[#cfc7b9] px-4 py-2 text-sm font-medium text-[#4c4a43] transition-all duration-200 hover:border-[#b66043] hover:bg-[#b66043] hover:text-white md:flex"
+          className="group hidden items-center gap-1.5 rounded-full border border-[#cfc7b9] px-4 py-2 text-sm font-medium text-[#4c4a43] transition-all duration-200 hover:border-[#b66043] hover:bg-[#984c34] hover:text-white md:flex"
         >
           Resume
           <ArrowUpRight
@@ -103,7 +104,7 @@ function Navbar() {
             initial={{ opacity: 0, y: -10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
-            transition={{ duration: 0.2 }}
+            transition={{ duration: reducedMotion ? 0 : 0.2 }}
             className="mx-auto mt-2 max-w-6xl rounded-xl border border-[#ded9ce] bg-[#f7f5ef] p-2 shadow-xl md:hidden"
           >
             {navItems.map((item) => (
@@ -113,7 +114,7 @@ function Navbar() {
                 onClick={closeMenu}
                 className={`block rounded-lg px-4 py-3 text-sm transition-colors hover:bg-[#eeeae1] hover:text-[#292923] ${
                   currentItem(item)
-                    ? "bg-[#eeeae1] font-medium text-[#b66043]"
+                    ? "bg-[#eeeae1] font-medium text-[#984c34]"
                     : "text-[#69675f]"
                 }`}
                 aria-current={currentItem(item)}
@@ -128,7 +129,7 @@ function Navbar() {
               target="_blank"
               rel="noreferrer"
               onClick={closeMenu}
-              className="mt-1 flex items-center justify-between rounded-lg bg-[#b66043] px-4 py-3 text-sm font-semibold text-white"
+              className="mt-1 flex items-center justify-between rounded-lg bg-[#984c34] px-4 py-3 text-sm font-semibold text-white"
             >
               Resume
               <ArrowUpRight size={16} />
