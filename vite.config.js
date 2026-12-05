@@ -1,8 +1,10 @@
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import { writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import process from "node:process";
+import { portfolioPages } from "./src/constants/pages.js";
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
@@ -51,14 +53,23 @@ export default defineConfig(({ mode }) => {
 
           return out;
         },
-        closeBundle() {
+        writeBundle() {
+          const dist = resolve(process.cwd(), "dist");
+          const homeHtml = readFileSync(join(dist, "index.html"), "utf8");
+          for (const [path, label] of Object.entries(portfolioPages)) {
+            const directory = join(dist, path);
+            mkdirSync(directory, { recursive: true });
+            const html = homeHtml
+              .replaceAll("Premitha Chennupati — Frontend Engineer", `${label} | Premitha Chennupati`)
+              .replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${siteUrl}${path}" />`);
+            writeFileSync(join(directory, "index.html"), html);
+          }
+
           if (!siteUrl) return;
 
-          const dist = resolve(process.cwd(), "dist");
           const urls = [
             "/",
-            "/#work",
-            "/#experience",
+            ...Object.keys(portfolioPages),
             "/#skills",
             "/#about",
             "/#contact",

@@ -294,9 +294,6 @@ function ProjectStatusBadge({ status }) {
   );
 }
 
-const projectGridClass =
-  "grid h-full grid-rows-[1fr_auto] gap-8 p-6 sm:p-8";
-
 const testAutomationProject = {
   title: "AI-Powered Test Automation Platform",
   status: "in-progress",
@@ -344,82 +341,51 @@ function TestAutomationPreview() {
 }
 
 function ProjectCard({
-  eyebrow,
   title,
   status,
   tagline,
   description,
-  features,
   technologies,
   liveDemoUrl,
   githubUrl,
   onViewProject,
-  preview: Preview,
   delay = 0,
 }) {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.7, delay }}
-      className="overflow-hidden rounded-3xl bg-[#f1eee6]"
+      transition={{ duration: 0.45, delay }}
+      className="flex flex-col rounded-3xl border border-[#ded9ce] bg-[#f1eee6] p-5 sm:p-7"
     >
-      <div className={projectGridClass}>
-        <div className="flex flex-col justify-between gap-10">
-          <div>
-            <div className="mb-4 flex items-center justify-between gap-3">
-              <span className="font-serif text-lg italic text-[#b66043]">{eyebrow}</span>
-              <ProjectStatusBadge status={status} />
-            </div>
+      <div className="mb-3 self-start">
+        <ProjectStatusBadge status={status} />
+      </div>
 
-            <h3 className="font-serif text-3xl font-normal tracking-[-0.04em] text-[#292923] sm:text-4xl">
-              {title}
-            </h3>
+      <h3 className="font-serif text-3xl font-normal tracking-[-0.04em] text-[#292923] sm:text-4xl">
+        {title}
+      </h3>
+      <p className="mt-2 text-base text-[#4c4a43]">{tagline}</p>
+      <p className="mt-2 text-sm leading-6 text-[#69675f]">{description}</p>
 
-            <p className="mt-3 text-lg text-[#4c4a43]">{tagline}</p>
-
-            <p className="mt-5 min-h-[4.5rem] text-sm leading-6 text-[#77746c]">{description}</p>
-
-            <div className="mt-7 space-y-3">
-              {features.map((feature) => (
-                <div key={feature} className="flex items-center gap-3 text-xs text-[#69675f]">
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#b66043]" />
-                  {feature}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <div className="min-h-[2.75rem]">
-              <div className="flex flex-wrap gap-2">
-                {technologies.map((technology) => (
-                  <span
-                    key={technology}
-                    className="rounded-full border border-[#ded9ce] px-3 py-1.5 text-[11px] text-[#69675f]"
-                  >
-                    {technology}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <ProjectActionButtons
-              liveDemoUrl={liveDemoUrl}
-              onViewProject={onViewProject}
-              githubUrl={githubUrl}
-            />
-          </div>
+      <div className="mt-auto pt-4">
+        <div className="flex flex-wrap gap-2">
+          {technologies.map((technology) => (
+            <span
+              key={technology}
+              className="rounded-full border border-[#ded9ce] px-3 py-1 text-[11px] text-[#69675f]"
+            >
+              {technology}
+            </span>
+          ))}
         </div>
 
-        <motion.div
-          whileHover={{ y: -6 }}
-          transition={{ duration: 0.3 }}
-          className="flex w-full items-center"
-        >
-          <Preview />
-        </motion.div>
+        <ProjectActionButtons
+          liveDemoUrl={liveDemoUrl}
+          onViewProject={onViewProject}
+          githubUrl={githubUrl}
+        />
       </div>
     </motion.article>
   );
@@ -427,8 +393,8 @@ function ProjectCard({
 
 function ProjectActionButtons({ liveDemoUrl, onViewProject, githubUrl }) {
   return (
-    <div className="mt-7 flex flex-wrap gap-3">
-      {liveDemoUrl ? (
+    <div className="mt-4 flex flex-wrap gap-2">
+      {liveDemoUrl && (
         <a
           href={liveDemoUrl}
           target="_blank"
@@ -441,13 +407,6 @@ function ProjectActionButtons({ liveDemoUrl, onViewProject, githubUrl }) {
             className="transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
           />
         </a>
-      ) : (
-        <span
-          className="flex cursor-not-allowed items-center gap-2 rounded-full bg-[#b66043]/35 px-4 py-2.5 text-xs font-semibold text-white/90"
-          title="Live demo coming soon"
-        >
-          Live demo
-        </span>
       )}
 
       <button type="button" onClick={onViewProject} className={projectSecondaryAction}>
@@ -470,7 +429,7 @@ function ProjectActionButtons({ liveDemoUrl, onViewProject, githubUrl }) {
 function ProjectModalActions({ liveDemoUrl, githubUrl }) {
   return (
     <div className="mt-8 flex flex-wrap gap-3 pt-2">
-      {liveDemoUrl ? (
+      {liveDemoUrl && (
         <a
           href={liveDemoUrl}
           target="_blank"
@@ -483,13 +442,6 @@ function ProjectModalActions({ liveDemoUrl, githubUrl }) {
             className="transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
           />
         </a>
-      ) : (
-        <span
-          className="flex cursor-not-allowed items-center gap-2 rounded-full bg-[#b66043]/35 px-4 py-2.5 text-xs font-semibold text-white/90"
-          title="Live demo coming soon"
-        >
-          Live demo
-        </span>
       )}
 
       <a
@@ -509,7 +461,7 @@ function ProjectModalActions({ liveDemoUrl, githubUrl }) {
   );
 }
 
-function ProjectModalShell({ onClose, status, title, subtitle, description, children, liveDemoUrl, githubUrl }) {
+function ProjectModalShell({ onClose, status, title, subtitle, description, children, liveDemoUrl, githubUrl, preview: Preview }) {
   const panelRef = useRef(null);
   useModalA11y({ isOpen: true, onClose, panelRef });
 
@@ -571,6 +523,10 @@ function ProjectModalShell({ onClose, status, title, subtitle, description, chil
 
           {children}
 
+          <div className="mt-6">
+            <Preview />
+          </div>
+
           <ProjectModalActions liveDemoUrl={liveDemoUrl} githubUrl={githubUrl} />
         </motion.div>
       </motion.div>
@@ -592,6 +548,7 @@ function QueueLessModal({ onClose }) {
       description="A full-stack platform that helps customers discover nearby services, join queues remotely, and track their live queue position while giving businesses tools to manage services, customers, and token flow."
       liveDemoUrl="https://queueless-seven-puce.vercel.app/"
       githubUrl="https://github.com/premithach/queueless"
+      preview={QueueLessPreview}
     >
       <div className="mt-8">
         <p className="text-xs uppercase tracking-[0.18em] text-[#8a867b]">What it does</p>
@@ -647,6 +604,7 @@ function ApplyFlowModal({ onClose }) {
       subtitle="Skill-based job application tracker"
       description="ApplyFlow is an end-to-end job search and application management platform designed to centralize job opportunities, application stages, interviews, follow-ups, and skill-based job matching in a single workspace."
       githubUrl="https://github.com/premithach/applyflow"
+      preview={ApplyFlowPreview}
     >
       <div className="mt-8">
         <p className="text-xs uppercase tracking-[0.18em] text-[#8a867b]">
@@ -714,6 +672,7 @@ function PantryModal({ onClose }) {
       description="Pantry at Home helps you see what's in your kitchen, know what to use before it goes off, and get AI-powered recipe ideas from ingredients you already have—so everyday cooking feels a little less wasteful and a lot more doable."
       liveDemoUrl="https://pantry-at-home.vercel.app/"
       githubUrl="https://github.com/premithach/pantry-at-home"
+      preview={PantryPreview}
     >
       <div className="mt-8">
         <p className="text-xs uppercase tracking-[0.18em] text-[#8a867b]">
@@ -792,7 +751,7 @@ function Projects() {
     <>
       <section
         id="work"
-        className="relative bg-[#f7f5ef] px-5 pt-14 pb-10 sm:px-8 lg:pt-16 lg:pb-12"
+        className="relative bg-[#f7f5ef] px-5 py-8 sm:px-8 lg:py-10"
       >
         <div className="mx-auto max-w-6xl">
           {/* Heading */}
@@ -801,83 +760,57 @@ function Projects() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mb-10 max-w-2xl"
+            className="mb-6 max-w-2xl"
           >
             <p className="mb-3 text-xs font-medium tracking-[0.2em] text-[#b66043]">
               A FEW THINGS I’VE MADE
             </p>
 
-            <h2 className="font-serif text-4xl font-normal tracking-[-0.04em] text-[#292923] sm:text-5xl">
+            <h1 className="font-serif text-4xl font-normal tracking-[-0.04em] text-[#292923] sm:text-5xl">
               Little ideas, made real.
-            </h2>
+            </h1>
 
             <p className="mt-4 max-w-xl text-base leading-7 text-[#69675f]">
               Side projects spanning test automation, kitchen inventory, queue management, and job search.
             </p>
           </motion.div>
 
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid gap-4 md:grid-cols-2">
             <ProjectCard
               {...testAutomationProject}
-              eyebrow="Developer tools"
-              features={testAutomationFeatures.map(({ title }) => title)}
               onViewProject={() => setShowTestAutomation(true)}
-              preview={TestAutomationPreview}
             />
 
             <ProjectCard
               delay={0}
-              eyebrow="Pantry at Home"
               title="Pantry at Home"
               status="live"
               tagline="Home kitchen inventory & meal inspiration."
               description="A kitchen dashboard to track what you have, spot what to use soon, and get AI-powered meal ideas from the ingredients already on your shelves."
-              features={[
-                "Overview with pantry stats and use-soon alerts",
-                "Inventory by category with use-by dates",
-                "AI recipe suggestions built from what’s at home",
-                "Shopping list and kitchen preferences",
-              ]}
               technologies={["React", "JavaScript", "Node.js", "MySQL"]}
               liveDemoUrl="https://pantry-at-home.vercel.app/"
               githubUrl="https://github.com/premithach/pantry-at-home"
               onViewProject={() => setShowPantry(true)}
-              preview={PantryPreview}
             />
 
             <ProjectCard
               delay={0.08}
-              eyebrow="QueueLess"
               title="QueueLess"
               status="live"
               tagline="Real-time queue management platform."
               description="A full-stack platform for discovering nearby services, joining queues remotely, and tracking live position—with tools for businesses to manage tokens and flow."
-              features={[
-                "Customer & business workflows",
-                "Location-based service discovery",
-                "Live queue tracking & wait estimates",
-                "Service and token management",
-              ]}
               technologies={["React", "TypeScript", "Node.js", "MySQL"]}
               liveDemoUrl="https://queueless-seven-puce.vercel.app/"
               githubUrl="https://github.com/premithach/queueless"
               onViewProject={() => setShowQueueLess(true)}
-              preview={QueueLessPreview}
             />
 
             <ProjectCard
               delay={0.15}
-              eyebrow="ApplyFlow"
               title="ApplyFlow"
               status="in-progress"
               tagline="Skill-based job application tracker."
               description="A job search workspace that centralizes applications, stages, interviews, follow-ups, and skill-based matching to help candidates stay organized."
-              features={[
-                "Application pipeline tracking",
-                "Skill-based job discovery",
-                "Compatibility scoring",
-                "Advanced search & filtering",
-              ]}
               technologies={[
                 "React",
                 "JavaScript",
@@ -887,7 +820,6 @@ function Projects() {
               ]}
               githubUrl="https://github.com/premithach/applyflow"
               onViewProject={() => setShowApplyFlow(true)}
-              preview={ApplyFlowPreview}
             />
           </div>
 
@@ -904,6 +836,7 @@ function Projects() {
         <ProjectModalShell
           {...testAutomationProject}
           subtitle={testAutomationProject.tagline}
+          preview={TestAutomationPreview}
           onClose={() => setShowTestAutomation(false)}
         >
           <div className="mt-8 grid gap-3 sm:grid-cols-2">

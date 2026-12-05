@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, FileText } from "lucide-react";
+import { ArrowUpRight, FileText } from "lucide-react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { RESUME_FILENAME, RESUME_HREF } from "../../constants/site";
+
+import { EXPERIENCE_PATH, PROJECTS_PATH } from "../../constants/pages";
 
 function Hero() {
   return (
@@ -18,12 +20,12 @@ function Hero() {
             At Peoplebox, I build features that make goal-setting, feedback, and reviews easier for teams.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.3 }} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a href="#work" className="group inline-flex items-center gap-2 rounded-full bg-[#b66043] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#984c34]">See what I’ve made <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>
+            <a href={PROJECTS_PATH} className="group inline-flex items-center gap-2 rounded-full bg-[#b66043] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#984c34]">View projects <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>
             <a
-              href="mailto:premithachennupati@gmail.com"
+              href={EXPERIENCE_PATH}
               className="text-sm text-[#55544e] underline decoration-[#c8c1b5] underline-offset-4 hover:text-[#b66043]"
             >
-              Say hello
+              View experience
             </a>
             <a
               href={RESUME_HREF}
@@ -48,7 +50,6 @@ function Hero() {
           </div>
         </div>
       </div>
-      <a href="#work" className="mx-auto mt-14 hidden w-fit items-center gap-2 text-xs uppercase tracking-[0.16em] text-[#8a867b] lg:flex">A few things I’ve worked on <ArrowDown size={14} /></a>
     </section>
   );
 }

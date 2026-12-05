@@ -4,15 +4,17 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { RESUME_FILENAME, RESUME_HREF } from "../../constants/site";
 import { useActiveSection } from "../../hooks/useActiveSection";
 
+import { EXPERIENCE_PATH, PROJECTS_PATH } from "../../constants/pages";
+
 const navItems = [
-  { label: "Work", href: "#work", sectionId: "work" },
-  { label: "Experience", href: "#experience", sectionId: "experience" },
-  { label: "Engineering", href: "#skills", sectionId: "skills" },
-  { label: "About", href: "#about", sectionId: "about" },
-  { label: "Contact", href: "#contact", sectionId: "contact" },
+  { label: "Projects", href: PROJECTS_PATH },
+  { label: "Experience", href: EXPERIENCE_PATH },
+  { label: "Engineering", href: "/#skills", sectionId: "skills" },
+  { label: "About", href: "/#about", sectionId: "about" },
+  { label: "Contact", href: "/#contact", sectionId: "contact" },
 ];
 
-const trackedSections = navItems.map((item) => item.sectionId);
+const trackedSections = navItems.flatMap(({ sectionId }) => sectionId ? [sectionId] : []);
 
 function navLinkClass(isActive) {
   return `text-sm transition-colors duration-200 ${
@@ -22,9 +24,14 @@ function navLinkClass(isActive) {
   }`;
 }
 
-function Navbar() {
+function Navbar({ pagePath }) {
   const [isOpen, setIsOpen] = useState(false);
   const activeSection = useActiveSection(trackedSections);
+
+  const currentItem = (item) => {
+    if (!item.sectionId) return item.href === pagePath ? "page" : undefined;
+    return pagePath === "/" && item.sectionId === activeSection ? "location" : undefined;
+  };
 
   const closeMenu = () => {
     setIsOpen(false);
@@ -35,7 +42,7 @@ function Navbar() {
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-1 py-1 sm:px-0">
         {/* Logo */}
         <a
-          href="#top"
+          href="/"
           onClick={closeMenu}
           className="font-serif text-xl italic tracking-[-0.04em] text-[#292923]"
         >
@@ -48,8 +55,8 @@ function Navbar() {
             <a
               key={item.label}
               href={item.href}
-              className={navLinkClass(activeSection === item.sectionId)}
-              aria-current={activeSection === item.sectionId ? "page" : undefined}
+              className={navLinkClass(Boolean(currentItem(item)))}
+              aria-current={currentItem(item)}
             >
               {item.label}
             </a>
@@ -98,11 +105,11 @@ function Navbar() {
                 href={item.href}
                 onClick={closeMenu}
                 className={`block rounded-lg px-4 py-3 text-sm transition-colors hover:bg-[#eeeae1] hover:text-[#292923] ${
-                  activeSection === item.sectionId
+                  currentItem(item)
                     ? "bg-[#eeeae1] font-medium text-[#b66043]"
                     : "text-[#69675f]"
                 }`}
-                aria-current={activeSection === item.sectionId ? "page" : undefined}
+                aria-current={currentItem(item)}
               >
                 {item.label}
               </a>

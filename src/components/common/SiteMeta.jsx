@@ -19,15 +19,25 @@ function setMeta(property, content) {
   node.setAttribute("content", content);
 }
 
-function SiteMeta() {
+import { portfolioPages } from "../../constants/pages";
+
+function SiteMeta({ pagePath }) {
   useEffect(() => {
+    const pageLabel = portfolioPages[pagePath];
+    if (pageLabel) {
+      const title = `${pageLabel} | Premitha Chennupati`;
+      document.title = title;
+      setMeta("og:title", title);
+      setMeta("twitter:title", title);
+    }
+
     if (!SITE_URL) return;
 
     const ogImage = absoluteUrl("/og.png");
 
     setMeta("og:image", ogImage);
     setMeta("twitter:image", ogImage);
-    setMeta("og:url", `${SITE_URL}/`);
+    setMeta("og:url", absoluteUrl(pagePath));
 
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
@@ -35,8 +45,8 @@ function SiteMeta() {
       canonical.setAttribute("rel", "canonical");
       document.head.appendChild(canonical);
     }
-    canonical.setAttribute("href", `${SITE_URL}/`);
-  }, []);
+    canonical.setAttribute("href", absoluteUrl(pagePath));
+  }, [pagePath]);
 
   return null;
 }
