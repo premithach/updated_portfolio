@@ -1,33 +1,20 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import Navbar from "./components/layout/Navbar";
 import ScrollProgress from "./components/common/ScrollProgress";
 
 import Hero from "./components/sections/Hero";
 import Stats from "./components/sections/Stats";
-import WorkShowcase from "./components/sections/WorkShowcase";
+import Projects from "./components/sections/Projects";
+import Experience from "./components/sections/Experience";
 import Skills from "./components/sections/Skills";
 import About from "./components/sections/About";
 import Contact from "./components/sections/Contact";
 import SiteMeta from "./components/common/SiteMeta";
 
-import { EXPERIENCE_LINK, PROJECTS_LINK } from "./constants/pages";
-
 function App() {
-  const [activeWork, setActiveWork] = useState(() =>
-    window.location.hash === EXPERIENCE_LINK ? EXPERIENCE_LINK : PROJECTS_LINK,
-  );
-
   useEffect(() => {
-    function syncWorkView() {
-      const hash = window.location.hash;
-      if (hash === PROJECTS_LINK || hash === EXPERIENCE_LINK) setActiveWork(hash);
-      if (!hash || hash === "#work-showcase") setActiveWork(PROJECTS_LINK);
-    }
-
     const target = document.getElementById(window.location.hash.slice(1));
     target?.scrollIntoView({ behavior: "instant" });
-    window.addEventListener("hashchange", syncWorkView);
-    return () => window.removeEventListener("hashchange", syncWorkView);
   }, []);
 
   return (
@@ -46,7 +33,8 @@ function App() {
       <main id="main">
         <Hero />
         <Stats />
-        <WorkShowcase activeWork={activeWork} />
+        <Projects />
+        <Experience />
         <About />
         <Skills />
         <Contact />

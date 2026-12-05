@@ -67,14 +67,14 @@ const engineeringHighlights = [
 function Experience() {
   return (
     <section
-      aria-label="Experience"
+      id="experience"
+      aria-labelledby="experience-heading"
       className="relative overflow-hidden bg-[#f7f5ef] px-5 pt-5 pb-8 sm:px-8 lg:pb-10"
     >
-      {/* Background Glow */}
-      <div className="pointer-events-none absolute left-[-250px] top-1/3 h-[500px] w-[500px] rounded-full bg-[#b66043]/[0.025] blur-[140px]" />
-
       <div className="relative mx-auto max-w-6xl">
-        {/* Main Experience Card */}
+        <h2 id="experience-heading" className="mb-5 font-serif text-4xl tracking-[-0.04em] text-[#292923] sm:text-5xl">
+          Experience
+        </h2>
         <motion.article
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -83,48 +83,20 @@ function Experience() {
           className="overflow-hidden rounded-3xl bg-[#f1eee6]"
         >
           <div className="p-6 pb-8 sm:p-8 sm:pb-8 lg:p-12 lg:pb-8">
-            {/* Company Header */}
-            <div className="flex flex-col gap-6 pb-8 sm:flex-row sm:items-start sm:justify-between">
-              <div>
-                <div className="flex items-center gap-3">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#b66043]/20 bg-[#b66043]/10 text-sm font-bold text-[#a6533a]">
-                    P
-                  </div>
-
-                  <div>
-                    <h3 className="text-xl font-semibold text-[#292923]">
-                      Peoplebox.ai
-                    </h3>
-
-                    <p className="mt-1 text-xs text-[#79766d]">
-                      Enterprise SaaS
-                    </p>
-                  </div>
+            <header className="mb-6">
+              <h3 className="font-serif text-3xl tracking-tight text-[#292923]">Peoplebox.ai</h3>
+              <p className="mt-1 text-sm text-[#69675f]">Bengaluru, India</p>
+              <dl className="mt-4 divide-y divide-[#ded9ce] border-y border-[#ded9ce]">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
+                  <dt className="text-sm font-semibold text-[#292923]">Software Engineer</dt>
+                  <dd className="text-sm text-[#69675f]">Jul 2025 — Present</dd>
                 </div>
-
-                <div className="mt-6">
-                  <p className="text-2xl font-semibold tracking-tight text-[#292923]">
-                    Software Engineer
-                  </p>
-
-                  <p className="mt-2 text-sm text-[#77746c]">
-                    Peoplebox.ai · Bengaluru, India
-                  </p>
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
+                  <dt className="text-sm font-semibold text-[#292923]">Intern</dt>
+                  <dd className="text-sm text-[#69675f]">Jan 2025 — Jun 2025</dd>
                 </div>
-              </div>
-
-              <div className="sm:text-right">
-                <p className="text-sm font-medium text-[#292923]">
-                  Jul 2025 — Present
-                </p>
-
-                <div className="mt-2 flex flex-wrap gap-2 sm:justify-end">
-                  <span className="rounded-full border border-[#ded9ce] bg-[#e9e5dc] px-3 py-1 text-[10px] text-[#77746c]">
-                    Intern · Jan 2025 — Jun 2025
-                  </span>
-                </div>
-              </div>
-            </div>
+              </dl>
+            </header>
 
             <details className="group/details rounded-xl border border-[#ded9ce] px-4 sm:px-6">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 text-sm font-medium text-[#292923] [&::-webkit-details-marker]:hidden">

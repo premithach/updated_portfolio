@@ -5,7 +5,8 @@ import { RESUME_FILENAME, RESUME_HREF } from "../../constants/site";
 import { useActiveSection } from "../../hooks/useActiveSection";
 
 const navItems = [
-  { label: "Work", href: "#work-showcase", sectionId: "work-showcase" },
+  { label: "Projects", href: "#work", sectionId: "work" },
+  { label: "Experience", href: "#experience", sectionId: "experience" },
   { label: "About", href: "#about", sectionId: "about" },
   { label: "Skills", href: "#skills", sectionId: "skills" },
   { label: "Contact", href: "#contact", sectionId: "contact" },

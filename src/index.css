@@ -37,12 +37,6 @@ button:focus-visible {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
 
-.portfolio-hero {
-  background:
-    radial-gradient(ellipse at 82% 18%, #eadcf1 0%, transparent 48%),
-    linear-gradient(120deg, #f7f5ef 40%, #eee3f2 100%);
-}
-
 .portfolio-workflow::before {
   content: "";
   position: absolute;
@@ -50,11 +44,6 @@ button:focus-visible {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at top right, #6b467e 0%, transparent 65%),
+    radial-gradient(ellipse at top right, #594638 0%, transparent 65%),
     repeating-linear-gradient(135deg, transparent 0 13px, #ffffff0a 13px 14px);
-}
-
-.project-card {
-  border-top: 3px solid var(--project-accent);
-  background: linear-gradient(120deg, var(--project-tint), #fcfaf6 52%);
 }

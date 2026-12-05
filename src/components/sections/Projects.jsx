@@ -112,7 +112,7 @@ function ServiceCard({ title, category, people, wait }) {
           <h4 className="text-xs font-medium text-[#292923]">{title}</h4>
           <p className="mt-1 text-[10px] text-[#79766d]">{category}</p>
         </div>
-        <span className="rounded-full bg-emerald-400/10 px-2 py-1 text-[9px] text-emerald-700">
+        <span className="rounded-full bg-[#e9e5dc] px-2 py-1 text-[9px] text-[#544b40]">
           Open
         </span>
       </div>
@@ -281,7 +281,7 @@ const projectSecondaryAction =
 function ProjectStatusBadge({ status }) {
   if (status === "live") {
     return (
-      <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-[10px] font-medium text-emerald-800">
+      <span className="rounded-full bg-[#e9e5dc] px-2.5 py-1 text-[10px] font-medium text-[#544b40]">
         Live
       </span>
     );
@@ -343,8 +343,6 @@ function TestAutomationPreview() {
 function ProjectCard({
   title,
   icon: Icon,
-  accent,
-  tint,
   status,
   tagline,
   description,
@@ -360,11 +358,10 @@ function ProjectCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.45, delay }}
-      style={{ "--project-accent": accent, "--project-tint": tint }}
-      className="project-card flex flex-col rounded-3xl border border-[#ded9ce] p-5 transition-shadow hover:shadow-lg sm:p-7"
+      className="flex bg-[#fbf9f5] flex-col rounded-3xl border border-[#ded9ce] p-5 transition-shadow hover:shadow-lg sm:p-7"
     >
       <div className="mb-4 flex items-center justify-between gap-3">
-        <span className="grid size-11 place-items-center rounded-xl border border-current bg-white/60 text-[var(--project-accent)]">
+        <span className="grid size-11 place-items-center rounded-xl border border-[#e4d6c8] bg-[#f3e9df] text-[#a6533a]">
           <Icon size={21} aria-hidden="true" />
         </span>
         <ProjectStatusBadge status={status} />
@@ -473,7 +470,7 @@ function ProjectModalShell({ onClose, status, title, subtitle, description, chil
   useModalA11y({ isOpen: true, onClose, panelRef });
 
   const statusDot =
-    status === "live" ? "bg-emerald-500" : "bg-[#b66043]";
+    status === "live" ? "bg-[#69675f]" : "bg-[#b66043]";
   const statusLabel = status === "live" ? "Live" : "In progress";
 
   return (
@@ -510,7 +507,7 @@ function ProjectModalShell({ onClose, status, title, subtitle, description, chil
             <span className={`h-2 w-2 rounded-full ${statusDot}`} />
             <span
               className={`text-xs font-medium uppercase tracking-[0.15em] ${
-                status === "live" ? "text-emerald-700" : "text-[#a6533a]"
+                status === "live" ? "text-[#544b40]" : "text-[#a6533a]"
               }`}
             >
               {statusLabel}
@@ -757,16 +754,19 @@ function Projects() {
   return (
     <>
       <section
-        aria-label="Projects"
+        id="work"
+        aria-labelledby="projects-heading"
         className="relative bg-[#f7f5ef] px-5 pt-5 pb-8 sm:px-8 lg:pb-10"
       >
         <div className="mx-auto max-w-6xl">
+          <span id="work-showcase" aria-hidden="true" className="block scroll-mt-16" />
+          <h2 id="projects-heading" className="mb-5 font-serif text-4xl tracking-[-0.04em] text-[#292923] sm:text-5xl">
+            Projects
+          </h2>
           <div className="grid gap-4 md:grid-cols-2">
             <ProjectCard
               {...testAutomationProject}
               icon={Sparkles}
-              accent="#75518a"
-              tint="#f1e6f6"
               onViewProject={() => setShowTestAutomation(true)}
             />
 
@@ -774,8 +774,6 @@ function Projects() {
               delay={0}
               title="Pantry at Home"
               icon={Leaf}
-              accent="#4b6b51"
-              tint="#e7eee2"
               status="live"
               tagline="Home kitchen inventory & meal inspiration."
               description="A kitchen dashboard to track what you have, spot what to use soon, and get AI-powered meal ideas from the ingredients already on your shelves."
@@ -789,8 +787,6 @@ function Projects() {
               delay={0.08}
               title="QueueLess"
               icon={Clock3}
-              accent="#42667a"
-              tint="#e5eff4"
               status="live"
               tagline="Real-time queue management platform."
               description="A full-stack platform for discovering nearby services, joining queues remotely, and tracking live position—with tools for businesses to manage tokens and flow."
@@ -804,8 +800,6 @@ function Projects() {
               delay={0.15}
               title="ApplyFlow"
               icon={BriefcaseBusiness}
-              accent="#935638"
-              tint="#f6e8dc"
               status="in-progress"
               tagline="Skill-based job application tracker."
               description="A job search workspace that centralizes applications, stages, interviews, follow-ups, and skill-based matching to help candidates stay organized."
