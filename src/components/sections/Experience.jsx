@@ -67,33 +67,13 @@ const engineeringHighlights = [
 function Experience() {
   return (
     <section
-      className="relative overflow-hidden bg-[#f7f5ef] px-5 py-8 sm:px-8 lg:py-10"
+      aria-label="Experience"
+      className="relative overflow-hidden bg-[#f7f5ef] px-5 pt-5 pb-8 sm:px-8 lg:pb-10"
     >
       {/* Background Glow */}
       <div className="pointer-events-none absolute left-[-250px] top-1/3 h-[500px] w-[500px] rounded-full bg-[#b66043]/[0.025] blur-[140px]" />
 
       <div className="relative mx-auto max-w-6xl">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mb-10 max-w-2xl"
-        >
-          <p className="mb-3 text-xs font-medium tracking-[0.2em] text-[#b66043]">
-            EXPERIENCE
-          </p>
-
-          <h2 className="font-serif text-4xl font-normal tracking-[-0.04em] text-[#292923] sm:text-5xl">
-            What I’ve been working on.
-          </h2>
-
-          <p className="mt-4 text-base leading-7 text-[#69675f]">
-            I’ve grown from intern to Software Engineer at Peoplebox, working on product experiences, AI-assisted goal workflows, and automated testing.
-          </p>
-        </motion.div>
-
         {/* Main Experience Card */}
         <motion.article
           initial={{ opacity: 0, y: 30 }}

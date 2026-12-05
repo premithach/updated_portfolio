@@ -4,17 +4,14 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { RESUME_FILENAME, RESUME_HREF } from "../../constants/site";
 import { useActiveSection } from "../../hooks/useActiveSection";
 
-import { EXPERIENCE_LINK, PROJECTS_LINK } from "../../constants/pages";
-
 const navItems = [
-  { label: "Projects", href: PROJECTS_LINK, sectionId: "work-showcase" },
-  { label: "Experience", href: EXPERIENCE_LINK, sectionId: "work-showcase" },
-  { label: "Skills", href: "/#skills", sectionId: "skills" },
-  { label: "About", href: "/#about", sectionId: "about" },
-  { label: "Contact", href: "/#contact", sectionId: "contact" },
+  { label: "Work", href: "#work-showcase", sectionId: "work-showcase" },
+  { label: "About", href: "#about", sectionId: "about" },
+  { label: "Skills", href: "#skills", sectionId: "skills" },
+  { label: "Contact", href: "#contact", sectionId: "contact" },
 ];
 
-const trackedSections = [...new Set(navItems.map(({ sectionId }) => sectionId))];
+const trackedSections = navItems.map(({ sectionId }) => sectionId);
 
 function navLinkClass(isActive) {
   return `text-sm transition-colors duration-200 ${
@@ -24,15 +21,12 @@ function navLinkClass(isActive) {
   }`;
 }
 
-function Navbar({ activeWork }) {
+function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const activeSection = useActiveSection(trackedSections);
 
-  const currentItem = (item) => {
-    if (item.sectionId !== activeSection) return undefined;
-    if (item.sectionId === "work-showcase" && item.href !== activeWork) return undefined;
-    return "location";
-  };
+  const currentItem = (item) =>
+    item.sectionId === activeSection ? "location" : undefined;
 
   const closeMenu = () => {
     setIsOpen(false);
@@ -84,6 +78,7 @@ function Navbar({ activeWork }) {
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
           aria-label={isOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={isOpen}
           className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#ded9ce] text-[#69675f] transition-colors hover:bg-[#eeeae1] hover:text-[#292923] md:hidden"
         >
           {isOpen ? <X size={18} /> : <Menu size={18} />}

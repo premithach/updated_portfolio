@@ -21,7 +21,7 @@ function App() {
     function syncWorkView() {
       const hash = window.location.hash;
       if (hash === PROJECTS_LINK || hash === EXPERIENCE_LINK) setActiveWork(hash);
-      if (!hash) setActiveWork(PROJECTS_LINK);
+      if (!hash || hash === "#work-showcase") setActiveWork(PROJECTS_LINK);
     }
 
     const target = document.getElementById(window.location.hash.slice(1));
@@ -41,7 +41,7 @@ function App() {
       </a>
       <ScrollProgress />
 
-      <Navbar activeWork={activeWork} />
+      <Navbar />
 
       <main id="main">
         <Hero />

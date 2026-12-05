@@ -342,6 +342,9 @@ function TestAutomationPreview() {
 
 function ProjectCard({
   title,
+  icon: Icon,
+  accent,
+  tint,
   status,
   tagline,
   description,
@@ -357,9 +360,13 @@ function ProjectCard({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.45, delay }}
-      className="flex flex-col rounded-3xl border border-[#ded9ce] bg-[#f1eee6] p-5 sm:p-7"
+      style={{ "--project-accent": accent, "--project-tint": tint }}
+      className="project-card flex flex-col rounded-3xl border border-[#ded9ce] p-5 transition-shadow hover:shadow-lg sm:p-7"
     >
-      <div className="mb-3 self-start">
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <span className="grid size-11 place-items-center rounded-xl border border-current bg-white/60 text-[var(--project-accent)]">
+          <Icon size={21} aria-hidden="true" />
+        </span>
         <ProjectStatusBadge status={status} />
       </div>
 
@@ -750,39 +757,25 @@ function Projects() {
   return (
     <>
       <section
-        className="relative bg-[#f7f5ef] px-5 py-8 sm:px-8 lg:py-10"
+        aria-label="Projects"
+        className="relative bg-[#f7f5ef] px-5 pt-5 pb-8 sm:px-8 lg:pb-10"
       >
         <div className="mx-auto max-w-6xl">
-          {/* Heading */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="mb-6 max-w-2xl"
-          >
-            <p className="mb-3 text-xs font-medium tracking-[0.2em] text-[#b66043]">
-              A FEW THINGS I’VE MADE
-            </p>
-
-            <h2 className="font-serif text-4xl font-normal tracking-[-0.04em] text-[#292923] sm:text-5xl">
-              Little ideas, made real.
-            </h2>
-
-            <p className="mt-4 max-w-xl text-base leading-7 text-[#69675f]">
-              Side projects spanning test automation, kitchen inventory, queue management, and job search.
-            </p>
-          </motion.div>
-
           <div className="grid gap-4 md:grid-cols-2">
             <ProjectCard
               {...testAutomationProject}
+              icon={Sparkles}
+              accent="#75518a"
+              tint="#f1e6f6"
               onViewProject={() => setShowTestAutomation(true)}
             />
 
             <ProjectCard
               delay={0}
               title="Pantry at Home"
+              icon={Leaf}
+              accent="#4b6b51"
+              tint="#e7eee2"
               status="live"
               tagline="Home kitchen inventory & meal inspiration."
               description="A kitchen dashboard to track what you have, spot what to use soon, and get AI-powered meal ideas from the ingredients already on your shelves."
@@ -795,6 +788,9 @@ function Projects() {
             <ProjectCard
               delay={0.08}
               title="QueueLess"
+              icon={Clock3}
+              accent="#42667a"
+              tint="#e5eff4"
               status="live"
               tagline="Real-time queue management platform."
               description="A full-stack platform for discovering nearby services, joining queues remotely, and tracking live position—with tools for businesses to manage tokens and flow."
@@ -807,6 +803,9 @@ function Projects() {
             <ProjectCard
               delay={0.15}
               title="ApplyFlow"
+              icon={BriefcaseBusiness}
+              accent="#935638"
+              tint="#f6e8dc"
               status="in-progress"
               tagline="Skill-based job application tracker."
               description="A job search workspace that centralizes applications, stages, interviews, follow-ups, and skill-based matching to help candidates stay organized."
