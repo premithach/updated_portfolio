@@ -23,7 +23,7 @@ import { FaGithub } from "react-icons/fa";
 import { SiGithub } from "react-icons/si";
 
 const previewFrameClass =
-  "flex h-[21rem] w-full flex-col overflow-hidden rounded-2xl border border-[#ded9ce] bg-[#ebe6dc] shadow-2xl sm:h-[23rem]";
+  "flex w-full flex-col overflow-hidden rounded-2xl border border-[#ded9ce] bg-[#ebe6dc] shadow-sm";
 
 function ProjectBrowserFrame({ siteUrl, children }) {
   return (
@@ -299,7 +299,7 @@ const testAutomationProject = {
   status: "in-progress",
   tagline: "From software requirements to Playwright tests.",
   description:
-    "Uses the OpenAI API to turn software requirements into structured test cases covering positive, negative, boundary, and edge scenarios.",
+    "Manual QA takes time to translate requirements into coverage. I’m building a React and FastAPI workflow that uses the OpenAI API to draft structured test cases and generate Playwright scripts.",
   technologies: [
     "React", "JavaScript", "Python", "FastAPI", "OpenAI API",
     "PostgreSQL", "Playwright", "TanStack AI", "AG-UI",
@@ -311,17 +311,22 @@ const testAutomationFeatures = [
   {
     icon: Sparkles,
     title: "Test case generation",
-    description: "Generate structured test cases from software requirements for review and approval.",
+    description: "In development. Draft positive, negative, boundary, and edge cases from software requirements.",
   },
   {
     icon: GitBranch,
     title: "Playwright script generation",
-    description: "Use approved cases and context from GitHub repositories to generate Playwright scripts.",
+    description: "In development. Use approved cases and application context from GitHub to generate Playwright scripts.",
   },
   {
-    icon: Search,
-    title: "AI-assisted failure analysis",
-    description: "Analyze execution logs, screenshots, and error traces to suggest likely causes and debugging steps.",
+    icon: Users,
+    title: "Human approval",
+    description: "The workflow calls for a reviewer to approve cases before script generation. Implementation status is unverified.",
+  },
+  {
+    icon: Package,
+    title: "Isolated Docker execution",
+    description: "Containerized test runs are part of the design. End-to-end execution has not been verified.",
   },
 ];
 
@@ -527,9 +532,10 @@ function ProjectModalShell({ onClose, status, title, subtitle, description, chil
 
           {children}
 
-          <div className="mt-6">
+          <figure className="mt-6">
+            <figcaption className="mb-2 text-xs font-medium text-[#69675f]">Illustrative interface preview</figcaption>
             <Preview />
-          </div>
+          </figure>
 
           <ProjectModalActions liveDemoUrl={liveDemoUrl} githubUrl={githubUrl} />
         </motion.div>
@@ -771,25 +777,12 @@ function Projects() {
             />
 
             <ProjectCard
-              delay={0}
-              title="Pantry at Home"
-              icon={Leaf}
-              status="live"
-              tagline="Home kitchen inventory & meal inspiration."
-              description="A kitchen dashboard to track what you have, spot what to use soon, and get AI-powered meal ideas from the ingredients already on your shelves."
-              technologies={["React", "JavaScript", "Node.js", "MySQL"]}
-              liveDemoUrl="https://pantry-at-home.vercel.app/"
-              githubUrl="https://github.com/premithach/pantry-at-home"
-              onViewProject={() => setShowPantry(true)}
-            />
-
-            <ProjectCard
               delay={0.08}
               title="QueueLess"
               icon={Clock3}
               status="live"
               tagline="Real-time queue management platform."
-              description="A full-stack platform for discovering nearby services, joining queues remotely, and tracking live position—with tools for businesses to manage tokens and flow."
+              description="Physical queues make it hard to plan a visit. I built a React and TypeScript interface with Node.js and MySQL for nearby service discovery, remote queueing, live positions, and business token management."
               technologies={["React", "TypeScript", "Node.js", "MySQL"]}
               liveDemoUrl="https://queueless-seven-puce.vercel.app/"
               githubUrl="https://github.com/premithach/queueless"
@@ -802,7 +795,7 @@ function Projects() {
               icon={BriefcaseBusiness}
               status="in-progress"
               tagline="Skill-based job application tracker."
-              description="A job search workspace that centralizes applications, stages, interviews, follow-ups, and skill-based matching to help candidates stay organized."
+              description="Job seekers often track applications across spreadsheets and inboxes. I’m building a React and Redux Toolkit dashboard backed by Rails and MySQL for application stages, interviews and follow-ups, and skill compatibility."
               technologies={[
                 "React",
                 "JavaScript",
@@ -812,6 +805,19 @@ function Projects() {
               ]}
               githubUrl="https://github.com/premithach/applyflow"
               onViewProject={() => setShowApplyFlow(true)}
+            />
+
+            <ProjectCard
+              delay={0}
+              title="Pantry at Home"
+              icon={Leaf}
+              status="live"
+              tagline="Home kitchen inventory & meal inspiration."
+              description="Food is easy to forget once it’s put away. I built a kitchen inventory dashboard with React, Node.js, and MySQL to track ingredients and use-by dates, manage shopping, and suggest recipes."
+              technologies={["React", "JavaScript", "Node.js", "MySQL"]}
+              liveDemoUrl="https://pantry-at-home.vercel.app/"
+              githubUrl="https://github.com/premithach/pantry-at-home"
+              onViewProject={() => setShowPantry(true)}
             />
           </div>
 
@@ -831,7 +837,8 @@ function Projects() {
           preview={TestAutomationPreview}
           onClose={() => setShowTestAutomation(false)}
         >
-          <div className="mt-8 grid gap-3 sm:grid-cols-2">
+          <p className="mt-6 text-sm font-semibold text-[#292923]">Development and validation status</p>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {testAutomationFeatures.map((feature) => (
               <FeatureItem key={feature.title} {...feature} />
             ))}

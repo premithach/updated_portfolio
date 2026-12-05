@@ -23,12 +23,12 @@ export default defineConfig(({ mode }) => {
                 "@context": "https://schema.org",
                 "@type": "Person",
                 name: "Premitha Chennupati",
-                jobTitle: "Frontend Engineer",
+                jobTitle: "Software Engineer",
                 url: siteUrl,
                 email: "mailto:premithachennupati@gmail.com",
                 sameAs: [
                   "https://github.com/premithach",
-                  "https://www.linkedin.com/in/premitha/",
+                  "https://www.linkedin.com/in/premitha-chennupati/",
                 ],
                 address: {
                   "@type": "PostalAddress",
@@ -64,24 +64,11 @@ export default defineConfig(({ mode }) => {
 
           if (!siteUrl) return;
 
-          const urls = [
-            "/",
-            "/#skills",
-            "/#about",
-            "/#contact",
-          ];
-
           const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls
-  .map(
-    (path) => `  <url>
-    <loc>${siteUrl}${path === "/" ? "/" : path}</loc>
-    <changefreq>monthly</changefreq>
-    <priority>${path === "/" ? "1.0" : "0.8"}</priority>
-  </url>`,
-  )
-  .join("\n")}
+  <url>
+    <loc>${siteUrl}/</loc>
+  </url>
 </urlset>
 `;
 

@@ -12,7 +12,7 @@ const links = [
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/premitha/",
+    href: "https://www.linkedin.com/in/premitha-chennupati/",
     icon: FaLinkedinIn,
   },
   {
@@ -44,16 +44,12 @@ function Contact() {
           <div className="pointer-events-none absolute inset-0 opacity-[0.035] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:40px_40px]" />
 
           <div className="relative">
-            <p className="text-xs font-medium tracking-[0.2em] text-[#b66043]">
-              GET IN TOUCH
-            </p>
-
-            <h2 className="mx-auto mt-5 max-w-3xl font-serif text-4xl font-normal tracking-[-0.045em] text-[#292923] sm:text-5xl lg:text-6xl">
-              Have a good one in mind?
+            <h2 className="mx-auto max-w-3xl font-serif text-4xl font-normal tracking-[-0.045em] text-[#292923] sm:text-5xl lg:text-6xl">
+              Get in touch
             </h2>
 
             <p className="mx-auto mt-5 max-w-xl text-base leading-7 text-[#77746c]">
-              I’m always happy to talk about thoughtful products, frontend work, or a new idea. Drop me a note.
+              For software engineering roles and project inquiries, email me or reach out on LinkedIn.
             </p>
 
             {/* Buttons */}
@@ -64,7 +60,7 @@ function Contact() {
                 className="group flex items-center gap-2 rounded-full bg-[#b66043] px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#984c34]"
               >
                 <Mail size={16} />
-                Get in touch
+                Email me
                 <ArrowUpRight
                   size={15}
                   className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -80,7 +76,7 @@ function Contact() {
                 className="flex items-center gap-2 rounded-xl border border-[#ded9ce] px-5 py-3 text-sm font-semibold text-[#292923] transition-colors hover:border-[#b66043]/40 hover:bg-[#b66043]/5"
               >
                 <FileText size={16} />
-                Premitha Chennupati Resume
+                Download resume
               </a>
             </div>
           </div>
@@ -95,7 +91,7 @@ function Contact() {
                 Premitha Chennupati
               </p>
 
-              <p className="mt-1 text-xs text-[#8a867b]">Frontend Engineer</p>
+              <p className="mt-1 text-xs text-[#8a867b]">Software Engineer</p>
             </div>
 
             {/* Social Links */}

@@ -1,66 +1,21 @@
-import { motion } from "framer-motion";
-
 const stats = [
-  {
-    value: "2",
-    label: "Years experience",
-    description: "Building production web applications",
-  },
-  {
-    value: "20+",
-    label: "Reusable components",
-    description: "Designed for scalable frontend systems",
-  },
-  {
-    value: "30+",
-    label: "REST APIs",
-    description: "Integrated across product workflows",
-  },
-  {
-    value: "4",
-    label: "Full-stack projects",
-    description: "Product ideas brought to life",
-  },
+  { value: "2", label: "Years of experience" },
+  { value: "20+", label: "Reusable React components" },
+  { value: "30+", label: "REST APIs integrated" },
+  { value: "4", label: "Personal projects" },
 ];
 
 function Stats() {
   return (
-    <section className="relative bg-[#eeeae1] px-5 sm:px-8">
-      <div className="mx-auto max-w-6xl">
-        <div className="grid grid-cols-2 lg:grid-cols-4">
-          {stats.map((stat, index) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{
-                duration: 0.5,
-                delay: index * 0.08,
-              }}
-              className="group relative px-4 py-8 transition-colors duration-300 sm:px-6 sm:py-10"
-            >
-              {/* Accent line on hover */}
-              <div className="absolute left-0 top-0 h-px w-0 bg-[#b66043] transition-all duration-300 group-hover:w-full" />
-
-              {/* Number */}
-              <p className="font-serif text-3xl tracking-[-0.04em] text-[#292923] transition-colors duration-300 group-hover:text-[#b66043] sm:text-4xl">
-                {stat.value}
-              </p>
-
-              {/* Label */}
-              <p className="mt-2 text-sm font-medium text-[#4c4a43]">
-                {stat.label}
-              </p>
-
-              {/* Description */}
-              <p className="mt-1.5 text-xs leading-5 text-[#77746c]">
-                {stat.description}
-              </p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
+    <section aria-label="Engineering highlights" className="bg-[#eeeae1] px-5 sm:px-8">
+      <dl className="mx-auto grid max-w-6xl grid-cols-2 gap-x-4 gap-y-5 py-5 lg:grid-cols-4 lg:py-6">
+        {stats.map(({ value, label }) => (
+          <div key={label} className="flex flex-col">
+            <dt className="order-2 mt-1 text-xs font-medium leading-5 text-[#59564d] sm:text-sm">{label}</dt>
+            <dd className="font-serif text-3xl tracking-tight text-[#292923] sm:text-4xl">{value}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

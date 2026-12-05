@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { MotionConfig } from "framer-motion";
 import Navbar from "./components/layout/Navbar";
 import ScrollProgress from "./components/common/ScrollProgress";
 
@@ -18,28 +19,30 @@ function App() {
   }, []);
 
   return (
-    <div className="overflow-x-clip bg-[#f7f5ef]">
-      <SiteMeta />
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-[#292923] focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white focus:outline-none focus:ring-2 focus:ring-[#b66043] focus:ring-offset-2 focus:ring-offset-[#f7f5ef]"
-      >
-        Skip to content
-      </a>
-      <ScrollProgress />
+    <MotionConfig reducedMotion="user">
+      <div className="overflow-x-clip bg-[#f7f5ef]">
+        <SiteMeta />
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-[#292923] focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white focus:outline-none focus:ring-2 focus:ring-[#b66043] focus:ring-offset-2 focus:ring-offset-[#f7f5ef]"
+        >
+          Skip to content
+        </a>
+        <ScrollProgress />
 
-      <Navbar />
+        <Navbar />
 
-      <main id="main">
-        <Hero />
-        <Stats />
-        <Projects />
-        <Experience />
-        <About />
-        <Skills />
-        <Contact />
-      </main>
-    </div>
+        <main id="main">
+          <Hero />
+          <Stats />
+          <Projects />
+          <Experience />
+          <About />
+          <Skills />
+          <Contact />
+        </main>
+      </div>
+    </MotionConfig>
   );
 }
 

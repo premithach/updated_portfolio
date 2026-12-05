@@ -36,14 +36,3 @@ button:focus-visible {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
-
-.portfolio-workflow::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at top right, #594638 0%, transparent 65%),
-    repeating-linear-gradient(135deg, transparent 0 13px, #ffffff0a 13px 14px);
-}

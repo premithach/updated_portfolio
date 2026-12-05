@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { RESUME_FILENAME, RESUME_HREF } from "../../constants/site";
@@ -24,6 +24,7 @@ function navLinkClass(isActive) {
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const menuButton = useRef(null);
   const activeSection = useActiveSection(trackedSections);
 
   const currentItem = (item) =>
@@ -34,7 +35,15 @@ function Navbar() {
   };
 
   return (
-    <header className="fixed left-0 top-0 z-50 w-full border-b border-[#ded9ce]/80 bg-[#f7f5ef]/90 px-4 py-3 backdrop-blur-md sm:px-8">
+    <header
+      className="fixed left-0 top-0 z-50 w-full border-b border-[#ded9ce]/80 bg-[#f7f5ef]/90 px-4 py-3 backdrop-blur-md sm:px-8"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && isOpen) {
+          closeMenu();
+          menuButton.current?.focus();
+        }
+      }}
+    >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-1 py-1 sm:px-0">
         {/* Logo */}
         <a
@@ -76,6 +85,7 @@ function Navbar() {
 
         {/* Mobile Menu Button */}
         <button
+          ref={menuButton}
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
           aria-label={isOpen ? "Close navigation" : "Open navigation"}
