@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 const stats = [
   {
-    value: "1.5+",
+    value: "2",
     label: "Years experience",
     description: "Building production web applications",
   },
@@ -17,7 +17,7 @@ const stats = [
     description: "Integrated across product workflows",
   },
   {
-    value: "3",
+    value: "4",
     label: "Full-stack projects",
     description: "Product ideas brought to life",
   },

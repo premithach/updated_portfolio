@@ -295,7 +295,53 @@ function ProjectStatusBadge({ status }) {
 }
 
 const projectGridClass =
-  "grid items-stretch gap-8 p-6 sm:p-8 lg:grid-cols-2 lg:gap-12 lg:p-12";
+  "grid h-full grid-rows-[1fr_auto] gap-8 p-6 sm:p-8";
+
+const testAutomationProject = {
+  title: "AI-Powered Test Automation Platform",
+  status: "in-progress",
+  tagline: "From software requirements to Playwright tests.",
+  description:
+    "Uses the OpenAI API to turn software requirements into structured test cases covering positive, negative, boundary, and edge scenarios.",
+  technologies: [
+    "React", "JavaScript", "Python", "FastAPI", "OpenAI API",
+    "PostgreSQL", "Playwright", "TanStack AI", "AG-UI",
+  ],
+  githubUrl: "https://github.com/premithach/ai-powered-test-automation-platform",
+};
+
+const testAutomationFeatures = [
+  {
+    icon: Sparkles,
+    title: "Test case generation",
+    description: "Generate structured test cases from software requirements for review and approval.",
+  },
+  {
+    icon: GitBranch,
+    title: "Playwright script generation",
+    description: "Use approved cases and context from GitHub repositories to generate Playwright scripts.",
+  },
+  {
+    icon: Search,
+    title: "AI-assisted failure analysis",
+    description: "Analyze execution logs, screenshots, and error traces to suggest likely causes and debugging steps.",
+  },
+];
+
+function TestAutomationPreview() {
+  return (
+    <ProjectBrowserFrame siteUrl="Test automation workflow">
+      <div className="grid gap-2">
+        {testAutomationFeatures.map(({ icon: Icon, title }) => (
+          <div key={title} className="flex items-center gap-3 rounded-xl border border-[#ded9ce] bg-[#f7f5ef] px-4 py-4">
+            <Icon size={18} aria-hidden="true" className="shrink-0 text-[#a6533a]" />
+            <span className="text-sm font-medium text-[#292923]">{title}</span>
+          </div>
+        ))}
+      </div>
+    </ProjectBrowserFrame>
+  );
+}
 
 function ProjectCard({
   eyebrow,
@@ -322,12 +368,12 @@ function ProjectCard({
       <div className={projectGridClass}>
         <div className="flex flex-col justify-between gap-10">
           <div>
-            <div className="mb-6 flex items-center justify-between gap-3">
+            <div className="mb-4 flex items-center justify-between gap-3">
               <span className="font-serif text-lg italic text-[#b66043]">{eyebrow}</span>
               <ProjectStatusBadge status={status} />
             </div>
 
-            <h3 className="font-serif text-4xl font-normal tracking-[-0.04em] text-[#292923] sm:text-5xl">
+            <h3 className="font-serif text-3xl font-normal tracking-[-0.04em] text-[#292923] sm:text-4xl">
               {title}
             </h3>
 
@@ -737,6 +783,7 @@ function FeatureItem({ icon: Icon, title, description }) {
 --------------------------------------------- */
 
 function Projects() {
+  const [showTestAutomation, setShowTestAutomation] = useState(false);
   const [showQueueLess, setShowQueueLess] = useState(false);
   const [showApplyFlow, setShowApplyFlow] = useState(false);
   const [showPantry, setShowPantry] = useState(false);
@@ -765,11 +812,19 @@ function Projects() {
             </h2>
 
             <p className="mt-4 max-w-xl text-base leading-7 text-[#69675f]">
-              Side projects that started with everyday frustrations and turned into something I wanted to build.
+              Side projects spanning test automation, kitchen inventory, queue management, and job search.
             </p>
           </motion.div>
 
-          <div className="flex flex-col gap-6">
+          <div className="grid gap-6 lg:grid-cols-2">
+            <ProjectCard
+              {...testAutomationProject}
+              eyebrow="Developer tools"
+              features={testAutomationFeatures.map(({ title }) => title)}
+              onViewProject={() => setShowTestAutomation(true)}
+              preview={TestAutomationPreview}
+            />
+
             <ProjectCard
               delay={0}
               eyebrow="Pantry at Home"
@@ -845,6 +900,19 @@ function Projects() {
         </div>
       </section>
 
+      {showTestAutomation && (
+        <ProjectModalShell
+          {...testAutomationProject}
+          subtitle={testAutomationProject.tagline}
+          onClose={() => setShowTestAutomation(false)}
+        >
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            {testAutomationFeatures.map((feature) => (
+              <FeatureItem key={feature.title} {...feature} />
+            ))}
+          </div>
+        </ProjectModalShell>
+      )}
       {showQueueLess && (
         <QueueLessModal onClose={() => setShowQueueLess(false)} />
       )}
