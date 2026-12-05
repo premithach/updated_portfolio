@@ -3,7 +3,7 @@ import { ArrowUpRight, FileText } from "lucide-react";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { RESUME_FILENAME, RESUME_HREF } from "../../constants/site";
 
-import { EXPERIENCE_PATH, PROJECTS_PATH } from "../../constants/pages";
+import { EXPERIENCE_LINK, PROJECTS_LINK } from "../../constants/pages";
 
 function Hero() {
   return (
@@ -20,9 +20,9 @@ function Hero() {
             At Peoplebox, I build features that make goal-setting, feedback, and reviews easier for teams.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.3 }} className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a href={PROJECTS_PATH} className="group inline-flex items-center gap-2 rounded-full bg-[#b66043] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#984c34]">View projects <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>
+            <a href={PROJECTS_LINK} className="group inline-flex items-center gap-2 rounded-full bg-[#b66043] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#984c34]">View projects <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" /></a>
             <a
-              href={EXPERIENCE_PATH}
+              href={EXPERIENCE_LINK}
               className="text-sm text-[#55544e] underline decoration-[#c8c1b5] underline-offset-4 hover:text-[#b66043]"
             >
               View experience

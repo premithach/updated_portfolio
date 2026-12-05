@@ -5,6 +5,8 @@ import {
   Layers3,
   Gauge,
   Server,
+  Sparkles,
+  FlaskConical,
   Wrench,
   ArrowUpRight,
 } from "lucide-react";
@@ -16,11 +18,11 @@ const categories = [
     icon: Code2,
     skills: [
       {
-        name: "React",
+        name: "React.js",
         description: "Component-driven product development",
       },
       {
-        name: "JavaScript",
+        name: "JavaScript (ES6+)",
         description: "Modern ES6+ application development",
       },
       {
@@ -32,7 +34,7 @@ const categories = [
         description: "Client-side routing and navigation",
       },
       {
-        name: "HTML & CSS",
+        name: "HTML5 & CSS3",
         description: "Responsive and accessible interfaces",
       },
       {
@@ -42,6 +44,10 @@ const categories = [
       {
         name: "TypeScript",
         description: "Typed frontend application development",
+      },
+      {
+        name: "Tailwind CSS",
+        description: "Utility classes for layout and styling",
       },
     ],
   },
@@ -101,18 +107,6 @@ const categories = [
         name: "Chrome DevTools",
         description: "Debugging and frontend performance analysis",
       },
-      {
-        name: "Unit Testing",
-        description: "Testing application behavior with Vitest",
-      },
-      {
-        name: "Playwright",
-        description: "Automated browser and end-to-end workflows",
-      },
-      {
-        name: "Vitest",
-        description: "Frontend unit testing",
-      },
     ],
   },
   {
@@ -139,6 +133,64 @@ const categories = [
       {
         name: "REST APIs",
         description: "Designing and consuming application APIs",
+      },
+      {
+        name: "FastAPI",
+        description: "Building REST APIs with Python",
+      },
+      {
+        name: "SQL",
+        description: "Querying and working with relational data",
+      },
+      {
+        name: "PostgreSQL",
+        description: "Relational storage for application data",
+      },
+    ],
+  },
+  {
+    id: "ai",
+    label: "AI & ML",
+    icon: Sparkles,
+    skills: [
+      {
+        name: "Large Language Models (LLMs)",
+        description: "Generating structured test cases from requirements",
+      },
+      {
+        name: "OpenAI API",
+        description: "Integrating model responses into application workflows",
+      },
+      {
+        name: "Prompt Engineering",
+        description: "Guiding model outputs with instructions and examples",
+      },
+      {
+        name: "Retrieval-Augmented Generation (RAG)",
+        description: "Grounding model responses in retrieved application context",
+      },
+    ],
+  },
+  {
+    id: "testing",
+    label: "Testing",
+    icon: FlaskConical,
+    skills: [
+      {
+        name: "Playwright",
+        description: "Automating browser workflows",
+      },
+      {
+        name: "Vitest",
+        description: "Running frontend unit tests",
+      },
+      {
+        name: "Unit Testing",
+        description: "Checking component and utility behavior in isolation",
+      },
+      {
+        name: "End-to-End Testing (E2E)",
+        description: "Verifying complete user journeys",
       },
     ],
   },
@@ -170,6 +222,10 @@ const categories = [
       {
         name: "Docker & AWS",
         description: "Containers and cloud infrastructure",
+      },
+      {
+        name: "Azure",
+        description: "Cloud platform and development tools",
       },
       {
         name: "CI/CD",
@@ -223,8 +279,8 @@ function Skills() {
         </motion.div>
 
         {/* Category Navigation */}
-        <div className="mt-9 overflow-x-auto pb-2">
-          <div className="flex min-w-max gap-2">
+        <div className="mt-7">
+          <div className="flex flex-wrap gap-2">
             {categories.map((category) => {
               const Icon = category.icon;
               const isActive = category.id === activeCategory;
@@ -233,6 +289,7 @@ function Skills() {
                 <button
                   key={category.id}
                   type="button"
+                  aria-pressed={isActive}
                   onClick={() => setActiveCategory(category.id)}
                   className={`flex items-center gap-2 rounded-xl border px-4 py-2.5 text-xs font-medium transition-all duration-300 ${
                     isActive
@@ -291,13 +348,8 @@ function Skills() {
                 }}
                 className="group relative rounded-xl bg-[#f7f5ef] p-6 transition-colors duration-300 hover:bg-[#ebe6dc]"
               >
-                {/* Number */}
-                <span className="text-[10px] text-[#aaa497]">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-
                 {/* Skill */}
-                <h3 className="mt-6 text-sm font-medium text-[#292923]">
+                <h3 className="text-sm font-medium text-[#292923]">
                   {skill.name}
                 </h3>
 

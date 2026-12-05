@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import process from "node:process";
-import { portfolioPages } from "./src/constants/pages.js";
+import { legacyWorkLinks } from "./src/constants/pages.js";
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
@@ -56,20 +56,16 @@ export default defineConfig(({ mode }) => {
         writeBundle() {
           const dist = resolve(process.cwd(), "dist");
           const homeHtml = readFileSync(join(dist, "index.html"), "utf8");
-          for (const [path, label] of Object.entries(portfolioPages)) {
+          for (const path of Object.keys(legacyWorkLinks)) {
             const directory = join(dist, path);
             mkdirSync(directory, { recursive: true });
-            const html = homeHtml
-              .replaceAll("Premitha Chennupati — Frontend Engineer", `${label} | Premitha Chennupati`)
-              .replace(/<link rel="canonical" href="[^"]*"\s*\/?>/, `<link rel="canonical" href="${siteUrl}${path}" />`);
-            writeFileSync(join(directory, "index.html"), html);
+            writeFileSync(join(directory, "index.html"), homeHtml);
           }
 
           if (!siteUrl) return;
 
           const urls = [
             "/",
-            ...Object.keys(portfolioPages),
             "/#skills",
             "/#about",
             "/#contact",

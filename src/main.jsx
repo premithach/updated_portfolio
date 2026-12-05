@@ -2,15 +2,13 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
-import { EXPERIENCE_PATH, PROJECTS_PATH } from './constants/pages.js'
+import { legacyWorkLinks } from './constants/pages.js'
 
-const legacyPath = {
-  '#work': PROJECTS_PATH,
-  '#experience': EXPERIENCE_PATH,
-}[window.location.hash]
+const pathname = window.location.pathname.replace(/\/(?:index\.html)?$/, '') + '/'
+const legacyLink = legacyWorkLinks[pathname]
 
-if (window.location.pathname === '/' && legacyPath) {
-  window.location.replace(legacyPath + window.location.search)
+if (legacyLink) {
+  window.location.replace('/' + window.location.search + legacyLink)
 } else {
   createRoot(document.getElementById('root')).render(
     <StrictMode>

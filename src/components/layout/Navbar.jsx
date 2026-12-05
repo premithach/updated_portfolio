@@ -4,17 +4,17 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { RESUME_FILENAME, RESUME_HREF } from "../../constants/site";
 import { useActiveSection } from "../../hooks/useActiveSection";
 
-import { EXPERIENCE_PATH, PROJECTS_PATH } from "../../constants/pages";
+import { EXPERIENCE_LINK, PROJECTS_LINK } from "../../constants/pages";
 
 const navItems = [
-  { label: "Projects", href: PROJECTS_PATH },
-  { label: "Experience", href: EXPERIENCE_PATH },
-  { label: "Engineering", href: "/#skills", sectionId: "skills" },
+  { label: "Projects", href: PROJECTS_LINK, sectionId: "work-showcase" },
+  { label: "Experience", href: EXPERIENCE_LINK, sectionId: "work-showcase" },
+  { label: "Skills", href: "/#skills", sectionId: "skills" },
   { label: "About", href: "/#about", sectionId: "about" },
   { label: "Contact", href: "/#contact", sectionId: "contact" },
 ];
 
-const trackedSections = navItems.flatMap(({ sectionId }) => sectionId ? [sectionId] : []);
+const trackedSections = [...new Set(navItems.map(({ sectionId }) => sectionId))];
 
 function navLinkClass(isActive) {
   return `text-sm transition-colors duration-200 ${
@@ -24,13 +24,14 @@ function navLinkClass(isActive) {
   }`;
 }
 
-function Navbar({ pagePath }) {
+function Navbar({ activeWork }) {
   const [isOpen, setIsOpen] = useState(false);
   const activeSection = useActiveSection(trackedSections);
 
   const currentItem = (item) => {
-    if (!item.sectionId) return item.href === pagePath ? "page" : undefined;
-    return pagePath === "/" && item.sectionId === activeSection ? "location" : undefined;
+    if (item.sectionId !== activeSection) return undefined;
+    if (item.sectionId === "work-showcase" && item.href !== activeWork) return undefined;
+    return "location";
   };
 
   const closeMenu = () => {

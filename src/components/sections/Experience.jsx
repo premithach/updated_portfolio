@@ -67,7 +67,6 @@ const engineeringHighlights = [
 function Experience() {
   return (
     <section
-      id="experience"
       className="relative overflow-hidden bg-[#f7f5ef] px-5 py-8 sm:px-8 lg:py-10"
     >
       {/* Background Glow */}
@@ -86,9 +85,9 @@ function Experience() {
             EXPERIENCE
           </p>
 
-          <h1 className="font-serif text-4xl font-normal tracking-[-0.04em] text-[#292923] sm:text-5xl">
+          <h2 className="font-serif text-4xl font-normal tracking-[-0.04em] text-[#292923] sm:text-5xl">
             What I’ve been working on.
-          </h1>
+          </h2>
 
           <p className="mt-4 text-base leading-7 text-[#69675f]">
             I’ve grown from intern to Software Engineer at Peoplebox, working on product experiences, AI-assisted goal workflows, and automated testing.

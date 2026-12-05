@@ -750,7 +750,6 @@ function Projects() {
   return (
     <>
       <section
-        id="work"
         className="relative bg-[#f7f5ef] px-5 py-8 sm:px-8 lg:py-10"
       >
         <div className="mx-auto max-w-6xl">
@@ -766,9 +765,9 @@ function Projects() {
               A FEW THINGS I’VE MADE
             </p>
 
-            <h1 className="font-serif text-4xl font-normal tracking-[-0.04em] text-[#292923] sm:text-5xl">
+            <h2 className="font-serif text-4xl font-normal tracking-[-0.04em] text-[#292923] sm:text-5xl">
               Little ideas, made real.
-            </h1>
+            </h2>
 
             <p className="mt-4 max-w-xl text-base leading-7 text-[#69675f]">
               Side projects spanning test automation, kitchen inventory, queue management, and job search.

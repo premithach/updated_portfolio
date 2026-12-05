@@ -1,4 +1,4 @@
-import { PROJECTS_PATH } from "../../constants/pages";
+import { PROJECTS_LINK } from "../../constants/pages";
 import { motion } from "framer-motion";
 import { Code2, Lightbulb, Layers3, ArrowUpRight } from "lucide-react";
 
@@ -76,7 +76,7 @@ function About() {
             {/* Quick Links */}
             <div className="mt-7 flex flex-wrap gap-3">
               <a
-                href={PROJECTS_PATH}
+                href={PROJECTS_LINK}
                 className="group flex items-center gap-2 text-sm font-medium text-[#4c4a43] transition-colors hover:text-[#292923]"
               >
                 Explore my work
