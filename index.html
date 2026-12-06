@@ -10,7 +10,17 @@
       name="description"
       content="Premitha Chennupati is a software engineer in Bengaluru with about two years at Peoplebox.ai. Explore her React, full-stack, and AI application work."
     />
-    <meta name="theme-color" content="#101612" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("portfolio-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {
+        // The system preference still works when browser storage is unavailable.
+      }
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:url" content="__CANONICAL__" />
     <meta property="og:title" content="Premitha Chennupati — Software Engineer" />

@@ -66,13 +66,13 @@ function WorkExplorer() {
   }
 
   return (
-    <aside aria-labelledby="explorer-heading" className="work-explorer isolate min-w-0 rounded-[1.75rem] border border-[#354239] bg-[#131a15] p-3 text-[#f1f5eb] shadow-[0_22px_55px_-30px_#050805] sm:p-5">
+    <aside aria-labelledby="explorer-heading" className="work-explorer isolate min-w-0 rounded-[1.75rem] border border-line bg-layer p-3 text-heading shadow-[0_22px_55px_-30px_var(--tone-deep-shadow)] sm:p-5">
       <div className="relative mb-4 flex items-center gap-2 px-1 pt-1">
-        <span className="size-2 rounded-full bg-[#c9f66f]" aria-hidden="true" />
+        <span className="size-2 rounded-full bg-action-fill" aria-hidden="true" />
         <h2 id="explorer-heading" className="text-sm font-semibold">Explore my work</h2>
       </div>
 
-      <div role="tablist" aria-labelledby="explorer-heading" className="relative grid grid-cols-3 gap-1 rounded-xl border border-[#3d4b3e] bg-[#101611] p-1">
+      <div role="tablist" aria-labelledby="explorer-heading" className="relative grid grid-cols-3 gap-1 rounded-xl border border-line-strong bg-well p-1">
         {views.map(({ id, label, icon: Icon }, index) => (
           <button
             key={id}
@@ -85,8 +85,8 @@ function WorkExplorer() {
             tabIndex={activeIndex === index ? 0 : -1}
             onClick={() => setActiveIndex(index)}
             onKeyDown={(event) => handleTabKey(event, index)}
-            className={`flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-1 text-sm font-medium transition-colors focus-visible:outline-[#d5f781] ${
-              activeIndex === index ? "bg-[#c9f66f] text-[#172009]" : "text-[#d0ddce] hover:bg-white/10"
+            className={`flex min-h-11 items-center justify-center gap-1.5 rounded-lg px-1 text-sm font-medium transition-colors focus-visible:outline-signal ${
+              activeIndex === index ? "bg-action-fill text-action-ink" : "text-detail-copy hover:bg-signal/10"
             }`}
           >
             <Icon size={15} className="hidden shrink-0 min-[380px]:block" aria-hidden="true" />
@@ -104,33 +104,33 @@ function WorkExplorer() {
             aria-labelledby={`explorer-tab-${id}`}
             inert={activeIndex !== index}
             tabIndex={activeIndex === index ? 0 : -1}
-            className={`col-start-1 row-start-1 grid grid-rows-[auto_1fr_auto] gap-4 rounded-xl border border-[#37473a] bg-[#18221a] p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#d5f781] sm:p-4 ${
+            className={`col-start-1 row-start-1 grid grid-rows-[auto_1fr_auto] gap-4 rounded-xl border border-line bg-layer p-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal sm:p-4 ${
               activeIndex === index ? "work-explorer-panel" : "invisible"
             }`}
           >
             <div>
-              <p className="text-sm font-medium text-[#d5f781]">{source}</p>
+              <p className="text-sm font-medium text-signal">{source}</p>
               <h3 className="mt-1 font-display text-2xl leading-tight tracking-tight sm:text-[1.75rem]">{title}</h3>
             </div>
 
             <ol className="grid content-start gap-1">
               {steps.map(({ icon: Icon, label, detail }, stepIndex) => (
                 <li key={label}>
-                  {stepIndex > 0 && <ArrowDown size={12} className="my-0.5 ml-[1.125rem] text-[#96b389]" aria-hidden="true" />}
-                  <div className="flex items-start gap-2.5 rounded-lg border border-[#37473a] bg-[#131a15] px-2.5 py-2">
-                    <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-md bg-[#27351c] text-[#d5f781]">
+                  {stepIndex > 0 && <ArrowDown size={12} className="my-0.5 ml-[1.125rem] text-subtle-copy" aria-hidden="true" />}
+                  <div className="flex items-start gap-2.5 rounded-lg border border-line bg-layer px-2.5 py-2">
+                    <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-md bg-tint text-signal">
                       <Icon size={15} aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
                       <p className="text-sm font-semibold leading-5">{label}</p>
-                      <p className="text-sm leading-5 text-[#c3cfc1]">{detail}</p>
+                      <p className="text-sm leading-5 text-body-copy">{detail}</p>
                     </div>
                   </div>
                 </li>
               ))}
             </ol>
 
-            <a href={href} className="inline-flex min-h-10 w-fit items-center gap-2 text-sm font-semibold text-[#ddfbac] underline-offset-4 hover:underline focus-visible:outline-[#d5f781]">
+            <a href={href} className="inline-flex min-h-10 w-fit items-center gap-2 text-sm font-semibold text-signal underline-offset-4 hover:underline focus-visible:outline-signal">
               {action} <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </div>

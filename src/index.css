@@ -1,37 +1,93 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-page: var(--tone-page);
+  --color-section: var(--tone-section);
+  --color-panel: var(--tone-panel);
+  --color-layer: var(--tone-layer);
+  --color-raised: var(--tone-raised);
+  --color-well: var(--tone-well);
+  --color-hover-surface: var(--tone-hover-surface);
+  --color-tint: var(--tone-tint);
+  --color-line: var(--tone-line);
+  --color-line-strong: var(--tone-line-strong);
+  --color-line-feature: var(--tone-line-feature);
+  --color-heading: var(--tone-heading);
+  --color-body-copy: var(--tone-body-copy);
+  --color-detail-copy: var(--tone-detail-copy);
+  --color-subtle-copy: var(--tone-subtle-copy);
+  --color-signal: var(--tone-signal);
+  --color-action-fill: var(--tone-action-fill);
+  --color-action-hover: var(--tone-action-hover);
+  --color-action-ink: var(--tone-action-ink);
+  --color-hero-wash: var(--tone-hero-wash);
+  --color-featured-wash: var(--tone-featured-wash);
+  --color-contact-wash: var(--tone-contact-wash);
+  --color-explorer-wash: var(--tone-explorer-wash);
+  --color-grid-tint: var(--tone-grid-tint);
+  --color-selection-fill: var(--tone-selection-fill);
+  --color-thumb: var(--tone-thumb);
+  --color-deep-shadow: var(--tone-deep-shadow);
+}
+
 :root {
+  --tone-page: light-dark(#f6f8f3, #101612);
+  --tone-section: light-dark(#eaf0e7, #111914);
+  --tone-panel: light-dark(#ffffff, #141d16);
+  --tone-layer: light-dark(#f0f4ed, #18221b);
+  --tone-raised: light-dark(#f2f6e9, #1a281b);
+  --tone-well: light-dark(#e8eee5, #172019);
+  --tone-hover-surface: light-dark(#e4eedf, #253521);
+  --tone-tint: light-dark(#e1edd8, #27351c);
+  --tone-line: light-dark(#ced9cc, #354438);
+  --tone-line-strong: light-dark(#a8bea4, #536653);
+  --tone-line-feature: light-dark(#8ea98a, #718e60);
+  --tone-heading: light-dark(#1b281d, #edf1e8);
+  --tone-body-copy: light-dark(#3e5042, #bdc8bd);
+  --tone-detail-copy: light-dark(#344839, #d8e0d5);
+  --tone-subtle-copy: light-dark(#506253, #a9b8ac);
+  --tone-signal: light-dark(#416a22, #c9f66f);
+  --tone-action-fill: light-dark(#416a22, #c9f66f);
+  --tone-action-hover: light-dark(#315519, #e0ff96);
+  --tone-action-ink: light-dark(#ffffff, #172009);
+  --tone-hero-wash: light-dark(#e0edcf, #26391e);
+  --tone-featured-wash: light-dark(#e5f0d9, #273820);
+  --tone-contact-wash: light-dark(#dbeccf, #2d4224);
+  --tone-explorer-wash: light-dark(#e0edd3, #253521);
+  --tone-grid-tint: light-dark(#416a220c, #aac9940b);
+  --tone-selection-fill: light-dark(#d7ebc3, #435935);
+  --tone-thumb: light-dark(#aabd9f, #465649);
+  --tone-deep-shadow: light-dark(#567451, #050805);
+
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: "Space Grotesk", Inter, ui-sans-serif, system-ui, sans-serif;
-  color: #edf1e8;
-  background: #101612;
+  color: var(--tone-heading);
+  background: var(--tone-page);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-optical-sizing: auto;
-  --paper: #101612;
-  --ink: #edf1e8;
-  --muted: #a9b8ac;
-  --accent: #c9f66f;
-  --rule: #354438;
 }
 
-html { color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 5rem; }
-body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink); }
+html { color-scheme: light dark; scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html[data-theme="light"] { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+body { margin: 0; min-width: 320px; background: var(--tone-page); color: var(--tone-heading); }
 .font-display { font-family: var(--font-display); }
 a:focus-visible,
 button:focus-visible,
+select:focus-visible,
 [tabindex="0"]:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--tone-signal);
   outline-offset: 3px;
 }
 * { box-sizing: border-box; }
-::selection { background: #435935; color: #edf1e8; }
+::selection { background: var(--tone-selection-fill); color: var(--tone-heading); }
 ::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--paper); }
-::-webkit-scrollbar-thumb { background: #465649; border-radius: 999px; }
-::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+::-webkit-scrollbar-track { background: var(--tone-page); }
+::-webkit-scrollbar-thumb { background: var(--tone-thumb); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--tone-signal); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
@@ -39,10 +95,10 @@ button:focus-visible,
 
 .portfolio-hero {
   background:
-    radial-gradient(ellipse at 79% 23%, #26391e 0%, transparent 56%),
-    linear-gradient(#aac9940b 1px, transparent 1px),
-    linear-gradient(90deg, #aac9940b 1px, transparent 1px),
-    #101612;
+    radial-gradient(ellipse at 79% 23%, var(--tone-hero-wash) 0%, transparent 56%),
+    linear-gradient(var(--tone-grid-tint) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tone-grid-tint) 1px, transparent 1px),
+    var(--tone-page);
   background-size: auto, 40px 40px, 40px 40px, auto;
 }
 
@@ -54,8 +110,8 @@ button:focus-visible,
 .work-explorer {
   position: relative;
   background-image:
-    radial-gradient(ellipse at top right, #253521, transparent 68%),
-    repeating-linear-gradient(135deg, transparent 0 17px, #ffffff08 17px 18px);
+    radial-gradient(ellipse at top right, var(--tone-explorer-wash), transparent 68%),
+    repeating-linear-gradient(135deg, transparent 0 17px, var(--tone-grid-tint) 17px 18px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -71,9 +127,9 @@ button:focus-visible,
 
 
 .featured-project {
-  background-image: linear-gradient(120deg, #273820 0%, #141d16 56%);
+  background-image: linear-gradient(120deg, var(--tone-featured-wash) 0%, var(--tone-panel) 56%);
 }
 
 .contact-surface {
-  background-image: radial-gradient(ellipse at top right, #2d4224, transparent 70%);
+  background-image: radial-gradient(ellipse at top right, var(--tone-contact-wash), transparent 70%);
 }

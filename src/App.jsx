@@ -19,10 +19,10 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="overflow-x-clip bg-[#101612]">
+      <div className="overflow-x-clip bg-page">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-[#edf1e8] focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-[#172009] focus:outline-none focus:ring-2 focus:ring-[#c9f66f] focus:ring-offset-2 focus:ring-offset-[#101612]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-action-fill focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-action-ink focus:outline-none focus:ring-2 focus:ring-signal focus:ring-offset-2 focus:ring-offset-page"
         >
           Skip to content
         </a>
