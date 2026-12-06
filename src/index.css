@@ -18,13 +18,13 @@
 }
 
 html { scroll-behavior: smooth; }
-main > section[id] { scroll-margin-top: 4rem; }
+main > section[id] { scroll-margin-top: 5rem; }
 body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink); }
 .font-serif { font-family: var(--font-serif); }
 a:focus-visible,
 button:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 * { box-sizing: border-box; }
 ::selection { background: #e9c9b9; color: #292923; }
@@ -39,4 +39,9 @@ button:focus-visible {
 
 .portfolio-hero {
   background: linear-gradient(155deg, #efe9de, #f7f5ef 68%);
+}
+
+
+.portfolio-action {
+  @apply inline-flex min-h-11 items-center gap-2 text-sm leading-5 transition-colors;
 }

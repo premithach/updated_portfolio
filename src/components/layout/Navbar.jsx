@@ -15,9 +15,9 @@ const navItems = [
 const trackedSections = navItems.map(({ sectionId }) => sectionId);
 
 function navLinkClass(isActive) {
-  return `text-sm transition-colors duration-200 ${
+  return `inline-flex min-h-10 items-center whitespace-nowrap text-base underline-offset-[7px] transition-colors duration-200 ${
     isActive
-      ? "font-medium text-[#984c34]"
+      ? "font-medium text-[#984c34] underline decoration-2"
       : "text-[#69675f] hover:text-[#984c34]"
   }`;
 }
@@ -45,7 +45,7 @@ function Navbar() {
         }
       }}
     >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-1 py-1 sm:px-0">
+      <nav aria-label="Main navigation" className="mx-auto flex max-w-6xl items-center justify-between px-1 py-1 sm:px-0">
         {/* Logo */}
         <a
           href="/"
@@ -56,7 +56,7 @@ function Navbar() {
         </a>
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-7 md:flex">
+        <div className="hidden items-center gap-4 md:flex lg:gap-7">
           {navItems.map((item) => (
             <a
               key={item.label}
@@ -75,7 +75,7 @@ function Navbar() {
           download={RESUME_FILENAME}
           target="_blank"
           rel="noreferrer"
-          className="group hidden items-center gap-1.5 rounded-full border border-[#cfc7b9] px-4 py-2 text-sm font-medium text-[#4c4a43] transition-all duration-200 hover:border-[#b66043] hover:bg-[#984c34] hover:text-white md:flex"
+          className="group hidden items-center min-h-11 gap-1.5 rounded-full border border-[#cfc7b9] px-4 py-2 text-base font-medium text-[#4c4a43] transition-all duration-200 hover:border-[#b66043] hover:bg-[#984c34] hover:text-white md:flex"
         >
           Resume
           <ArrowUpRight
@@ -91,7 +91,8 @@ function Navbar() {
           onClick={() => setIsOpen((prev) => !prev)}
           aria-label={isOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={isOpen}
-          className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#ded9ce] text-[#69675f] transition-colors hover:bg-[#eeeae1] hover:text-[#292923] md:hidden"
+          aria-controls={isOpen ? "mobile-navigation" : undefined}
+          className="flex size-11 items-center justify-center rounded-lg border border-[#ded9ce] text-[#69675f] transition-colors hover:bg-[#eeeae1] hover:text-[#292923] md:hidden"
         >
           {isOpen ? <X size={18} /> : <Menu size={18} />}
         </button>
@@ -100,7 +101,9 @@ function Navbar() {
       {/* Mobile Menu */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
+          <motion.nav
+            id="mobile-navigation"
+            aria-label="Mobile navigation"
             initial={{ opacity: 0, y: -10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
@@ -112,9 +115,9 @@ function Navbar() {
                 key={item.label}
                 href={item.href}
                 onClick={closeMenu}
-                className={`block rounded-lg px-4 py-3 text-sm transition-colors hover:bg-[#eeeae1] hover:text-[#292923] ${
+                className={`block rounded-lg px-4 py-3 text-base transition-colors hover:bg-[#eeeae1] hover:text-[#292923] ${
                   currentItem(item)
-                    ? "bg-[#eeeae1] font-medium text-[#984c34]"
+                    ? "bg-[#eeeae1] font-medium text-[#984c34] underline decoration-2"
                     : "text-[#69675f]"
                 }`}
                 aria-current={currentItem(item)}
@@ -129,12 +132,12 @@ function Navbar() {
               target="_blank"
               rel="noreferrer"
               onClick={closeMenu}
-              className="mt-1 flex items-center justify-between rounded-lg bg-[#984c34] px-4 py-3 text-sm font-semibold text-white"
+              className="mt-1 flex items-center justify-between rounded-lg bg-[#984c34] px-4 py-3 text-base font-semibold text-white"
             >
               Resume
               <ArrowUpRight size={16} />
             </a>
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
     </header>

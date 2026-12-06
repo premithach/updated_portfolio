@@ -34,7 +34,7 @@ function ProjectBrowserFrame({ siteUrl, children }) {
           <span className="h-2.5 w-2.5 rounded-full bg-[#d2cabe]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#d2cabe]" />
         </div>
-        <div className="hidden max-w-[min(100%,16rem)] truncate rounded-md border border-[#ded9ce] bg-[#ebe6dc] px-6 py-1 text-[10px] text-[#59564d] sm:block">
+        <div className="hidden max-w-[min(100%,16rem)] truncate rounded-md border border-[#ded9ce] bg-[#ebe6dc] px-6 py-1 text-xs text-[#59564d] sm:block">
           {siteUrl}
         </div>
         <div className="w-10 shrink-0" />
@@ -57,7 +57,7 @@ function QueueLessPreview() {
           <div className="text-sm font-bold text-[#292923]">
             Queue<span className="text-[#984c34]">Less</span>
           </div>
-          <div className="hidden items-center gap-4 text-[10px] text-[#59564d] sm:flex">
+          <div className="hidden items-center gap-4 text-xs text-[#59564d] sm:flex">
             <span>Discover</span>
             <span>My Queues</span>
             <span>History</span>
@@ -66,7 +66,7 @@ function QueueLessPreview() {
         </div>
 
         <div className="mb-3">
-          <p className="text-[10px] uppercase tracking-[0.18em] text-[#984c34]">
+          <p className="text-xs uppercase tracking-[0.18em] text-[#984c34]">
             Find services nearby
           </p>
           <h3 className="mt-1.5 text-lg font-semibold tracking-tight text-[#292923] sm:text-xl">
@@ -81,7 +81,7 @@ function QueueLessPreview() {
           </span>
         </div>
 
-        <div className="mb-3 flex items-center gap-2 text-[10px] text-[#59564d]">
+        <div className="mb-3 flex items-center gap-2 text-xs text-[#59564d]">
           <MapPin size={12} className="text-[#984c34]" />
           Nearby services
         </div>
@@ -110,18 +110,18 @@ function ServiceCard({ title, category, people, wait }) {
       <div className="mb-3 flex items-start justify-between">
         <div>
           <h4 className="text-xs font-medium text-[#292923]">{title}</h4>
-          <p className="mt-1 text-[10px] text-[#59564d]">{category}</p>
+          <p className="mt-1 text-xs text-[#59564d]">{category}</p>
         </div>
-        <span className="rounded-full bg-[#e9e5dc] px-2 py-1 text-[9px] text-[#544b40]">
+        <span className="rounded-full bg-[#e9e5dc] px-2 py-1 text-xs text-[#544b40]">
           Open
         </span>
       </div>
       <div className="space-y-1.5">
-        <div className="flex items-center gap-1.5 text-[10px] text-[#59564d]">
+        <div className="flex items-center gap-1.5 text-xs text-[#59564d]">
           <Users size={11} />
           {people}
         </div>
-        <div className="flex items-center gap-1.5 text-[10px] text-[#59564d]">
+        <div className="flex items-center gap-1.5 text-xs text-[#59564d]">
           <Clock3 size={11} />
           {wait}
         </div>
@@ -139,7 +139,7 @@ function ApplyFlowPreview() {
     <ProjectBrowserFrame siteUrl="ApplyFlow · in progress">
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.18em] text-[#984c34]">
+            <p className="text-xs uppercase tracking-[0.18em] text-[#984c34]">
               Dashboard
             </p>
 
@@ -148,7 +148,7 @@ function ApplyFlowPreview() {
             </h3>
           </div>
 
-          <div className="rounded-lg border border-[#b66043]/20 bg-[#b66043]/10 px-2.5 py-1.5 text-[9px] text-[#87442f]">
+          <div className="rounded-lg border border-[#b66043]/20 bg-[#b66043]/10 px-2.5 py-1.5 text-xs text-[#87442f]">
             12 active
           </div>
         </div>
@@ -161,7 +161,7 @@ function ApplyFlowPreview() {
 
         <div className="min-h-0 flex-1 overflow-hidden rounded-xl border border-[#ded9ce] bg-[#e9e5dc] p-3 sm:p-4">
           <div className="mb-3 flex items-center justify-between">
-            <span className="text-[10px] text-[#59564d]">
+            <span className="text-xs text-[#59564d]">
               Application pipeline
             </span>
 
@@ -201,14 +201,14 @@ function PantryPreview() {
     <ProjectBrowserFrame siteUrl="pantry-at-home.vercel.app">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.18em] text-[#984c34]">
+            <p className="text-xs uppercase tracking-[0.18em] text-[#984c34]">
               Your kitchen
             </p>
             <h3 className="mt-1.5 text-lg font-semibold text-[#292923] sm:text-xl">
               At a glance
             </h3>
           </div>
-          <span className="rounded-full border border-[#ded9ce] bg-[#f7f5ef] px-3 py-1 text-[10px] text-[#69675f]">
+          <span className="rounded-full border border-[#ded9ce] bg-[#f7f5ef] px-3 py-1 text-xs text-[#69675f]">
             7 items
           </span>
         </div>
@@ -232,10 +232,10 @@ function PantryPreview() {
                 </span>
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-medium text-[#292923]">{item.name}</p>
-                  <p className="mt-0.5 text-[10px] text-[#59564d]">{item.detail}</p>
+                  <p className="mt-0.5 text-xs text-[#59564d]">{item.detail}</p>
                 </div>
                 <span
-                  className={`text-[9px] ${item.urgent ? "text-[#87442f]" : "text-[#69675f]"}`}
+                  className={`text-xs ${item.urgent ? "text-[#87442f]" : "text-[#69675f]"}`}
                 >
                   {item.status}
                 </span>
@@ -252,7 +252,7 @@ function MiniStat({ label, value }) {
     <div className="rounded-xl border border-[#ded9ce] bg-[#ebe6dc] p-3">
       <p className="text-lg font-semibold text-[#292923]">{value}</p>
 
-      <p className="mt-1 text-[9px] text-[#59564d]">{label}</p>
+      <p className="mt-1 text-xs text-[#59564d]">{label}</p>
     </div>
   );
 }
@@ -261,12 +261,12 @@ function PipelineRow({ company, companyName, stage }) {
   return (
     <div className="flex items-center justify-between rounded-lg border border-white/5 bg-[#e9e5dc] px-3 py-2.5">
       <div>
-        <p className="text-[10px] font-medium text-[#292923]">{company}</p>
+        <p className="text-xs font-medium text-[#292923]">{company}</p>
 
-        <p className="mt-0.5 text-[9px] text-[#59564d]">{companyName}</p>
+        <p className="mt-0.5 text-xs text-[#59564d]">{companyName}</p>
       </div>
 
-      <span className="rounded-full bg-[#b66043]/10 px-2 py-1 text-[8px] text-[#87442f]">
+      <span className="rounded-full bg-[#b66043]/10 px-2 py-1 text-xs text-[#87442f]">
         {stage}
       </span>
     </div>
@@ -274,21 +274,21 @@ function PipelineRow({ company, companyName, stage }) {
 }
 
 const projectPrimaryAction =
-  "group/link flex items-center gap-2 rounded-full bg-[#984c34] px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#773b29]";
+  "portfolio-action group/link rounded-full bg-[#984c34] px-3.5 font-semibold text-white transition-colors hover:bg-[#773b29]";
 const projectSecondaryAction =
-  "flex items-center gap-2 rounded-xl border border-[#ded9ce] px-4 py-2.5 text-xs font-semibold text-[#292923] transition-colors hover:border-[#b66043]/30 hover:bg-[#b66043]/5";
+  "portfolio-action rounded-xl border border-[#ded9ce] px-3.5 font-semibold text-[#292923] transition-colors hover:border-[#b66043]/30 hover:bg-[#b66043]/5";
 
 function ProjectStatusBadge({ status }) {
   if (status === "live") {
     return (
-      <span className="rounded-full bg-[#e9e5dc] px-2.5 py-1 text-[10px] font-medium text-[#544b40]">
+      <span className="rounded-full bg-[#e9e5dc] px-2.5 py-1 text-sm font-medium leading-5 text-[#544b40]">
         Live
       </span>
     );
   }
 
   return (
-    <span className="rounded-full bg-[#b66043]/10 px-2.5 py-1 text-[10px] font-medium text-[#87442f]">
+    <span className="rounded-full bg-[#b66043]/10 px-2.5 py-1 text-sm font-medium leading-5 text-[#87442f]">
       In progress
     </span>
   );
@@ -349,16 +349,16 @@ function TestAutomationPreview() {
 
 function ProjectWorkflow({ title, steps }) {
   return (
-    <figure className="flex flex-col justify-center rounded-xl border border-[#ded9ce] bg-[#eeeae1] p-4 sm:p-5">
-      <figcaption className="mb-3 text-xs font-semibold text-[#59564d]">{title}</figcaption>
-      <ol className="grid gap-1.5">
+    <figure className="min-w-0 self-stretch overflow-hidden rounded-xl border border-[#d9d0c3] bg-[#eeeae1]">
+      <figcaption className="border-b border-[#d9d0c3] bg-[#e9e2d7] px-4 py-3 text-sm font-semibold leading-5 text-[#4c4a43]">{title}</figcaption>
+      <ol className="grid gap-2 p-3 sm:p-4">
         {steps.map(({ label, status }) => (
-          <li key={label} className="flex items-center justify-between gap-2 rounded-lg border border-[#e3dbcf] bg-[#fbf9f5] px-2.5 py-2 text-xs">
-            <span className="flex items-center gap-2 font-medium text-[#292923]">
-              <span className="size-1.5 shrink-0 rounded-full bg-[#984c34]" aria-hidden="true" />
+          <li key={label} className={`grid gap-1 rounded-lg border border-[#e3dbcf] bg-[#fbf9f5] px-3 py-2.5 text-sm leading-5 ${status ? "sm:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] sm:items-start sm:gap-3" : ""}`}>
+            <span className="flex items-baseline gap-2 font-medium text-[#292923]">
+              <span className="relative -top-0.5 size-1.5 shrink-0 rounded-full bg-[#984c34]" aria-hidden="true" />
               {label}
             </span>
-            {status && <span className="text-right text-[#59564d]">{status}</span>}
+            {status && <span className="pl-3.5 text-[#59564d] sm:pl-0 sm:text-right">{status}</span>}
           </li>
         ))}
       </ol>
@@ -381,8 +381,8 @@ function ProjectCard({
   featured = false,
 }) {
   return (
-    <article className={`grid gap-4 rounded-2xl border bg-[#fbf9f5] p-5 transition-colors hover:border-[#b3a496] ${
-      featured ? "border-[#ba8c79] md:col-span-2 md:grid-cols-[1.2fr_1fr] lg:col-span-3 lg:gap-10 lg:p-8" : "border-[#ded9ce]"
+    <article className={`grid min-w-0 gap-5 rounded-2xl border bg-[#fbf9f5] p-4 transition-[border-color,box-shadow] hover:border-[#b3a496] hover:shadow-sm focus-within:border-[#ba8c79] sm:p-5 ${
+      featured ? "border-[#ba8c79] md:col-span-2 lg:col-span-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-7 lg:p-7" : "border-[#ded9ce] md:row-span-4 md:grid-rows-subgrid"
     }`}>
       <div className="min-w-0">
         <div className="mb-3 flex items-center justify-between gap-3">
@@ -391,26 +391,29 @@ function ProjectCard({
           </span>
           <ProjectStatusBadge status={status} />
         </div>
-        <h3 className={`font-serif tracking-tight text-[#292923] ${featured ? "text-3xl sm:text-4xl" : "text-2xl"}`}>{title}</h3>
-        <p className="mt-2 text-sm font-medium text-[#4c4a43]">{tagline}</p>
-        <p className="mt-2 text-sm leading-6 text-[#59564d]">{description}</p>
+        <h3 className={`font-serif tracking-tight text-[#292923] ${featured ? "text-3xl leading-tight sm:text-4xl" : "text-[1.75rem] leading-tight"}`}>{title}</h3>
+        <p className="mt-2 text-base font-medium leading-6 text-[#4c4a43]">{tagline}</p>
+        <p className="mt-3 text-base leading-relaxed text-[#524d45]">{description}</p>
       </div>
 
       <ProjectWorkflow {...workflow} />
 
-      <div className={`self-end ${featured ? "md:col-span-2" : ""}`}>
-        <ul aria-label="Technology stack" className="flex flex-wrap gap-1.5">
-          {technologies.map((technology) => (
-            <li key={technology} className="rounded-full border border-[#ded9ce] px-2.5 py-1 text-[11px] text-[#59564d]">
-              {technology}
-            </li>
-          ))}
-        </ul>
+      <div className={`flex min-w-0 flex-col gap-4 ${featured ? "lg:col-span-2" : "md:contents"}`}>
+        <div>
+          <ul aria-label="Technology stack" className="flex flex-wrap gap-2">
+            {technologies.map((technology) => (
+              <li key={technology} className="rounded-full border border-[#ded9ce] px-2.5 py-1 text-sm leading-5 text-[#59564d]">
+                {technology}
+              </li>
+            ))}
+          </ul>
 
-        {plannedTechnologies && (
-          <p className="mt-2 text-xs leading-5 text-[#59564d]"><strong>Planned integrations:</strong> {plannedTechnologies}</p>
-        )}
+          {plannedTechnologies && (
+            <p className="mt-3 text-sm leading-6 text-[#59564d]"><strong>Planned integrations:</strong> {plannedTechnologies}</p>
+          )}
+        </div>
         <ProjectActionButtons
+          title={title}
           liveDemoUrl={liveDemoUrl}
           onViewProject={onViewProject}
           githubUrl={githubUrl}
@@ -420,12 +423,13 @@ function ProjectCard({
   );
 }
 
-function ProjectActionButtons({ liveDemoUrl, onViewProject, githubUrl }) {
+function ProjectActionButtons({ title, liveDemoUrl, onViewProject, githubUrl }) {
   return (
-    <div className="mt-4 flex flex-wrap gap-2">
+    <div className="flex flex-wrap items-start gap-2 self-start">
       {liveDemoUrl && (
         <a
           href={liveDemoUrl}
+          aria-label={`Live demo: ${title}`}
           target="_blank"
           rel="noreferrer"
           className={projectPrimaryAction}
@@ -438,12 +442,13 @@ function ProjectActionButtons({ liveDemoUrl, onViewProject, githubUrl }) {
         </a>
       )}
 
-      <button type="button" onClick={onViewProject} className={projectSecondaryAction}>
+      <button type="button" onClick={onViewProject} aria-label={`View project: ${title}`} className={projectSecondaryAction}>
         View project
       </button>
 
       <a
         href={githubUrl}
+        aria-label={`GitHub: ${title}`}
         target="_blank"
         rel="noreferrer"
         className={projectSecondaryAction}
@@ -550,7 +555,7 @@ function ProjectModalShell({ onClose, status, title, subtitle, description, chil
 
           <p className="mt-2 text-base text-[#4c4a43]">{subtitle}</p>
 
-          <p className="mt-5 max-w-2xl text-sm leading-7 text-[#59564d]">{description}</p>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#524d45]">{description}</p>
 
           {children}
 
@@ -612,11 +617,11 @@ function QueueLessModal({ onClose }) {
       <div className="mt-8">
         <p className="text-xs uppercase tracking-[0.18em] text-[#59564d]">Technology</p>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2">
           {["React", "TypeScript", "Node.js", "MySQL"].map((technology) => (
             <span
               key={technology}
-              className="rounded-full border border-[#ded9ce] px-3 py-1.5 text-[11px] text-[#69675f]"
+              className="rounded-full border border-[#ded9ce] px-3 py-1.5 text-sm text-[#69675f]"
             >
               {technology}
             </span>
@@ -672,7 +677,7 @@ function ApplyFlowModal({ onClose }) {
           Technology
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2">
           {[
             "React",
             "JavaScript",
@@ -683,7 +688,7 @@ function ApplyFlowModal({ onClose }) {
           ].map((technology) => (
             <span
               key={technology}
-              className="rounded-full border border-[#ded9ce] px-3 py-1.5 text-[11px] text-[#69675f]"
+              className="rounded-full border border-[#ded9ce] px-3 py-1.5 text-sm text-[#69675f]"
             >
               {technology}
             </span>
@@ -740,11 +745,11 @@ function PantryModal({ onClose }) {
           Technology
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2">
           {["React", "JavaScript", "Node.js", "MySQL"].map((technology) => (
             <span
               key={technology}
-              className="rounded-full border border-[#ded9ce] px-3 py-1.5 text-[11px] text-[#69675f]"
+              className="rounded-full border border-[#ded9ce] px-3 py-1.5 text-sm text-[#69675f]"
             >
               {technology}
             </span>
@@ -764,7 +769,7 @@ function FeatureItem({ icon: Icon, title, description }) {
 
       <h4 className="mt-4 text-sm font-medium text-[#292923]">{title}</h4>
 
-      <p className="mt-1 text-xs leading-5 text-[#59564d]">{description}</p>
+      <p className="mt-1 text-sm leading-6 text-[#59564d]">{description}</p>
     </div>
   );
 }
@@ -791,7 +796,7 @@ function Projects() {
           <h2 id="projects-heading" className="mb-5 font-serif text-4xl tracking-[-0.04em] text-[#292923] sm:text-5xl">
             Projects
           </h2>
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             <ProjectCard
               {...testAutomationProject}
               icon={Sparkles}
