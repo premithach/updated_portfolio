@@ -20,6 +20,10 @@ function Hero() {
           <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-body-copy">
             Around two years at Peoplebox.ai building production interfaces with React and TypeScript. Across the stack, I build with Python, FastAPI, Node.js, and SQL.
           </p>
+          <p className="mt-3 max-w-[54ch] text-sm leading-6 text-body-copy">
+            At Peoplebox.ai, I helped take an eNPS survey platform from technical design to production in{" "}
+            <a href="#experience" className="font-semibold text-signal underline underline-offset-4">three weeks</a>.
+          </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="#work" className="portfolio-action justify-center rounded-lg bg-action-fill px-4 font-bold text-action-ink hover:bg-action-hover">

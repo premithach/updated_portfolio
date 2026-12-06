@@ -347,21 +347,59 @@ function TestAutomationPreview() {
   );
 }
 
-function ProjectWorkflow({ title, steps, featured }) {
+const queueLessProject = {
+  title: "QueueLess",
+  status: "live",
+  tagline: "Real-time queue management platform",
+  description:
+    "I built and deployed QueueLess so customers can find nearby service providers, join a queue before arriving, and see their live position and estimated wait.",
+  technologies: ["React", "TypeScript", "Node.js", "MySQL", "REST APIs"],
+  liveDemoUrl: "https://queueless-seven-puce.vercel.app/",
+  githubUrl: "https://github.com/premithach/queueless",
+};
+
+const applyFlowProject = {
+  title: "ApplyFlow",
+  status: "in-progress",
+  tagline: "Job application management platform",
+  description:
+    "I’m building a workspace to organize opportunities, track application progress, and compare candidate skills with job requirements to surface gaps.",
+  technologies: ["React", "JavaScript", "Redux Toolkit", "Ruby on Rails", "MySQL", "REST APIs"],
+  githubUrl: "https://github.com/premithach/applyflow",
+};
+
+function WorkflowSteps({ steps }) {
+  return (
+    <ol className="grid content-start gap-2">
+      {steps.map(({ label, status }) => (
+        <li key={label} className={`grid gap-1 rounded-lg border border-line bg-panel px-3 py-2.5 text-sm leading-5 ${status ? "sm:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] sm:items-start sm:gap-3" : ""}`}>
+          <span className="flex items-baseline gap-2 font-medium text-heading">
+            <span className="relative -top-0.5 size-1.5 shrink-0 rounded-full bg-action-fill" aria-hidden="true" />
+            {label}
+          </span>
+          {status && <span className="pl-3.5 text-body-copy sm:pl-0 sm:text-right">{status}</span>}
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function ProjectWorkflow({ title, steps, lanes, featured }) {
   return (
     <figure className={`min-w-0 overflow-hidden rounded-xl border border-line bg-well ${featured ? "self-start lg:col-start-2 lg:row-span-2 lg:row-start-1" : "self-stretch"}`}>
       <figcaption className="border-b border-line bg-hover-surface px-4 py-3 text-sm font-semibold leading-5 text-detail-copy">{title}</figcaption>
-      <ol className="grid gap-2 p-3 sm:p-4">
-        {steps.map(({ label, status }) => (
-          <li key={label} className={`grid gap-1 rounded-lg border border-line bg-panel px-3 py-2.5 text-sm leading-5 ${status ? "sm:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] sm:items-start sm:gap-3" : ""}`}>
-            <span className="flex items-baseline gap-2 font-medium text-heading">
-              <span className="relative -top-0.5 size-1.5 shrink-0 rounded-full bg-action-fill" aria-hidden="true" />
-              {label}
-            </span>
-            {status && <span className="pl-3.5 text-body-copy sm:pl-0 sm:text-right">{status}</span>}
-          </li>
-        ))}
-      </ol>
+      {lanes ? (
+        <div className="grid gap-3 p-3 min-[430px]:grid-cols-2 sm:p-4">
+          {lanes.map(({ label, icon: Icon, steps: laneSteps }) => (
+            <div key={label} className="min-w-0">
+              <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-signal"><Icon size={16} aria-hidden="true" /> {label}</p>
+              <WorkflowSteps steps={laneSteps} />
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="p-3 sm:p-4"><WorkflowSteps steps={steps} /></div>
+      )}
     </figure>
   );
 }
@@ -383,7 +421,7 @@ function ProjectCard({
 }) {
   return (
     <article id={id} className={`grid min-w-0 scroll-mt-2 gap-5 rounded-xl border bg-panel p-4 transition-[border-color,box-shadow] hover:border-line-feature hover:shadow-sm focus-within:border-line-feature sm:p-5 ${
-      featured ? "featured-project border-line-feature md:col-span-2 lg:col-span-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-7 lg:p-7" : "border-line md:row-span-4 md:grid-rows-subgrid"
+      featured ? "featured-project border-line-feature md:col-span-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-7 lg:p-7" : "border-line md:row-span-4 md:grid-rows-subgrid"
     }`}>
       <div className="min-w-0">
         <div className="mb-3 flex items-center justify-between gap-3">
@@ -581,15 +619,18 @@ function ProjectModalShell({ onClose, status, title, subtitle, description, chil
 function QueueLessModal({ onClose }) {
   return (
     <ProjectModalShell
+      {...queueLessProject}
       onClose={onClose}
-      status="live"
-      title="QueueLess"
-      subtitle="Real-time queue management platform"
-      description="A full-stack platform that helps customers discover nearby services, join queues remotely, and track their live queue position while giving businesses tools to manage services, customers, and token flow."
-      liveDemoUrl="https://queueless-seven-puce.vercel.app/"
-      githubUrl="https://github.com/premithach/queueless"
+      subtitle={queueLessProject.tagline}
       preview={QueueLessPreview}
     >
+      <section className="mt-6 rounded-xl border border-line bg-well p-4" aria-labelledby="queueless-engineering-heading">
+        <h3 id="queueless-engineering-heading" className="text-base font-semibold text-heading">How queue position stays current</h3>
+        <p className="mt-2 text-sm leading-6 text-body-copy">
+          The React screen refreshes token status through the REST API every 10 seconds while the customer is waiting or being served. On each request, the backend counts earlier tokens that are still active and multiplies that count by the service&apos;s average duration to estimate the wait. When an earlier token is completed, the next refresh reflects the updated count and estimate.
+        </p>
+      </section>
+
       <div className="mt-8">
         <p className="text-xs uppercase tracking-[0.18em] text-body-copy">What it does</p>
 
@@ -602,7 +643,7 @@ function QueueLessModal({ onClose }) {
           <FeatureItem
             icon={MapPin}
             title="Location discovery"
-            description="Find nearby hospitals, salons, restaurants, and more."
+            description="Use location-based discovery, search, and filters to find relevant providers."
           />
           <FeatureItem
             icon={Clock3}
@@ -612,7 +653,7 @@ function QueueLessModal({ onClose }) {
           <FeatureItem
             icon={BriefcaseBusiness}
             title="Business tools"
-            description="Manage services, customers, and token flow from one place."
+            description="Create queues, manage services and tokens, track customers, and review queue history."
           />
         </div>
       </div>
@@ -621,7 +662,7 @@ function QueueLessModal({ onClose }) {
         <p className="text-xs uppercase tracking-[0.18em] text-body-copy">Technology</p>
 
         <div className="flex flex-wrap gap-2">
-          {["React", "TypeScript", "Node.js", "MySQL"].map((technology) => (
+          {queueLessProject.technologies.map((technology) => (
             <span
               key={technology}
               className="rounded-full border border-line px-3 py-1.5 text-sm text-subtle-copy"
@@ -638,12 +679,9 @@ function QueueLessModal({ onClose }) {
 function ApplyFlowModal({ onClose }) {
   return (
     <ProjectModalShell
+      {...applyFlowProject}
       onClose={onClose}
-      status="in-progress"
-      title="ApplyFlow"
-      subtitle="Skill-based job application tracker"
-      description="ApplyFlow is an end-to-end job search and application management platform designed to centralize job opportunities, application stages, interviews, follow-ups, and skill-based job matching in a single workspace."
-      githubUrl="https://github.com/premithach/applyflow"
+      subtitle={applyFlowProject.tagline}
       preview={ApplyFlowPreview}
     >
       <div className="mt-8">
@@ -660,7 +698,7 @@ function ApplyFlowModal({ onClose }) {
           <FeatureItem
             icon={Target}
             title="Skill matching"
-            description="Match candidate skills against job requirements."
+            description="Compare candidate skills with job requirements and show gaps."
           />
           <FeatureItem
             icon={BarChart3}
@@ -669,8 +707,8 @@ function ApplyFlowModal({ onClose }) {
           />
           <FeatureItem
             icon={GitBranch}
-            title="Search & filtering"
-            description="Organize opportunities using advanced filters."
+            title="Opportunity organization"
+            description="Keep job opportunities and their application status in one place."
           />
         </div>
       </div>
@@ -681,14 +719,7 @@ function ApplyFlowModal({ onClose }) {
         </p>
 
         <div className="flex flex-wrap gap-2">
-          {[
-            "React",
-            "JavaScript",
-            "Redux Toolkit",
-            "Ruby on Rails",
-            "REST APIs",
-            "MySQL",
-          ].map((technology) => (
+          {applyFlowProject.technologies.map((technology) => (
             <span
               key={technology}
               className="rounded-full border border-line px-3 py-1.5 text-sm text-subtle-copy"
@@ -799,7 +830,7 @@ function Projects() {
           <h2 id="projects-heading" className="mb-5 font-display text-4xl font-semibold tracking-[-0.045em] text-heading sm:text-5xl">
             Projects
           </h2>
-          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 md:grid-cols-2">
             <ProjectCard
               {...testAutomationProject}
               id="project-test-automation"
@@ -816,34 +847,47 @@ function Projects() {
             />
 
             <ProjectCard
+              {...queueLessProject}
               id="project-queueless"
-              title="QueueLess"
               icon={Clock3}
-              workflow={{ title: "Customer and business workflow", steps: [{ label: "Discover nearby services" }, { label: "Join a queue remotely" }, { label: "Track live position and wait time" }, { label: "Manage queue tokens" }] }}
-              status="live"
-              tagline="Real-time queue management platform."
-              description="Physical queues make it hard to plan a visit. I built a React and TypeScript interface with Node.js and MySQL for nearby service discovery, remote queueing, live positions, and business token management."
-              technologies={["React", "TypeScript", "Node.js", "MySQL"]}
-              liveDemoUrl="https://queueless-seven-puce.vercel.app/"
-              githubUrl="https://github.com/premithach/queueless"
+              featured
+              workflow={{
+                title: "Two sides of the queue",
+                lanes: [
+                  {
+                    label: "Customer",
+                    icon: Users,
+                    steps: [
+                      { label: "Search and filter nearby services" },
+                      { label: "Join remotely and get a token" },
+                      { label: "Track live position and estimated wait" },
+                    ],
+                  },
+                  {
+                    label: "Business",
+                    icon: BriefcaseBusiness,
+                    steps: [
+                      { label: "Create queues and manage services" },
+                      { label: "Track customers and manage tokens" },
+                      { label: "Review queue history" },
+                    ],
+                  },
+                ],
+              }}
               onViewProject={() => setShowQueueLess(true)}
             />
 
             <ProjectCard
-              title="ApplyFlow"
+              {...applyFlowProject}
               icon={BriefcaseBusiness}
-              workflow={{ title: "Application workflow", steps: [{ label: "Track applications and interviews" }, { label: "Organize follow-ups" }, { label: "Compare skills to job requirements" }] }}
-              status="in-progress"
-              tagline="Skill-based job application tracker."
-              description="Job seekers often track applications across spreadsheets and inboxes. I’m building a React and Redux Toolkit dashboard backed by Rails and MySQL for application stages, interviews and follow-ups, and skill compatibility."
-              technologies={[
-                "React",
-                "JavaScript",
-                "Redux Toolkit",
-                "Ruby on Rails",
-                "MySQL",
-              ]}
-              githubUrl="https://github.com/premithach/applyflow"
+              workflow={{
+                title: "Application workflow · In development",
+                steps: [
+                  { label: "Organize job opportunities" },
+                  { label: "Track application progress" },
+                  { label: "Score skill compatibility and identify gaps" },
+                ],
+              }}
               onViewProject={() => setShowApplyFlow(true)}
             />
 

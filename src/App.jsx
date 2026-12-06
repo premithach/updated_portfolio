@@ -37,7 +37,7 @@ function App() {
             <Experience />
             <Stats />
           </div>
-          <div className="mx-auto grid max-w-[76rem] gap-5 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+          <div className="mx-auto grid max-w-[76rem] gap-5 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start">
             <About />
             <Skills />
           </div>

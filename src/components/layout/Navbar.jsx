@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, Menu, SunMoon, X } from "lucide-react";
+import { ArrowUpRight, Menu, Monitor, Moon, Sun, X } from "lucide-react";
 import { RESUME_FILENAME, RESUME_HREF } from "../../constants/site";
 import { useActiveSection } from "../../hooks/useActiveSection";
 
@@ -22,7 +22,13 @@ function navLinkClass(isActive) {
   }`;
 }
 
-function ThemeSelect() {
+const themeOptions = [
+  { value: "light", label: "Light", icon: Sun },
+  { value: "dark", label: "Dark", icon: Moon },
+  { value: "system", label: "System", icon: Monitor },
+];
+
+function ThemeSwitch() {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || "system");
 
   function changeTheme(event) {
@@ -43,19 +49,25 @@ function ThemeSelect() {
   }
 
   return (
-    <div className="relative">
-      <SunMoon size={15} className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-signal" aria-hidden="true" />
-      <select
-        aria-label="Color theme"
-        value={theme}
-        onChange={changeTheme}
-        className="min-h-11 cursor-pointer rounded-lg border border-line-strong bg-panel py-2 pr-2 pl-8 text-sm font-medium text-heading hover:border-signal"
-      >
-        <option value="system">System</option>
-        <option value="light">Light</option>
-        <option value="dark">Dark</option>
-      </select>
-    </div>
+    <fieldset className="flex min-w-0 items-center gap-0.5 rounded-lg border border-line-strong bg-well p-0.5">
+      <legend className="sr-only">Color theme</legend>
+      {themeOptions.map(({ value, label, icon: Icon }) => (
+        <label key={value} className="relative cursor-pointer" title={label}>
+          <input
+            type="radio"
+            name="portfolio-theme"
+            value={value}
+            checked={theme === value}
+            onChange={changeTheme}
+            className="peer sr-only"
+          />
+          <span className="flex size-9 items-center justify-center rounded-md text-subtle-copy transition-colors hover:bg-hover-surface hover:text-heading peer-checked:bg-action-fill peer-checked:text-action-ink peer-checked:hover:bg-action-fill peer-checked:hover:text-action-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal">
+            <Icon size={17} aria-hidden="true" />
+            <span className="sr-only">{label}</span>
+          </span>
+        </label>
+      ))}
+    </fieldset>
   );
 }
 
@@ -107,7 +119,7 @@ function Navbar() {
         </div>
 
         <div className="flex items-center gap-2">
-          <ThemeSelect />
+          <ThemeSwitch />
 
           {/* Desktop Resume */}
           <a

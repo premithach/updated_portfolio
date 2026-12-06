@@ -12,8 +12,8 @@ function Stats() {
         <h2 id="achievements-heading" className="mb-5 font-display text-3xl font-semibold tracking-[-0.04em] text-heading sm:text-4xl">Engineering achievements</h2>
         <ul className="grid gap-3 min-[450px]:grid-cols-2">
           {achievements.map(({ value, label }) => (
-            <li key={value} className="rounded-xl border border-line bg-raised p-4">
-              <p className="font-display text-[clamp(1.65rem,3vw,2.3rem)] font-semibold leading-none tracking-tight text-signal">{value}</p>
+            <li key={value} className="@container min-w-0 rounded-xl border border-line bg-raised p-4">
+              <p className={`wrap-anywhere font-display font-semibold leading-tight tracking-tight text-signal ${value === "Playwright" ? "text-[clamp(1rem,13cqi,1.75rem)]" : "text-[clamp(1.25rem,17cqi,2.3rem)]"}`}>{value}</p>
               <p className="mt-3 text-sm leading-relaxed text-body-copy">{label}</p>
             </li>
           ))}
