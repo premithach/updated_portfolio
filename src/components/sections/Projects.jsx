@@ -347,9 +347,9 @@ function TestAutomationPreview() {
   );
 }
 
-function ProjectWorkflow({ title, steps }) {
+function ProjectWorkflow({ title, steps, featured }) {
   return (
-    <figure className="min-w-0 self-stretch overflow-hidden rounded-xl border border-[#d9d0c3] bg-[#eeeae1]">
+    <figure className={`min-w-0 overflow-hidden rounded-xl border border-[#d9d0c3] bg-[#eeeae1] ${featured ? "self-start lg:col-start-2 lg:row-span-2 lg:row-start-1" : "self-stretch"}`}>
       <figcaption className="border-b border-[#d9d0c3] bg-[#e9e2d7] px-4 py-3 text-sm font-semibold leading-5 text-[#4c4a43]">{title}</figcaption>
       <ol className="grid gap-2 p-3 sm:p-4">
         {steps.map(({ label, status }) => (
@@ -396,9 +396,9 @@ function ProjectCard({
         <p className="mt-3 text-base leading-relaxed text-[#524d45]">{description}</p>
       </div>
 
-      <ProjectWorkflow {...workflow} />
+      <ProjectWorkflow {...workflow} featured={featured} />
 
-      <div className={`flex min-w-0 flex-col gap-4 ${featured ? "lg:col-span-2" : "md:contents"}`}>
+      <div className={`flex min-w-0 flex-col gap-4 ${featured ? "lg:col-start-1 lg:row-start-2" : "md:contents"}`}>
         <div>
           <ul aria-label="Technology stack" className="flex flex-wrap gap-2">
             {technologies.map((technology) => (
@@ -462,7 +462,7 @@ function ProjectActionButtons({ title, liveDemoUrl, onViewProject, githubUrl }) 
 
 function ProjectModalActions({ liveDemoUrl, githubUrl }) {
   return (
-    <div className="mt-8 flex flex-wrap gap-3 pt-2">
+    <footer className="flex shrink-0 flex-wrap gap-2 border-t border-[#ded9ce] bg-[#f1eee6] px-4 py-3 sm:px-8">
       {liveDemoUrl && (
         <a
           href={liveDemoUrl}
@@ -491,7 +491,7 @@ function ProjectModalActions({ liveDemoUrl, githubUrl }) {
           className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
         />
       </a>
-    </div>
+    </footer>
   );
 }
 
@@ -511,7 +511,7 @@ function ProjectModalShell({ onClose, status, title, subtitle, description, chil
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: reducedMotion ? 0 : 0.2 }}
-        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 px-5 py-8 backdrop-blur-sm"
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-3 backdrop-blur-sm sm:p-6"
         onClick={onClose}
       >
         <motion.div
@@ -524,45 +524,47 @@ function ProjectModalShell({ onClose, status, title, subtitle, description, chil
           exit={{ opacity: 0, y: 20, scale: 0.97 }}
           transition={{ duration: reducedMotion ? 0 : 0.25 }}
           onClick={(event) => event.stopPropagation()}
-          className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-[#f1eee6] p-6 shadow-2xl sm:p-8"
+          className="flex max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-[#f1eee6] shadow-2xl sm:max-h-[calc(100dvh-3rem)] sm:rounded-3xl"
         >
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close project details"
-            className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-lg border border-[#ded9ce] text-[#59564d] transition-colors hover:border-[#b66043]/30 hover:text-[#292923]"
-          >
-            <X size={17} />
-          </button>
-
-          <div className="flex items-center gap-2">
-            <span className={`h-2 w-2 rounded-full ${statusDot}`} />
-            <span
-              className={`text-xs font-medium uppercase tracking-[0.15em] ${
-                status === "live" ? "text-[#544b40]" : "text-[#87442f]"
-              }`}
+          <header className="flex shrink-0 items-center justify-between gap-3 border-b border-[#ded9ce] px-4 py-2 sm:px-8">
+            <div className="flex items-center gap-2">
+              <span className={`h-2 w-2 rounded-full ${statusDot}`} aria-hidden="true" />
+              <span className="text-sm font-medium text-[#59564d]">{statusLabel}</span>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close project details"
+              className="flex size-11 items-center justify-center rounded-lg border border-[#ded9ce] text-[#59564d] transition-colors hover:bg-[#e9e2d7] hover:text-[#292923]"
             >
-              {statusLabel}
-            </span>
-          </div>
+              <X size={18} aria-hidden="true" />
+            </button>
+          </header>
 
-          <h2
-            id="project-modal-title"
-            className="mt-4 pr-10 font-serif text-3xl font-normal tracking-[-0.04em] text-[#292923] sm:text-4xl"
+          <div
+            role="region"
+            aria-label="Project details"
+            tabIndex={0}
+            className="min-h-0 overflow-y-auto overscroll-contain px-4 pt-5 pb-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#984c34] sm:px-8 sm:pt-6"
           >
-            {title}
-          </h2>
+            <h2
+              id="project-modal-title"
+              className="font-serif text-3xl font-normal tracking-[-0.04em] text-[#292923] sm:text-4xl"
+            >
+              {title}
+            </h2>
 
-          <p className="mt-2 text-base text-[#4c4a43]">{subtitle}</p>
+            <p className="mt-2 text-base text-[#4c4a43]">{subtitle}</p>
 
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#524d45]">{description}</p>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#524d45]">{description}</p>
 
-          {children}
+            {children}
 
-          <figure className="mt-6">
-            <figcaption className="mb-2 text-xs font-medium text-[#69675f]">Illustrative interface preview</figcaption>
-            <Preview />
-          </figure>
+            <figure className="mt-6">
+              <figcaption className="mb-2 text-xs font-medium text-[#69675f]">Illustrative interface preview</figcaption>
+              <Preview />
+            </figure>
+          </div>
 
           <ProjectModalActions liveDemoUrl={liveDemoUrl} githubUrl={githubUrl} />
         </motion.div>
