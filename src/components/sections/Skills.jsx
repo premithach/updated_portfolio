@@ -8,14 +8,14 @@ const groups = [
 
 function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-heading" className="px-5 py-9 sm:px-8 lg:py-12">
-      <div className="mx-auto max-w-6xl">
-        <h2 id="skills-heading" className="mb-5 font-serif text-4xl tracking-[-0.04em] text-[#292923] sm:text-5xl">Technical skills</h2>
-        <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <section id="skills" aria-labelledby="skills-heading" className="rounded-2xl border border-[#354438] bg-[#141d16] p-5 sm:p-7">
+      <div className="min-w-0">
+        <h2 id="skills-heading" className="mb-5 font-display text-3xl font-semibold tracking-[-0.04em] text-[#edf1e8] sm:text-4xl">Technical skills</h2>
+        <dl className="grid gap-3 sm:grid-cols-2">
           {groups.map(({ title, skills }) => (
-            <div key={title} className="rounded-xl border border-[#ded9ce] bg-[#fbf9f5] p-4 sm:p-5">
-              <dt className="text-lg font-semibold leading-6 text-[#292923]">{title}</dt>
-              <dd className="mt-2 text-base leading-relaxed text-[#524d45]">{skills}</dd>
+            <div key={title} className="rounded-lg border border-[#354438] bg-[#18221b] p-4">
+              <dt className="text-lg font-semibold leading-6 text-[#edf1e8]">{title}</dt>
+              <dd className="mt-2 text-sm leading-relaxed text-[#bdc8bd]">{skills}</dd>
             </div>
           ))}
         </dl>

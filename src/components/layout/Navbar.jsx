@@ -17,8 +17,8 @@ const trackedSections = navItems.map(({ sectionId }) => sectionId);
 function navLinkClass(isActive) {
   return `inline-flex min-h-10 items-center whitespace-nowrap text-base underline-offset-[7px] transition-colors duration-200 ${
     isActive
-      ? "font-medium text-[#984c34] underline decoration-2"
-      : "text-[#69675f] hover:text-[#984c34]"
+      ? "font-medium text-[#c9f66f] underline decoration-2"
+      : "text-[#a9b8ac] hover:text-[#c9f66f]"
   }`;
 }
 
@@ -37,7 +37,7 @@ function Navbar() {
 
   return (
     <header
-      className="fixed left-0 top-0 z-50 w-full border-b border-[#ded9ce]/80 bg-[#f7f5ef]/90 px-4 py-3 backdrop-blur-md sm:px-8"
+      className="fixed left-0 top-0 z-50 w-full border-b border-[#354438]/80 bg-[#101612]/90 px-4 py-3 backdrop-blur-md sm:px-8"
       onKeyDown={(event) => {
         if (event.key === "Escape" && isOpen) {
           closeMenu();
@@ -50,9 +50,9 @@ function Navbar() {
         <a
           href="/"
           onClick={closeMenu}
-          className="font-serif text-xl italic tracking-[-0.04em] text-[#292923]"
+          className="font-display text-lg font-bold tracking-[-0.04em] text-[#edf1e8]"
         >
-          premitha<span className="text-[#984c34]">.</span>
+          Premitha<span className="text-[#c9f66f]">.</span>
         </a>
 
         {/* Desktop Navigation */}
@@ -75,7 +75,7 @@ function Navbar() {
           download={RESUME_FILENAME}
           target="_blank"
           rel="noreferrer"
-          className="group hidden items-center min-h-11 gap-1.5 rounded-full border border-[#cfc7b9] px-4 py-2 text-base font-medium text-[#4c4a43] transition-all duration-200 hover:border-[#b66043] hover:bg-[#984c34] hover:text-white md:flex"
+          className="group hidden items-center min-h-11 gap-1.5 rounded-lg border border-[#425244] px-4 py-2 text-base font-medium text-[#d8e0d5] transition-all duration-200 hover:border-[#c9f66f] hover:bg-[#c9f66f] hover:text-[#172009] md:flex"
         >
           Resume
           <ArrowUpRight
@@ -92,7 +92,7 @@ function Navbar() {
           aria-label={isOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={isOpen}
           aria-controls={isOpen ? "mobile-navigation" : undefined}
-          className="flex size-11 items-center justify-center rounded-lg border border-[#ded9ce] text-[#69675f] transition-colors hover:bg-[#eeeae1] hover:text-[#292923] md:hidden"
+          className="flex size-11 items-center justify-center rounded-lg border border-[#354438] text-[#a9b8ac] transition-colors hover:bg-[#172019] hover:text-[#edf1e8] md:hidden"
         >
           {isOpen ? <X size={18} /> : <Menu size={18} />}
         </button>
@@ -108,17 +108,17 @@ function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: reducedMotion ? 0 : 0.2 }}
-            className="mx-auto mt-2 max-w-6xl rounded-xl border border-[#ded9ce] bg-[#f7f5ef] p-2 shadow-xl md:hidden"
+            className="mx-auto mt-2 max-w-6xl rounded-xl border border-[#354438] bg-[#101612] p-2 shadow-xl md:hidden"
           >
             {navItems.map((item) => (
               <a
                 key={item.label}
                 href={item.href}
                 onClick={closeMenu}
-                className={`block rounded-lg px-4 py-3 text-base transition-colors hover:bg-[#eeeae1] hover:text-[#292923] ${
+                className={`block rounded-lg px-4 py-3 text-base transition-colors hover:bg-[#172019] hover:text-[#edf1e8] ${
                   currentItem(item)
-                    ? "bg-[#eeeae1] font-medium text-[#984c34] underline decoration-2"
-                    : "text-[#69675f]"
+                    ? "bg-[#172019] font-medium text-[#c9f66f] underline decoration-2"
+                    : "text-[#a9b8ac]"
                 }`}
                 aria-current={currentItem(item)}
               >
@@ -132,7 +132,7 @@ function Navbar() {
               target="_blank"
               rel="noreferrer"
               onClick={closeMenu}
-              className="mt-1 flex items-center justify-between rounded-lg bg-[#984c34] px-4 py-3 text-base font-semibold text-white"
+              className="mt-1 flex items-center justify-between rounded-lg bg-[#c9f66f] px-4 py-3 text-base font-semibold text-[#172009]"
             >
               Resume
               <ArrowUpRight size={16} />

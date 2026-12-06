@@ -1,39 +1,42 @@
-import { ArrowUpRight, Download } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Download } from "lucide-react";
 import { RESUME_FILENAME, RESUME_HREF, profiles } from "../../constants/site";
+import WorkExplorer from "./WorkExplorer";
 
 function Hero() {
   return (
-    <section id="top" className="portfolio-hero px-5 pb-12 pt-26 sm:px-8 sm:pb-16 lg:pt-32">
-      <div className="mx-auto max-w-6xl">
-        <div className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm font-medium">
-          <p className="flex items-center gap-3 text-[#59564d]">
-            <span className="h-px w-7 bg-[#984c34]" aria-hidden="true" />
-            Premitha Chennupati · Bengaluru, India
-          </p>
-          <p className="rounded-full border border-[#d9c4b7] bg-[#f6eee6] px-3 py-1.5 text-sm leading-5 text-[#773b29]">
+    <section id="top" className="portfolio-hero px-5 pb-10 pt-26 sm:px-8 sm:pb-16 lg:pt-32">
+      <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] lg:gap-10">
+        <div className="min-w-0">
+          <p className="mb-4 flex w-fit items-center gap-2 rounded-full border border-[#425244] bg-[#162018] px-3 py-1.5 text-sm text-[#d5f781]">
+            <span className="size-1.5 rounded-full bg-[#c9f66f]" aria-hidden="true" />
             Available to start immediately
           </p>
-        </div>
-        <h1 className="max-w-[20ch] text-balance font-serif text-[clamp(2.25rem,6vw,5rem)] leading-[1.08] tracking-[-0.045em] text-[#292923]">
-          Software Engineer building scalable web applications and <span className="text-[#984c34]">AI-powered products.</span>
-        </h1>
-        <div className="mt-7 grid gap-4 border-t border-[#ded9ce] pt-5 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-8">
-          <p className="max-w-[65ch] text-base leading-relaxed text-[#524d45] sm:text-lg">
-            Around two years at Peoplebox.ai building production interfaces with React, JavaScript, and TypeScript. My projects extend across the stack with Python, FastAPI, Node.js, SQL, and AI-assisted test automation.
+          <h1 className="font-display text-[clamp(2.65rem,6.3vw,6rem)] font-bold leading-[0.95] tracking-[-0.075em] text-[#edf1e8]">
+            Premitha<br className="hidden sm:block" /> Chennupati
+          </h1>
+          <p className="mt-5 max-w-[32ch] font-display text-xl font-medium leading-snug text-[#d5f781] sm:text-[1.65rem]">
+            Software engineer building web applications and AI-powered products.
           </p>
-          <div className="flex flex-wrap gap-x-5 gap-y-1 text-base font-medium text-[#59564d]">
-            <a href={profiles.github} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-1.5 underline-offset-4 hover:text-[#984c34] hover:underline">GitHub <ArrowUpRight size={14} aria-hidden="true" /></a>
-            <a href={profiles.linkedin} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-1.5 underline-offset-4 hover:text-[#984c34] hover:underline">LinkedIn <ArrowUpRight size={14} aria-hidden="true" /></a>
+          <p className="mt-4 max-w-[54ch] text-base leading-relaxed text-[#bdc8bd]">
+            Around two years at Peoplebox.ai building production interfaces with React and TypeScript. Across the stack, I build with Python, FastAPI, Node.js, and SQL.
+          </p>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a href="#work" className="portfolio-action justify-center rounded-lg bg-[#c9f66f] px-4 font-bold text-[#172009] hover:bg-[#e0ff96]">
+              View projects <ArrowDownRight size={17} aria-hidden="true" />
+            </a>
+            <a href={RESUME_HREF} download={RESUME_FILENAME} className="portfolio-action justify-center rounded-lg border border-[#536653] bg-[#18231a] px-4 font-semibold text-[#edf1e8] hover:bg-[#253521]">
+              <Download size={16} aria-hidden="true" /> Download resume
+            </a>
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[#354438] pt-3 text-sm text-[#bdc8bd]">
+            <span>Bengaluru, India</span>
+            <a href={profiles.github} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center gap-1.5 hover:text-[#c9f66f]">GitHub <ArrowUpRight size={13} aria-hidden="true" /></a>
+            <a href={profiles.linkedin} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center gap-1.5 hover:text-[#c9f66f]">LinkedIn <ArrowUpRight size={13} aria-hidden="true" /></a>
           </div>
         </div>
-        <div className="mt-6 grid justify-start gap-3 min-[380px]:flex min-[380px]:flex-wrap">
-          <a href="#work" className="portfolio-action justify-center rounded-full bg-[#984c34] px-5 font-semibold text-white hover:bg-[#773b29]">
-            View projects <ArrowUpRight size={16} aria-hidden="true" />
-          </a>
-          <a href={RESUME_HREF} download={RESUME_FILENAME} className="portfolio-action justify-center rounded-full border border-[#cfc7b9] px-5 font-medium text-[#292923] hover:bg-[#eeeae1]">
-            <Download size={16} aria-hidden="true" /> Download resume
-          </a>
-        </div>
+        <WorkExplorer />
       </div>
     </section>
   );

@@ -19,10 +19,10 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="overflow-x-clip bg-[#f7f5ef]">
+      <div className="overflow-x-clip bg-[#101612]">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-[#292923] focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white focus:outline-none focus:ring-2 focus:ring-[#b66043] focus:ring-offset-2 focus:ring-offset-[#f7f5ef]"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-lg focus:bg-[#edf1e8] focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-[#172009] focus:outline-none focus:ring-2 focus:ring-[#c9f66f] focus:ring-offset-2 focus:ring-offset-[#101612]"
         >
           Skip to content
         </a>
@@ -33,10 +33,14 @@ function App() {
         <main id="main" tabIndex={-1}>
           <Hero />
           <Projects />
-          <Experience />
-          <Stats />
-          <About />
-          <Skills />
+          <div className="mx-auto grid max-w-[76rem] gap-5 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,1.55fr)_minmax(0,1fr)]">
+            <Experience />
+            <Stats />
+          </div>
+          <div className="mx-auto grid max-w-[76rem] gap-5 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+            <About />
+            <Skills />
+          </div>
           <Contact />
         </main>
       </div>

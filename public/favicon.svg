@@ -1,12 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="premitha">
-  <rect width="32" height="32" rx="8" fill="#f7f5ef"/>
-  <text
-    x="6"
-    y="22"
-    fill="#292923"
-    font-family="Georgia, &quot;Times New Roman&quot;, serif"
-    font-size="17"
-    font-style="italic"
-  >p</text>
-  <circle cx="24" cy="22" r="3" fill="#b66043"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Premitha">
+  <rect width="32" height="32" rx="7" fill="#101612"/>
+  <path fill="#c9f66f" d="M8 7h8.4a5.8 5.8 0 0 1 0 11.6H12V25H8V7Zm4 3.5v4.6h4a2.3 2.3 0 1 0 0-4.6h-4Z"/>
+  <circle cx="24" cy="24" r="2" fill="#edf1e8"/>
 </svg>

@@ -23,18 +23,18 @@ import { FaGithub } from "react-icons/fa";
 import { SiGithub } from "react-icons/si";
 
 const previewFrameClass =
-  "flex w-full flex-col overflow-hidden rounded-2xl border border-[#ded9ce] bg-[#ebe6dc] shadow-sm";
+  "flex w-full flex-col overflow-hidden rounded-2xl border border-[#354438] bg-[#151e17] shadow-sm";
 
 function ProjectBrowserFrame({ siteUrl, children }) {
   return (
     <div className={previewFrameClass}>
-      <div className="flex shrink-0 items-center justify-between border-b border-[#ded9ce] px-4 py-3">
+      <div className="flex shrink-0 items-center justify-between border-b border-[#354438] px-4 py-3">
         <div className="flex gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-[#d2cabe]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#d2cabe]" />
-          <span className="h-2.5 w-2.5 rounded-full bg-[#d2cabe]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#637363]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#637363]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#637363]" />
         </div>
-        <div className="hidden max-w-[min(100%,16rem)] truncate rounded-md border border-[#ded9ce] bg-[#ebe6dc] px-6 py-1 text-xs text-[#59564d] sm:block">
+        <div className="hidden max-w-[min(100%,16rem)] truncate rounded-md border border-[#354438] bg-[#151e17] px-6 py-1 text-xs text-[#bdc8bd] sm:block">
           {siteUrl}
         </div>
         <div className="w-10 shrink-0" />
@@ -54,35 +54,35 @@ function QueueLessPreview() {
   return (
     <ProjectBrowserFrame siteUrl="queueless-seven-puce.vercel.app">
         <div className="mb-4 flex items-center justify-between">
-          <div className="text-sm font-bold text-[#292923]">
-            Queue<span className="text-[#984c34]">Less</span>
+          <div className="text-sm font-bold text-[#edf1e8]">
+            Queue<span className="text-[#c9f66f]">Less</span>
           </div>
-          <div className="hidden items-center gap-4 text-xs text-[#59564d] sm:flex">
+          <div className="hidden items-center gap-4 text-xs text-[#bdc8bd] sm:flex">
             <span>Discover</span>
             <span>My Queues</span>
             <span>History</span>
           </div>
-          <div className="h-7 w-7 rounded-full bg-[#b66043]/20" />
+          <div className="h-7 w-7 rounded-full bg-[#c9f66f]/20" />
         </div>
 
         <div className="mb-3">
-          <p className="text-xs uppercase tracking-[0.18em] text-[#984c34]">
+          <p className="text-xs uppercase tracking-[0.18em] text-[#c9f66f]">
             Find services nearby
           </p>
-          <h3 className="mt-1.5 text-lg font-semibold tracking-tight text-[#292923] sm:text-xl">
+          <h3 className="mt-1.5 text-lg font-semibold tracking-tight text-[#edf1e8] sm:text-xl">
             Skip the wait. Join the queue remotely.
           </h3>
         </div>
 
-        <div className="mb-3 flex items-center gap-2 rounded-xl border border-[#ded9ce] bg-[#ebe6dc] px-3 py-2.5">
-          <Search size={14} className="text-[#59564d]" />
-          <span className="text-xs text-[#59564d]">
+        <div className="mb-3 flex items-center gap-2 rounded-xl border border-[#354438] bg-[#151e17] px-3 py-2.5">
+          <Search size={14} className="text-[#bdc8bd]" />
+          <span className="text-xs text-[#bdc8bd]">
             Search hospitals, salons, restaurants...
           </span>
         </div>
 
-        <div className="mb-3 flex items-center gap-2 text-xs text-[#59564d]">
-          <MapPin size={12} className="text-[#984c34]" />
+        <div className="mb-3 flex items-center gap-2 text-xs text-[#bdc8bd]">
+          <MapPin size={12} className="text-[#c9f66f]" />
           Nearby services
         </div>
 
@@ -106,22 +106,22 @@ function QueueLessPreview() {
 
 function ServiceCard({ title, category, people, wait }) {
   return (
-    <div className="rounded-xl border border-[#ded9ce] bg-[#ebe6dc] p-4 transition-colors duration-300 hover:border-[#b66043]/30">
+    <div className="rounded-xl border border-[#354438] bg-[#151e17] p-4 transition-colors duration-300 hover:border-[#c9f66f]/30">
       <div className="mb-3 flex items-start justify-between">
         <div>
-          <h4 className="text-xs font-medium text-[#292923]">{title}</h4>
-          <p className="mt-1 text-xs text-[#59564d]">{category}</p>
+          <h4 className="text-xs font-medium text-[#edf1e8]">{title}</h4>
+          <p className="mt-1 text-xs text-[#bdc8bd]">{category}</p>
         </div>
-        <span className="rounded-full bg-[#e9e5dc] px-2 py-1 text-xs text-[#544b40]">
+        <span className="rounded-full bg-[#202b22] px-2 py-1 text-xs text-[#d1dbc9]">
           Open
         </span>
       </div>
       <div className="space-y-1.5">
-        <div className="flex items-center gap-1.5 text-xs text-[#59564d]">
+        <div className="flex items-center gap-1.5 text-xs text-[#bdc8bd]">
           <Users size={11} />
           {people}
         </div>
-        <div className="flex items-center gap-1.5 text-xs text-[#59564d]">
+        <div className="flex items-center gap-1.5 text-xs text-[#bdc8bd]">
           <Clock3 size={11} />
           {wait}
         </div>
@@ -139,16 +139,16 @@ function ApplyFlowPreview() {
     <ProjectBrowserFrame siteUrl="ApplyFlow · in progress">
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <p className="text-xs uppercase tracking-[0.18em] text-[#984c34]">
+            <p className="text-xs uppercase tracking-[0.18em] text-[#c9f66f]">
               Dashboard
             </p>
 
-            <h3 className="mt-1.5 text-lg font-semibold text-[#292923] sm:text-xl">
+            <h3 className="mt-1.5 text-lg font-semibold text-[#edf1e8] sm:text-xl">
               Job applications
             </h3>
           </div>
 
-          <div className="rounded-lg border border-[#b66043]/20 bg-[#b66043]/10 px-2.5 py-1.5 text-xs text-[#87442f]">
+          <div className="rounded-lg border border-[#c9f66f]/20 bg-[#c9f66f]/10 px-2.5 py-1.5 text-xs text-[#d5f781]">
             12 active
           </div>
         </div>
@@ -159,13 +159,13 @@ function ApplyFlowPreview() {
           <MiniStat label="Offers" value="2" />
         </div>
 
-        <div className="min-h-0 flex-1 overflow-hidden rounded-xl border border-[#ded9ce] bg-[#e9e5dc] p-3 sm:p-4">
+        <div className="min-h-0 flex-1 overflow-hidden rounded-xl border border-[#354438] bg-[#202b22] p-3 sm:p-4">
           <div className="mb-3 flex items-center justify-between">
-            <span className="text-xs text-[#59564d]">
+            <span className="text-xs text-[#bdc8bd]">
               Application pipeline
             </span>
 
-            <BriefcaseBusiness size={13} className="text-[#984c34]" />
+            <BriefcaseBusiness size={13} className="text-[#c9f66f]" />
           </div>
 
           <div className="space-y-1.5">
@@ -201,14 +201,14 @@ function PantryPreview() {
     <ProjectBrowserFrame siteUrl="pantry-at-home.vercel.app">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs uppercase tracking-[0.18em] text-[#984c34]">
+            <p className="text-xs uppercase tracking-[0.18em] text-[#c9f66f]">
               Your kitchen
             </p>
-            <h3 className="mt-1.5 text-lg font-semibold text-[#292923] sm:text-xl">
+            <h3 className="mt-1.5 text-lg font-semibold text-[#edf1e8] sm:text-xl">
               At a glance
             </h3>
           </div>
-          <span className="rounded-full border border-[#ded9ce] bg-[#f7f5ef] px-3 py-1 text-xs text-[#69675f]">
+          <span className="rounded-full border border-[#354438] bg-[#101612] px-3 py-1 text-xs text-[#a9b8ac]">
             7 items
           </span>
         </div>
@@ -225,17 +225,17 @@ function PantryPreview() {
             return (
               <div
                 key={item.name}
-                className="flex items-center gap-3 rounded-xl border border-[#ded9ce] bg-[#f7f5ef] px-3 py-3"
+                className="flex items-center gap-3 rounded-xl border border-[#354438] bg-[#101612] px-3 py-3"
               >
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#e9e5dc] text-[#87442f]">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#202b22] text-[#d5f781]">
                   <Icon size={16} />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-medium text-[#292923]">{item.name}</p>
-                  <p className="mt-0.5 text-xs text-[#59564d]">{item.detail}</p>
+                  <p className="text-xs font-medium text-[#edf1e8]">{item.name}</p>
+                  <p className="mt-0.5 text-xs text-[#bdc8bd]">{item.detail}</p>
                 </div>
                 <span
-                  className={`text-xs ${item.urgent ? "text-[#87442f]" : "text-[#69675f]"}`}
+                  className={`text-xs ${item.urgent ? "text-[#d5f781]" : "text-[#a9b8ac]"}`}
                 >
                   {item.status}
                 </span>
@@ -249,24 +249,24 @@ function PantryPreview() {
 
 function MiniStat({ label, value }) {
   return (
-    <div className="rounded-xl border border-[#ded9ce] bg-[#ebe6dc] p-3">
-      <p className="text-lg font-semibold text-[#292923]">{value}</p>
+    <div className="rounded-xl border border-[#354438] bg-[#151e17] p-3">
+      <p className="text-lg font-semibold text-[#edf1e8]">{value}</p>
 
-      <p className="mt-1 text-xs text-[#59564d]">{label}</p>
+      <p className="mt-1 text-xs text-[#bdc8bd]">{label}</p>
     </div>
   );
 }
 
 function PipelineRow({ company, companyName, stage }) {
   return (
-    <div className="flex items-center justify-between rounded-lg border border-white/5 bg-[#e9e5dc] px-3 py-2.5">
+    <div className="flex items-center justify-between rounded-lg border border-white/5 bg-[#202b22] px-3 py-2.5">
       <div>
-        <p className="text-xs font-medium text-[#292923]">{company}</p>
+        <p className="text-xs font-medium text-[#edf1e8]">{company}</p>
 
-        <p className="mt-0.5 text-xs text-[#59564d]">{companyName}</p>
+        <p className="mt-0.5 text-xs text-[#bdc8bd]">{companyName}</p>
       </div>
 
-      <span className="rounded-full bg-[#b66043]/10 px-2 py-1 text-xs text-[#87442f]">
+      <span className="rounded-full bg-[#c9f66f]/10 px-2 py-1 text-xs text-[#d5f781]">
         {stage}
       </span>
     </div>
@@ -274,21 +274,21 @@ function PipelineRow({ company, companyName, stage }) {
 }
 
 const projectPrimaryAction =
-  "portfolio-action group/link rounded-full bg-[#984c34] px-3.5 font-semibold text-white transition-colors hover:bg-[#773b29]";
+  "portfolio-action group/link rounded-full bg-[#c9f66f] px-3.5 font-semibold text-[#172009] transition-colors hover:bg-[#e0ff96]";
 const projectSecondaryAction =
-  "portfolio-action rounded-xl border border-[#ded9ce] px-3.5 font-semibold text-[#292923] transition-colors hover:border-[#b66043]/30 hover:bg-[#b66043]/5";
+  "portfolio-action rounded-xl border border-[#354438] px-3.5 font-semibold text-[#edf1e8] transition-colors hover:border-[#c9f66f]/30 hover:bg-[#c9f66f]/5";
 
 function ProjectStatusBadge({ status }) {
   if (status === "live") {
     return (
-      <span className="rounded-full bg-[#e9e5dc] px-2.5 py-1 text-sm font-medium leading-5 text-[#544b40]">
+      <span className="rounded-full bg-[#202b22] px-2.5 py-1 text-sm font-medium leading-5 text-[#d1dbc9]">
         Live
       </span>
     );
   }
 
   return (
-    <span className="rounded-full bg-[#b66043]/10 px-2.5 py-1 text-sm font-medium leading-5 text-[#87442f]">
+    <span className="rounded-full bg-[#c9f66f]/10 px-2.5 py-1 text-sm font-medium leading-5 text-[#d5f781]">
       In progress
     </span>
   );
@@ -337,9 +337,9 @@ function TestAutomationPreview() {
     <ProjectBrowserFrame siteUrl="Test automation workflow">
       <div className="grid gap-2">
         {testAutomationFeatures.map(({ icon: Icon, title }) => (
-          <div key={title} className="flex items-center gap-3 rounded-xl border border-[#ded9ce] bg-[#f7f5ef] px-4 py-4">
-            <Icon size={18} aria-hidden="true" className="shrink-0 text-[#87442f]" />
-            <span className="text-sm font-medium text-[#292923]">{title}</span>
+          <div key={title} className="flex items-center gap-3 rounded-xl border border-[#354438] bg-[#101612] px-4 py-4">
+            <Icon size={18} aria-hidden="true" className="shrink-0 text-[#d5f781]" />
+            <span className="text-sm font-medium text-[#edf1e8]">{title}</span>
           </div>
         ))}
       </div>
@@ -349,16 +349,16 @@ function TestAutomationPreview() {
 
 function ProjectWorkflow({ title, steps, featured }) {
   return (
-    <figure className={`min-w-0 overflow-hidden rounded-xl border border-[#d9d0c3] bg-[#eeeae1] ${featured ? "self-start lg:col-start-2 lg:row-span-2 lg:row-start-1" : "self-stretch"}`}>
-      <figcaption className="border-b border-[#d9d0c3] bg-[#e9e2d7] px-4 py-3 text-sm font-semibold leading-5 text-[#4c4a43]">{title}</figcaption>
+    <figure className={`min-w-0 overflow-hidden rounded-xl border border-[#344539] bg-[#172019] ${featured ? "self-start lg:col-start-2 lg:row-span-2 lg:row-start-1" : "self-stretch"}`}>
+      <figcaption className="border-b border-[#344539] bg-[#202d22] px-4 py-3 text-sm font-semibold leading-5 text-[#d8e0d5]">{title}</figcaption>
       <ol className="grid gap-2 p-3 sm:p-4">
         {steps.map(({ label, status }) => (
-          <li key={label} className={`grid gap-1 rounded-lg border border-[#e3dbcf] bg-[#fbf9f5] px-3 py-2.5 text-sm leading-5 ${status ? "sm:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] sm:items-start sm:gap-3" : ""}`}>
-            <span className="flex items-baseline gap-2 font-medium text-[#292923]">
-              <span className="relative -top-0.5 size-1.5 shrink-0 rounded-full bg-[#984c34]" aria-hidden="true" />
+          <li key={label} className={`grid gap-1 rounded-lg border border-[#354539] bg-[#141d16] px-3 py-2.5 text-sm leading-5 ${status ? "sm:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)] sm:items-start sm:gap-3" : ""}`}>
+            <span className="flex items-baseline gap-2 font-medium text-[#edf1e8]">
+              <span className="relative -top-0.5 size-1.5 shrink-0 rounded-full bg-[#c9f66f]" aria-hidden="true" />
               {label}
             </span>
-            {status && <span className="pl-3.5 text-[#59564d] sm:pl-0 sm:text-right">{status}</span>}
+            {status && <span className="pl-3.5 text-[#bdc8bd] sm:pl-0 sm:text-right">{status}</span>}
           </li>
         ))}
       </ol>
@@ -367,6 +367,7 @@ function ProjectWorkflow({ title, steps, featured }) {
 }
 
 function ProjectCard({
+  id,
   title,
   icon: Icon,
   status,
@@ -381,19 +382,19 @@ function ProjectCard({
   featured = false,
 }) {
   return (
-    <article className={`grid min-w-0 gap-5 rounded-2xl border bg-[#fbf9f5] p-4 transition-[border-color,box-shadow] hover:border-[#b3a496] hover:shadow-sm focus-within:border-[#ba8c79] sm:p-5 ${
-      featured ? "border-[#ba8c79] md:col-span-2 lg:col-span-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-7 lg:p-7" : "border-[#ded9ce] md:row-span-4 md:grid-rows-subgrid"
+    <article id={id} className={`grid min-w-0 scroll-mt-2 gap-5 rounded-xl border bg-[#141d16] p-4 transition-[border-color,box-shadow] hover:border-[#758c69] hover:shadow-sm focus-within:border-[#718e60] sm:p-5 ${
+      featured ? "featured-project border-[#617b54] md:col-span-2 lg:col-span-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-7 lg:p-7" : "border-[#354438] md:row-span-4 md:grid-rows-subgrid"
     }`}>
       <div className="min-w-0">
         <div className="mb-3 flex items-center justify-between gap-3">
-          <span className="grid size-9 place-items-center rounded-lg border border-[#e4d6c8] bg-[#f3e9df] text-[#984c34]">
+          <span className="grid size-9 place-items-center rounded-lg border border-[#405538] bg-[#243221] text-[#c9f66f]">
             <Icon size={17} aria-hidden="true" />
           </span>
           <ProjectStatusBadge status={status} />
         </div>
-        <h3 className={`font-serif tracking-tight text-[#292923] ${featured ? "text-3xl leading-tight sm:text-4xl" : "text-[1.75rem] leading-tight"}`}>{title}</h3>
-        <p className="mt-2 text-base font-medium leading-6 text-[#4c4a43]">{tagline}</p>
-        <p className="mt-3 text-base leading-relaxed text-[#524d45]">{description}</p>
+        <h3 className={`font-display tracking-tight text-[#edf1e8] ${featured ? "text-3xl leading-tight sm:text-4xl" : "text-[1.75rem] leading-tight"}`}>{title}</h3>
+        <p className="mt-2 text-base font-medium leading-6 text-[#d8e0d5]">{tagline}</p>
+        <p className="mt-3 text-base leading-relaxed text-[#bdc8bd]">{description}</p>
       </div>
 
       <ProjectWorkflow {...workflow} featured={featured} />
@@ -402,14 +403,14 @@ function ProjectCard({
         <div>
           <ul aria-label="Technology stack" className="flex flex-wrap gap-2">
             {technologies.map((technology) => (
-              <li key={technology} className="rounded-full border border-[#ded9ce] px-2.5 py-1 text-sm leading-5 text-[#59564d]">
+              <li key={technology} className="rounded-md border border-[#405538] bg-[#18221b] px-2.5 py-1 font-mono text-xs leading-5 text-[#d0ddce]">
                 {technology}
               </li>
             ))}
           </ul>
 
           {plannedTechnologies && (
-            <p className="mt-3 text-sm leading-6 text-[#59564d]"><strong>Planned integrations:</strong> {plannedTechnologies}</p>
+            <p className="mt-3 text-sm leading-6 text-[#bdc8bd]"><strong>Planned integrations:</strong> {plannedTechnologies}</p>
           )}
         </div>
         <ProjectActionButtons
@@ -462,7 +463,7 @@ function ProjectActionButtons({ title, liveDemoUrl, onViewProject, githubUrl }) 
 
 function ProjectModalActions({ liveDemoUrl, githubUrl }) {
   return (
-    <footer className="flex shrink-0 flex-wrap gap-2 border-t border-[#ded9ce] bg-[#f1eee6] px-4 py-3 sm:px-8">
+    <footer className="flex shrink-0 flex-wrap gap-2 border-t border-[#354438] bg-[#18221b] px-4 py-3 sm:px-8">
       {liveDemoUrl && (
         <a
           href={liveDemoUrl}
@@ -501,7 +502,7 @@ function ProjectModalShell({ onClose, status, title, subtitle, description, chil
   useModalA11y({ isOpen: true, onClose, panelRef });
 
   const statusDot =
-    status === "live" ? "bg-[#69675f]" : "bg-[#b66043]";
+    status === "live" ? "bg-[#a9b8ac]" : "bg-[#c9f66f]";
   const statusLabel = status === "live" ? "Live" : "In progress";
 
   return (
@@ -524,18 +525,18 @@ function ProjectModalShell({ onClose, status, title, subtitle, description, chil
           exit={{ opacity: 0, y: 20, scale: 0.97 }}
           transition={{ duration: reducedMotion ? 0 : 0.25 }}
           onClick={(event) => event.stopPropagation()}
-          className="flex max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-[#f1eee6] shadow-2xl sm:max-h-[calc(100dvh-3rem)] sm:rounded-3xl"
+          className="flex max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-[#18221b] shadow-2xl sm:max-h-[calc(100dvh-3rem)] sm:rounded-3xl"
         >
-          <header className="flex shrink-0 items-center justify-between gap-3 border-b border-[#ded9ce] px-4 py-2 sm:px-8">
+          <header className="flex shrink-0 items-center justify-between gap-3 border-b border-[#354438] px-4 py-2 sm:px-8">
             <div className="flex items-center gap-2">
               <span className={`h-2 w-2 rounded-full ${statusDot}`} aria-hidden="true" />
-              <span className="text-sm font-medium text-[#59564d]">{statusLabel}</span>
+              <span className="text-sm font-medium text-[#bdc8bd]">{statusLabel}</span>
             </div>
             <button
               type="button"
               onClick={onClose}
               aria-label="Close project details"
-              className="flex size-11 items-center justify-center rounded-lg border border-[#ded9ce] text-[#59564d] transition-colors hover:bg-[#e9e2d7] hover:text-[#292923]"
+              className="flex size-11 items-center justify-center rounded-lg border border-[#354438] text-[#bdc8bd] transition-colors hover:bg-[#202d22] hover:text-[#edf1e8]"
             >
               <X size={18} aria-hidden="true" />
             </button>
@@ -545,23 +546,23 @@ function ProjectModalShell({ onClose, status, title, subtitle, description, chil
             role="region"
             aria-label="Project details"
             tabIndex={0}
-            className="min-h-0 overflow-y-auto overscroll-contain px-4 pt-5 pb-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#984c34] sm:px-8 sm:pt-6"
+            className="min-h-0 overflow-y-auto overscroll-contain px-4 pt-5 pb-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[#c9f66f] sm:px-8 sm:pt-6"
           >
             <h2
               id="project-modal-title"
-              className="font-serif text-3xl font-normal tracking-[-0.04em] text-[#292923] sm:text-4xl"
+              className="font-display text-3xl font-normal tracking-[-0.04em] text-[#edf1e8] sm:text-4xl"
             >
               {title}
             </h2>
 
-            <p className="mt-2 text-base text-[#4c4a43]">{subtitle}</p>
+            <p className="mt-2 text-base text-[#d8e0d5]">{subtitle}</p>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#524d45]">{description}</p>
+            <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#bdc8bd]">{description}</p>
 
             {children}
 
             <figure className="mt-6">
-              <figcaption className="mb-2 text-xs font-medium text-[#69675f]">Illustrative interface preview</figcaption>
+              <figcaption className="mb-2 text-xs font-medium text-[#a9b8ac]">Illustrative interface preview</figcaption>
               <Preview />
             </figure>
           </div>
@@ -590,7 +591,7 @@ function QueueLessModal({ onClose }) {
       preview={QueueLessPreview}
     >
       <div className="mt-8">
-        <p className="text-xs uppercase tracking-[0.18em] text-[#59564d]">What it does</p>
+        <p className="text-xs uppercase tracking-[0.18em] text-[#bdc8bd]">What it does</p>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <FeatureItem
@@ -617,13 +618,13 @@ function QueueLessModal({ onClose }) {
       </div>
 
       <div className="mt-8">
-        <p className="text-xs uppercase tracking-[0.18em] text-[#59564d]">Technology</p>
+        <p className="text-xs uppercase tracking-[0.18em] text-[#bdc8bd]">Technology</p>
 
         <div className="flex flex-wrap gap-2">
           {["React", "TypeScript", "Node.js", "MySQL"].map((technology) => (
             <span
               key={technology}
-              className="rounded-full border border-[#ded9ce] px-3 py-1.5 text-sm text-[#69675f]"
+              className="rounded-full border border-[#354438] px-3 py-1.5 text-sm text-[#a9b8ac]"
             >
               {technology}
             </span>
@@ -646,7 +647,7 @@ function ApplyFlowModal({ onClose }) {
       preview={ApplyFlowPreview}
     >
       <div className="mt-8">
-        <p className="text-xs uppercase tracking-[0.18em] text-[#59564d]">
+        <p className="text-xs uppercase tracking-[0.18em] text-[#bdc8bd]">
           What I&apos;m building
         </p>
 
@@ -675,7 +676,7 @@ function ApplyFlowModal({ onClose }) {
       </div>
 
       <div className="mt-8">
-        <p className="text-xs uppercase tracking-[0.18em] text-[#59564d]">
+        <p className="text-xs uppercase tracking-[0.18em] text-[#bdc8bd]">
           Technology
         </p>
 
@@ -690,7 +691,7 @@ function ApplyFlowModal({ onClose }) {
           ].map((technology) => (
             <span
               key={technology}
-              className="rounded-full border border-[#ded9ce] px-3 py-1.5 text-sm text-[#69675f]"
+              className="rounded-full border border-[#354438] px-3 py-1.5 text-sm text-[#a9b8ac]"
             >
               {technology}
             </span>
@@ -714,7 +715,7 @@ function PantryModal({ onClose }) {
       preview={PantryPreview}
     >
       <div className="mt-8">
-        <p className="text-xs uppercase tracking-[0.18em] text-[#59564d]">
+        <p className="text-xs uppercase tracking-[0.18em] text-[#bdc8bd]">
           What it does
         </p>
 
@@ -743,7 +744,7 @@ function PantryModal({ onClose }) {
       </div>
 
       <div className="mt-8">
-        <p className="text-xs uppercase tracking-[0.18em] text-[#59564d]">
+        <p className="text-xs uppercase tracking-[0.18em] text-[#bdc8bd]">
           Technology
         </p>
 
@@ -751,7 +752,7 @@ function PantryModal({ onClose }) {
           {["React", "JavaScript", "Node.js", "MySQL"].map((technology) => (
             <span
               key={technology}
-              className="rounded-full border border-[#ded9ce] px-3 py-1.5 text-sm text-[#69675f]"
+              className="rounded-full border border-[#354438] px-3 py-1.5 text-sm text-[#a9b8ac]"
             >
               {technology}
             </span>
@@ -764,14 +765,14 @@ function PantryModal({ onClose }) {
 
 function FeatureItem({ icon: Icon, title, description }) {
   return (
-    <div className="rounded-xl border border-[#ded9ce] bg-[#ece8df] p-4">
-      <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#b66043]/20 bg-[#b66043]/5">
-        <Icon size={15} className="text-[#87442f]" />
+    <div className="rounded-xl border border-[#354438] bg-[#202b22] p-4">
+      <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#c9f66f]/20 bg-[#c9f66f]/5">
+        <Icon size={15} className="text-[#d5f781]" />
       </div>
 
-      <h4 className="mt-4 text-sm font-medium text-[#292923]">{title}</h4>
+      <h4 className="mt-4 text-sm font-medium text-[#edf1e8]">{title}</h4>
 
-      <p className="mt-1 text-sm leading-6 text-[#59564d]">{description}</p>
+      <p className="mt-1 text-sm leading-6 text-[#bdc8bd]">{description}</p>
     </div>
   );
 }
@@ -791,16 +792,17 @@ function Projects() {
       <section
         id="work"
         aria-labelledby="projects-heading"
-        className="relative bg-[#f7f5ef] px-5 pt-5 pb-8 sm:px-8 lg:pb-10"
+        className="relative border-y border-[#354438] bg-[#111914] px-5 py-9 sm:px-8 lg:py-13"
       >
         <div className="mx-auto max-w-6xl">
-          <span id="work-showcase" aria-hidden="true" className="block scroll-mt-16" />
-          <h2 id="projects-heading" className="mb-5 font-serif text-4xl tracking-[-0.04em] text-[#292923] sm:text-5xl">
+          <span id="work-showcase" aria-hidden="true" className="block" />
+          <h2 id="projects-heading" className="mb-5 font-display text-4xl font-semibold tracking-[-0.045em] text-[#edf1e8] sm:text-5xl">
             Projects
           </h2>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             <ProjectCard
               {...testAutomationProject}
+              id="project-test-automation"
               icon={Sparkles}
               featured
               workflow={{
@@ -814,6 +816,7 @@ function Projects() {
             />
 
             <ProjectCard
+              id="project-queueless"
               title="QueueLess"
               icon={Clock3}
               workflow={{ title: "Customer and business workflow", steps: [{ label: "Discover nearby services" }, { label: "Join a queue remotely" }, { label: "Track live position and wait time" }, { label: "Manage queue tokens" }] }}
@@ -858,9 +861,9 @@ function Projects() {
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 py-5 text-sm text-[#69675f]">
+          <div className="flex flex-wrap items-center justify-between gap-4 py-5 text-sm text-[#a9b8ac]">
             <span>Want to see how this portfolio is put together?</span>
-            <a href="https://github.com/premithach/updated_portfolio" target="_blank" rel="noreferrer" className="group inline-flex items-center gap-2 font-medium text-[#4c4a43] hover:text-[#984c34]">
+            <a href="https://github.com/premithach/updated_portfolio" target="_blank" rel="noreferrer" className="group inline-flex items-center gap-2 font-medium text-[#d8e0d5] hover:text-[#c9f66f]">
               <SiGithub size={15} /> Portfolio source <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </div>
@@ -874,7 +877,7 @@ function Projects() {
           preview={TestAutomationPreview}
           onClose={() => setShowTestAutomation(false)}
         >
-          <p className="mt-6 text-sm font-semibold text-[#292923]">Development and validation status</p>
+          <p className="mt-6 text-sm font-semibold text-[#edf1e8]">Development and validation status</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
             {testAutomationFeatures.map(({ title, icon, status, description }) => (
               <FeatureItem key={title} title={title} icon={icon} description={`${status}. ${description}`} />
