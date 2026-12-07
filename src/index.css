@@ -31,36 +31,39 @@
 }
 
 :root {
-  --tone-page: light-dark(#f6f8f3, #101612);
-  --tone-section: light-dark(#eaf0e7, #111914);
-  --tone-panel: light-dark(#ffffff, #141d16);
-  --tone-layer: light-dark(#f0f4ed, #18221b);
-  --tone-raised: light-dark(#f2f6e9, #1a281b);
-  --tone-well: light-dark(#e8eee5, #172019);
-  --tone-hover-surface: light-dark(#e4eedf, #253521);
-  --tone-tint: light-dark(#e1edd8, #27351c);
-  --tone-line: light-dark(#ced9cc, #354438);
-  --tone-line-strong: light-dark(#a8bea4, #536653);
-  --tone-line-feature: light-dark(#8ea98a, #718e60);
-  --tone-heading: light-dark(#1b281d, #edf1e8);
-  --tone-body-copy: light-dark(#3e5042, #bdc8bd);
-  --tone-detail-copy: light-dark(#344839, #d8e0d5);
-  --tone-subtle-copy: light-dark(#506253, #a9b8ac);
-  --tone-signal: light-dark(#416a22, #c9f66f);
-  --tone-action-fill: light-dark(#416a22, #c9f66f);
-  --tone-action-hover: light-dark(#315519, #e0ff96);
-  --tone-action-ink: light-dark(#ffffff, #172009);
-  --tone-hero-wash: light-dark(#e0edcf, #26391e);
-  --tone-featured-wash: light-dark(#e5f0d9, #273820);
-  --tone-contact-wash: light-dark(#dbeccf, #2d4224);
-  --tone-explorer-wash: light-dark(#e0edd3, #253521);
-  --tone-grid-tint: light-dark(#416a220c, #aac9940b);
-  --tone-selection-fill: light-dark(#d7ebc3, #435935);
-  --tone-thumb: light-dark(#aabd9f, #465649);
-  --tone-deep-shadow: light-dark(#567451, #050805);
+  --tone-page: light-dark(#f9f5e9, #171521);
+  --tone-section: light-dark(#eee7fa, #1d192b);
+  --tone-panel: light-dark(#fffdf5, #241e33);
+  --tone-layer: light-dark(#f5effc, #2b243d);
+  --tone-raised: light-dark(#f5f9d8, #2b3424);
+  --tone-well: light-dark(#f1e9fa, #211b30);
+  --tone-hover-surface: light-dark(#e8d9fa, #382c4e);
+  --tone-tint: light-dark(#eee4fc, #392e50);
+  --tone-line: light-dark(#c7b6d8, #56466b);
+  --tone-line-strong: light-dark(#8b719f, #856da0);
+  --tone-line-feature: light-dark(#805da8, #ab8cdd);
+  --tone-heading: light-dark(#211a32, #f7efff);
+  --tone-body-copy: light-dark(#463858, #dfd2ed);
+  --tone-detail-copy: light-dark(#3e2c52, #ebddfa);
+  --tone-subtle-copy: light-dark(#5b486b, #c7b5db);
+  --tone-signal: light-dark(#6631a1, #dbf986);
+  --tone-action-fill: light-dark(#d8b5ff, #dcfa88);
+  --tone-action-hover: light-dark(#e7ccff, #eafaab);
+  --tone-action-ink: light-dark(#241039, #201728);
+  --tone-hero-wash: light-dark(#e9dbff, #302044);
+  --tone-featured-wash: light-dark(#ebdafb, #362748);
+  --tone-contact-wash: light-dark(#e6edac, #334023);
+  --tone-explorer-wash: light-dark(#e3d3fb, #39294f);
+  --tone-grid-tint: light-dark(#6e3eaa21, #bda0e62c);
+  --tone-selection-fill: light-dark(#e4cafc, #51376d);
+  --tone-thumb: light-dark(#b2a1c7, #655177);
+  --tone-deep-shadow: light-dark(#433253, #08060d);
+
+  --comic-ink: light-dark(#302043, #ab8cdd);
+  --comic-shadow: light-dark(#302043, #08060d);
 
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Space Grotesk", Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", Inter, ui-sans-serif, system-ui, sans-serif;
   color: var(--tone-heading);
   background: var(--tone-page);
   font-synthesis: none;
@@ -94,14 +97,11 @@ select:focus-visible,
 }
 
 .portfolio-hero {
+  border-bottom: 2px solid var(--comic-ink);
   background:
-    radial-gradient(ellipse at 79% 23%, var(--tone-hero-wash) 0%, transparent 56%),
-    linear-gradient(var(--tone-grid-tint) 1px, transparent 1px),
-    linear-gradient(90deg, var(--tone-grid-tint) 1px, transparent 1px),
-    var(--tone-page);
-  background-size: auto, 40px 40px, 40px 40px, auto;
+    radial-gradient(circle, var(--tone-grid-tint) 1px, transparent 1.5px) 0 0 / 13px 13px,
+    linear-gradient(125deg, var(--tone-page) 28%, var(--tone-hero-wash));
 }
-
 
 .portfolio-action {
   @apply inline-flex min-h-11 items-center gap-2 text-sm leading-5 transition-colors;
@@ -132,4 +132,191 @@ select:focus-visible,
 
 .contact-surface {
   background-image: radial-gradient(ellipse at top right, var(--tone-contact-wash), transparent 70%);
+}
+
+
+.comic-panel {
+  border: 2px solid var(--comic-ink);
+  border-radius: 1rem 1.25rem 0.9rem 1.25rem;
+  box-shadow: 4px 5px 0 var(--comic-shadow);
+}
+
+.comic-card {
+  border: 2px solid var(--comic-ink);
+  box-shadow: 3px 4px 0 var(--comic-shadow);
+}
+
+.comic-card:where(:hover, :focus-within) {
+  border-color: var(--tone-line-feature);
+  box-shadow: 4px 5px 0 var(--comic-shadow);
+}
+
+.comic-heading {
+  width: fit-content;
+  font-weight: 800;
+  text-decoration-line: underline;
+  text-decoration-color: var(--tone-line-feature);
+  text-decoration-thickness: 0.12em;
+  text-underline-offset: 0.15em;
+}
+
+.comic-title {
+  text-shadow: 2px 3px 0 var(--tone-line-feature);
+}
+
+.comic-control {
+  border: 2px solid var(--comic-ink);
+  box-shadow: 2px 3px 0 var(--comic-shadow);
+}
+
+.comic-control:active {
+  box-shadow: 1px 1px 0 var(--comic-shadow);
+  transform: translate(1px, 2px);
+}
+
+.comic-bubble {
+  position: relative;
+  border: 2px solid var(--comic-ink);
+  background: var(--tone-panel);
+  box-shadow: 3px 3px 0 var(--comic-shadow);
+}
+
+.comic-bubble::after {
+  position: absolute;
+  top: 100%;
+  left: 1rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-right: 2px solid var(--comic-ink);
+  border-bottom: 2px solid var(--comic-ink);
+  background: var(--tone-panel);
+  content: "";
+  transform: translateY(-45%) skewY(16deg) rotate(37deg);
+}
+
+.comic-nav {
+  border-bottom: 2px solid var(--comic-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comic-control:active { transform: none; }
+}
+
+:root[data-style="pixel"] {
+  --tone-page: light-dark(#f5f9ff, #111629);
+  --tone-section: light-dark(#e9f3ff, #161d35);
+  --tone-panel: light-dark(#ffffff, #1e2845);
+  --tone-layer: light-dark(#eff6ff, #263352);
+  --tone-raised: light-dark(#ffefdf, #392c3b);
+  --tone-well: light-dark(#eaf3ff, #1a2340);
+  --tone-hover-surface: light-dark(#d8edff, #304568);
+  --tone-tint: light-dark(#d9eeff, #293e63);
+  --tone-line: light-dark(#b8cce8, #52678e);
+  --tone-line-strong: light-dark(#6b8ebd, #849ac5);
+  --tone-line-feature: light-dark(#4874b1, #8ebcff);
+  --tone-heading: light-dark(#172949, #f4f7ff);
+  --tone-body-copy: light-dark(#354d70, #d2def6);
+  --tone-detail-copy: light-dark(#263f66, #dfebff);
+  --tone-subtle-copy: light-dark(#405a80, #baccf3);
+  --tone-signal: light-dark(#225899, #a9d9ff);
+  --tone-action-fill: light-dark(#ffd0b3, #ffbd9a);
+  --tone-action-hover: light-dark(#ffddc9, #ffd4bb);
+  --tone-action-ink: #301e36;
+  --tone-hero-wash: light-dark(#dceeff, #243556);
+  --tone-featured-wash: light-dark(#dceeff, #293d63);
+  --tone-contact-wash: light-dark(#ffdfc7, #4b3546);
+  --tone-explorer-wash: light-dark(#d9edff, #293e63);
+  --tone-grid-tint: light-dark(#244c8924, #a9d9ff26);
+  --tone-selection-fill: light-dark(#d8eaff, #3a527e);
+  --tone-thumb: light-dark(#9db8dc, #627aa5);
+  --comic-ink: light-dark(#214675, #9fc7ff);
+  --comic-shadow: light-dark(#214675, #080e23);
+  --font-display: ui-monospace, "Cascadia Code", "Courier New", monospace;
+}
+
+[data-style="pixel"] .portfolio-hero {
+  background:
+    linear-gradient(var(--tone-grid-tint) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tone-grid-tint) 1px, transparent 1px),
+    linear-gradient(130deg, var(--tone-page), var(--tone-hero-wash));
+  background-size: 22px 22px, 22px 22px, auto;
+}
+
+[data-style="pixel"] .comic-panel,
+[data-style="pixel"] .comic-card,
+[data-style="pixel"] .comic-control,
+[data-style="pixel"] .comic-bubble {
+  border-radius: 0.2rem;
+}
+
+[data-style="pixel"] .comic-title {
+  letter-spacing: -0.085em;
+  text-shadow: 3px 3px 0 var(--tone-line-feature);
+}
+
+[data-style="pixel"] .comic-heading {
+  text-decoration-style: dashed;
+}
+
+[data-style="pixel"] .work-explorer {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 9px,
+    var(--tone-grid-tint) 9px 10px
+  );
+}
+
+:root[data-style="storybook"] {
+  --tone-page: light-dark(#faf4e4, #142320);
+  --tone-section: light-dark(#f2ebd8, #192a25);
+  --tone-panel: light-dark(#fffaf0, #20342d);
+  --tone-layer: light-dark(#f8efd9, #293e35);
+  --tone-raised: light-dark(#f7e7b9, #43362a);
+  --tone-well: light-dark(#f3ebd7, #1c2f28);
+  --tone-hover-surface: light-dark(#efe2bb, #354b3e);
+  --tone-tint: light-dark(#e6ebd7, #354a3e);
+  --tone-line: light-dark(#ccbd9c, #617866);
+  --tone-line-strong: light-dark(#958364, #94a98d);
+  --tone-line-feature: light-dark(#8c733f, #d2b777);
+  --tone-heading: light-dark(#28382d, #fff4da);
+  --tone-body-copy: light-dark(#4d5140, #e3dec9);
+  --tone-detail-copy: light-dark(#3e4a39, #eee4cc);
+  --tone-subtle-copy: light-dark(#5d5b48, #d3cbb5);
+  --tone-signal: light-dark(#456142, #bddd9b);
+  --tone-action-fill: light-dark(#f2cf7a, #e6bf71);
+  --tone-action-hover: light-dark(#f7dda3, #f4d89e);
+  --tone-action-ink: #342715;
+  --tone-hero-wash: light-dark(#f2e1b1, #354b39);
+  --tone-featured-wash: light-dark(#e8edd9, #354c3c);
+  --tone-contact-wash: light-dark(#f4e2ac, #524330);
+  --tone-explorer-wash: light-dark(#eee4c9, #384b3b);
+  --tone-grid-tint: light-dark(#72582513, #dccb9621);
+  --tone-selection-fill: light-dark(#eed08a, #505d3e);
+  --tone-thumb: light-dark(#b9a682, #6c816e);
+  --comic-ink: light-dark(#52694c, #a8bd99);
+  --comic-shadow: light-dark(#8a795f, #091610);
+  --font-display: Georgia, "Times New Roman", serif;
+}
+
+[data-style="storybook"] .portfolio-hero {
+  background:
+    radial-gradient(ellipse at 80% 14%, var(--tone-hero-wash), transparent 65%),
+    repeating-linear-gradient(14deg, transparent 0 13px, var(--tone-grid-tint) 13px 14px),
+    var(--tone-page);
+}
+
+[data-style="storybook"] .comic-panel,
+[data-style="storybook"] .comic-card {
+  border-radius: 1.5rem 1rem 1.4rem 1.1rem;
+  box-shadow: 3px 4px 0 var(--comic-shadow);
+}
+
+[data-style="storybook"] .comic-title {
+  letter-spacing: -0.045em;
+  text-shadow: none;
+}
+
+[data-style="storybook"] .comic-heading {
+  text-decoration-style: wavy;
+  text-decoration-thickness: 0.06em;
 }

@@ -7,12 +7,12 @@ const achievements = [
 
 function Stats() {
   return (
-    <section id="achievements" aria-labelledby="achievements-heading" className="rounded-2xl border border-line bg-panel p-5 sm:p-7">
+    <section id="achievements" aria-labelledby="achievements-heading" className="comic-panel bg-panel p-5 sm:p-7">
       <div className="min-w-0">
-        <h2 id="achievements-heading" className="mb-5 font-display text-3xl font-semibold tracking-[-0.04em] text-heading sm:text-4xl">Engineering achievements</h2>
+        <h2 id="achievements-heading" className="comic-heading mb-5 font-display text-3xl font-semibold tracking-[-0.04em] text-heading sm:text-4xl">Engineering achievements</h2>
         <ul className="grid gap-3 min-[450px]:grid-cols-2">
           {achievements.map(({ value, label }) => (
-            <li key={value} className="@container min-w-0 rounded-xl border border-line bg-raised p-4">
+            <li key={value} className="@container comic-card min-w-0 rounded-xl bg-raised p-4">
               <p className={`wrap-anywhere font-display font-semibold leading-tight tracking-tight text-signal ${value === "Playwright" ? "text-[clamp(1rem,13cqi,1.75rem)]" : "text-[clamp(1.25rem,17cqi,2.3rem)]"}`}>{value}</p>
               <p className="mt-3 text-sm leading-relaxed text-body-copy">{label}</p>
             </li>

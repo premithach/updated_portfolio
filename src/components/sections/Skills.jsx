@@ -10,8 +10,8 @@ const groups = [
 
 function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-heading" className="min-w-0 rounded-2xl border border-line bg-panel p-5 sm:p-7">
-      <h2 id="skills-heading" className="font-display text-3xl font-semibold tracking-[-0.04em] text-heading sm:text-4xl">Technical skills</h2>
+    <section id="skills" aria-labelledby="skills-heading" className="min-w-0 comic-panel bg-panel p-5 sm:p-7">
+      <h2 id="skills-heading" className="comic-heading font-display text-3xl font-semibold tracking-[-0.04em] text-heading sm:text-4xl">Technical skills</h2>
       <dl className="@container mt-3 divide-y divide-line">
         {groups.map(({ title, icon: Icon, skills }) => (
           <div key={title} className="grid min-w-0 gap-2.5 py-3.5 last:pb-0 @[31rem]:grid-cols-[9rem_minmax(0,1fr)] @[31rem]:gap-4">
@@ -22,7 +22,7 @@ function Skills() {
             <dd className="min-w-0">
               <ul className="flex flex-wrap gap-1.5">
                 {skills.map((skill) => (
-                  <li key={skill} className="max-w-full wrap-anywhere rounded-md border border-line bg-layer px-2 py-0.5 text-sm leading-6 text-body-copy">
+                  <li key={skill} className="max-w-full wrap-anywhere rounded-md border border-line-strong bg-layer px-2 py-0.5 text-sm leading-6 text-body-copy">
                     {skill}
                   </li>
                 ))}

@@ -86,7 +86,7 @@ function Navbar() {
 
   return (
     <header
-      className="fixed left-0 top-0 z-50 w-full border-b border-line/80 bg-page/90 px-4 py-3 backdrop-blur-md sm:px-8"
+      className="comic-nav fixed left-0 top-0 z-50 w-full border-b border-line/80 bg-page/90 px-4 py-3 backdrop-blur-md sm:px-8"
       onKeyDown={(event) => {
         if (event.key === "Escape" && isOpen) {
           closeMenu();
@@ -99,7 +99,7 @@ function Navbar() {
         <a
           href="/"
           onClick={closeMenu}
-          className="font-display text-lg font-bold tracking-[-0.04em] text-heading"
+          className="font-display text-xl font-bold tracking-[-0.04em] text-heading"
         >
           Premitha<span className="text-signal">.</span>
         </a>

@@ -274,9 +274,9 @@ function PipelineRow({ company, companyName, stage }) {
 }
 
 const projectPrimaryAction =
-  "portfolio-action group/link rounded-full bg-action-fill px-3.5 font-semibold text-action-ink transition-colors hover:bg-action-hover";
+  "portfolio-action comic-control group/link rounded-full bg-action-fill px-3.5 font-semibold text-action-ink transition-colors hover:bg-action-hover";
 const projectSecondaryAction =
-  "portfolio-action rounded-xl border border-line px-3.5 font-semibold text-heading transition-colors hover:border-signal/30 hover:bg-signal/5";
+  "portfolio-action comic-control rounded-xl border border-line px-3.5 font-semibold text-heading transition-colors hover:border-signal/30 hover:bg-signal/5";
 
 function ProjectStatusBadge({ status }) {
   if (status === "live") {
@@ -386,7 +386,7 @@ function WorkflowSteps({ steps }) {
 
 function ProjectWorkflow({ title, steps, lanes, featured }) {
   return (
-    <figure className={`min-w-0 overflow-hidden rounded-xl border border-line bg-well ${featured ? "self-start lg:col-start-2 lg:row-span-2 lg:row-start-1" : "self-stretch"}`}>
+    <figure className={`min-w-0 overflow-hidden rounded-xl border-2 border-line-strong bg-well ${featured ? "self-start lg:col-start-2 lg:row-span-2 lg:row-start-1" : "self-stretch"}`}>
       <figcaption className="border-b border-line bg-hover-surface px-4 py-3 text-sm font-semibold leading-5 text-detail-copy">{title}</figcaption>
       {lanes ? (
         <div className="grid gap-3 p-3 min-[430px]:grid-cols-2 sm:p-4">
@@ -420,7 +420,7 @@ function ProjectCard({
   featured = false,
 }) {
   return (
-    <article id={id} className={`grid min-w-0 scroll-mt-2 gap-5 rounded-xl border bg-panel p-4 transition-[border-color,box-shadow] hover:border-line-feature hover:shadow-sm focus-within:border-line-feature sm:p-5 ${
+    <article id={id} className={`comic-card grid min-w-0 scroll-mt-2 gap-5 rounded-xl bg-panel p-4 transition-[border-color,box-shadow] sm:p-5 ${
       featured ? "featured-project border-line-feature md:col-span-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-7 lg:p-7" : "border-line md:row-span-4 md:grid-rows-subgrid"
     }`}>
       <div className="min-w-0">
@@ -563,7 +563,7 @@ function ProjectModalShell({ onClose, status, title, subtitle, description, chil
           exit={{ opacity: 0, y: 20, scale: 0.97 }}
           transition={{ duration: reducedMotion ? 0 : 0.25 }}
           onClick={(event) => event.stopPropagation()}
-          className="flex max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl bg-layer shadow-2xl sm:max-h-[calc(100dvh-3rem)] sm:rounded-3xl"
+          className="flex max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl flex-col comic-panel overflow-hidden bg-layer sm:max-h-[calc(100dvh-3rem)] sm:rounded-3xl"
         >
           <header className="flex shrink-0 items-center justify-between gap-3 border-b border-line px-4 py-2 sm:px-8">
             <div className="flex items-center gap-2">
@@ -624,7 +624,7 @@ function QueueLessModal({ onClose }) {
       subtitle={queueLessProject.tagline}
       preview={QueueLessPreview}
     >
-      <section className="mt-6 rounded-xl border border-line bg-well p-4" aria-labelledby="queueless-engineering-heading">
+      <section className="mt-6 rounded-xl border-2 border-line-strong bg-well p-4" aria-labelledby="queueless-engineering-heading">
         <h3 id="queueless-engineering-heading" className="text-base font-semibold text-heading">How queue position stays current</h3>
         <p className="mt-2 text-sm leading-6 text-body-copy">
           The React screen refreshes token status through the REST API every 10 seconds while the customer is waiting or being served. On each request, the backend counts earlier tokens that are still active and multiplies that count by the service&apos;s average duration to estimate the wait. When an earlier token is completed, the next refresh reflects the updated count and estimate.
@@ -827,7 +827,7 @@ function Projects() {
       >
         <div className="mx-auto max-w-6xl">
           <span id="work-showcase" aria-hidden="true" className="block" />
-          <h2 id="projects-heading" className="mb-5 font-display text-4xl font-semibold tracking-[-0.045em] text-heading sm:text-5xl">
+          <h2 id="projects-heading" className="comic-heading mb-5 font-display text-4xl font-semibold tracking-[-0.045em] text-heading sm:text-5xl">
             Projects
           </h2>
           <div className="grid gap-5 md:grid-cols-2">

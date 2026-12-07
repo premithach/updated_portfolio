@@ -66,10 +66,10 @@ function WorkExplorer() {
   }
 
   return (
-    <aside aria-labelledby="explorer-heading" className="work-explorer isolate min-w-0 rounded-[1.75rem] border border-line bg-layer p-3 text-heading shadow-[0_22px_55px_-30px_var(--tone-deep-shadow)] sm:p-5">
+    <aside aria-labelledby="explorer-heading" className="work-explorer comic-panel isolate min-w-0 bg-layer p-3 text-heading sm:p-5">
       <div className="relative mb-4 flex items-center gap-2 px-1 pt-1">
         <span className="size-2 rounded-full bg-action-fill" aria-hidden="true" />
-        <h2 id="explorer-heading" className="text-sm font-semibold">Explore my work</h2>
+        <h2 id="explorer-heading" className="font-display text-lg font-bold">Explore my work</h2>
       </div>
 
       <div role="tablist" aria-labelledby="explorer-heading" className="relative grid grid-cols-3 gap-1 rounded-xl border border-line-strong bg-well p-1">

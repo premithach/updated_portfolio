@@ -21,9 +21,9 @@ const roles = [
 
 function Experience() {
   return (
-    <section id="experience" aria-labelledby="experience-heading" className="rounded-2xl border border-line bg-panel p-5 sm:p-7">
+    <section id="experience" aria-labelledby="experience-heading" className="comic-panel bg-panel p-5 sm:p-7">
       <div className="min-w-0">
-        <h2 id="experience-heading" className="mb-6 font-display text-3xl font-semibold tracking-[-0.04em] text-heading sm:text-4xl">Experience</h2>
+        <h2 id="experience-heading" className="comic-heading mb-6 font-display text-3xl font-semibold tracking-[-0.04em] text-heading sm:text-4xl">Experience</h2>
         <div className="grid gap-5">
           <div>
             <h3 className="font-display text-xl font-semibold text-heading">Peoplebox.ai</h3>

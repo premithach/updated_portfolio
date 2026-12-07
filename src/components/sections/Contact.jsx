@@ -17,18 +17,18 @@ function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-heading" className="px-5 pt-9 pb-5 sm:px-8 lg:pt-14">
       <div className="mx-auto max-w-6xl">
-        <div className="contact-surface grid gap-6 rounded-2xl border border-line-strong bg-raised p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:p-10">
+        <div className="contact-surface comic-panel grid gap-6 bg-raised p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:p-10">
           <div>
-            <h2 id="contact-heading" className="font-display text-4xl font-semibold tracking-tight text-heading sm:text-5xl">Get in touch</h2>
+            <h2 id="contact-heading" className="comic-heading font-display text-4xl font-semibold tracking-tight text-heading sm:text-5xl">Get in touch</h2>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-body-copy">I’m available to start immediately. Email me about software engineering roles or project inquiries.</p>
           </div>
           <div className="min-w-0">
             <div className="flex flex-wrap gap-2">
-              <a href={`mailto:${profiles.email}`} className="portfolio-action max-w-full rounded-lg bg-action-fill px-4 font-semibold text-action-ink hover:bg-action-hover">
+              <a href={`mailto:${profiles.email}`} className="portfolio-action comic-control max-w-full rounded-lg bg-action-fill px-4 font-semibold text-action-ink hover:bg-action-hover">
                 <span className="min-w-0 wrap-anywhere">{profiles.email}</span>
                 <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
               </a>
-              <button type="button" onClick={copyEmail} className="portfolio-action rounded-lg border border-line-strong bg-well px-4 font-semibold text-heading hover:bg-explorer-wash">
+              <button type="button" onClick={copyEmail} className="portfolio-action comic-control rounded-lg border border-line-strong bg-well px-4 font-semibold text-heading hover:bg-explorer-wash">
                 {copyState === "Email address copied." ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
                 Copy email
               </button>

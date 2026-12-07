@@ -17,6 +17,10 @@
         if (savedTheme === "light" || savedTheme === "dark") {
           document.documentElement.dataset.theme = savedTheme;
         }
+        const savedStyle = localStorage.getItem("portfolio-style");
+        if (savedStyle === "pixel" || savedStyle === "storybook") {
+          document.documentElement.dataset.style = savedStyle;
+        }
       } catch {
         // The system preference still works when browser storage is unavailable.
       }
@@ -44,7 +48,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bricolage+Grotesque:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <script type="application/ld+json" id="person-schema">__JSON_LD__</script>
