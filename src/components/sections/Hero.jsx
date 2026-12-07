@@ -7,6 +7,7 @@ const cartoonStyles = [
   { value: "comic", label: "Comic", artwork: "/portfolio-mascots.webp" },
   { value: "pixel", label: "Pixel Arcade", artwork: "/portfolio-mascots-pixel.webp" },
   { value: "storybook", label: "Storybook", artwork: "/portfolio-mascots-storybook.webp" },
+  { value: "sticker-club", label: "Sticker Club", artwork: "/portfolio-mascots-sticker-club.webp" },
 ];
 
 function Hero() {
@@ -72,7 +73,7 @@ function Hero() {
         <div className="min-w-0">
           <fieldset className="mb-2 flex min-w-0 justify-center">
             <legend className="mx-auto mb-1 px-2 text-center text-sm font-semibold text-heading">Cartoon style</legend>
-            <div className="comic-control flex flex-wrap justify-center gap-1 rounded-lg bg-panel p-1">
+            <div className="comic-control grid grid-cols-2 gap-1 rounded-lg bg-panel p-1 sm:flex sm:flex-wrap sm:justify-center">
               {cartoonStyles.map(({ value, label }) => (
                 <label key={value} className="relative cursor-pointer">
                   <input
@@ -83,7 +84,7 @@ function Hero() {
                     onChange={changeCartoonStyle}
                     className="peer sr-only"
                   />
-                  <span className="flex min-h-9 items-center rounded-md px-3 text-sm font-semibold text-heading hover:bg-hover-surface peer-checked:bg-action-fill peer-checked:text-action-ink peer-checked:hover:bg-action-fill peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal">
+                  <span className="flex min-h-9 items-center justify-center rounded-md px-3 text-sm font-semibold text-heading hover:bg-hover-surface peer-checked:bg-action-fill peer-checked:text-action-ink peer-checked:hover:bg-action-fill peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal">
                     {label}
                   </span>
                 </label>

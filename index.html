@@ -18,7 +18,7 @@
           document.documentElement.dataset.theme = savedTheme;
         }
         const savedStyle = localStorage.getItem("portfolio-style");
-        if (savedStyle === "pixel" || savedStyle === "storybook") {
+        if (["pixel", "storybook", "sticker-club"].includes(savedStyle)) {
           document.documentElement.dataset.style = savedStyle;
         }
       } catch {

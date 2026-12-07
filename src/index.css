@@ -320,3 +320,94 @@ select:focus-visible,
   text-decoration-style: wavy;
   text-decoration-thickness: 0.06em;
 }
+
+:root[data-style="sticker-club"] {
+  --tone-page: light-dark(#fff4f4, #241921);
+  --tone-section: light-dark(#fae8ee, #2d1d28);
+  --tone-panel: light-dark(#fff9f6, #372333);
+  --tone-layer: light-dark(#faedf2, #402b3c);
+  --tone-raised: light-dark(#ffe7da, #493135);
+  --tone-well: light-dark(#f9e8f0, #302232);
+  --tone-hover-surface: light-dark(#f5dce9, #50334c);
+  --tone-tint: light-dark(#f6e0ee, #50344a);
+  --tone-line: light-dark(#dfbbce, #79536f);
+  --tone-line-strong: light-dark(#ac7493, #ae819e);
+  --tone-line-feature: light-dark(#9f547c, #e09abd);
+  --tone-heading: light-dark(#49253c, #fff3fa);
+  --tone-body-copy: light-dark(#634258, #eed8e7);
+  --tone-detail-copy: light-dark(#59334d, #f4ddec);
+  --tone-subtle-copy: light-dark(#704c64, #dfbcd4);
+  --tone-signal: light-dark(#8e3e69, #ffb8d6);
+  --tone-action-fill: light-dark(#f4bfd7, #f6aacc);
+  --tone-action-hover: light-dark(#f9d4e3, #ffc7df);
+  --tone-action-ink: #442137;
+  --tone-hero-wash: light-dark(#f9dfeb, #482e46);
+  --tone-featured-wash: light-dark(#f9dfe9, #503149);
+  --tone-contact-wash: light-dark(#ffdfcf, #583742);
+  --tone-explorer-wash: light-dark(#f6ddeb, #513750);
+  --tone-grid-tint: light-dark(#a35d861a, #ffb0d127);
+  --tone-selection-fill: light-dark(#f6cee0, #67445d);
+  --tone-thumb: light-dark(#c682a5, #916581);
+  --comic-ink: light-dark(#743c5f, #df9dbf);
+  --comic-shadow: light-dark(#bf769b, #140a15);
+}
+
+[data-style="sticker-club"] .portfolio-hero {
+  background:
+    radial-gradient(circle, var(--tone-grid-tint) 1px, transparent 1.5px) 0 0 / 16px 16px,
+    linear-gradient(135deg, var(--tone-page) 22%, var(--tone-hero-wash));
+}
+
+[data-style="sticker-club"] .comic-card,
+[data-style="sticker-club"] .comic-panel {
+  border-radius: 1.5rem;
+}
+
+[data-style="sticker-club"] .comic-heading {
+  text-decoration-style: wavy;
+  text-decoration-thickness: 0.08em;
+}
+
+[data-style="pixel"] .project-stickers,
+[data-style="storybook"] .project-stickers {
+  display: none;
+}
+
+[data-style="sticker-club"] .comic-heading {
+  position: relative;
+}
+
+[data-style="sticker-club"] .comic-heading::before {
+  position: absolute;
+  top: -0.2em;
+  left: -0.45em;
+  width: 0.4em;
+  height: 0.4em;
+  background-color: var(--tone-signal);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  content: "";
+  pointer-events: none;
+}
+
+[data-style="sticker-club"] .featured-project,
+[data-style="sticker-club"] .contact-surface {
+  background-image:
+    radial-gradient(circle, var(--tone-grid-tint) 1.2px, transparent 1.8px),
+    linear-gradient(130deg, var(--tone-featured-wash), var(--tone-panel) 63%);
+  background-size: 19px 19px, auto;
+}
+
+[data-style="sticker-club"] .project-stickers {
+  transform: rotate(5deg);
+}
+
+[data-style="sticker-club"] .comic-control {
+  border-radius: 0.95rem 0.8rem 0.9rem 0.7rem;
+}
+
+[data-style="sticker-club"] .work-explorer {
+  background-image:
+    radial-gradient(circle, var(--tone-grid-tint) 1px, transparent 1.5px),
+    linear-gradient(145deg, var(--tone-explorer-wash), var(--tone-layer) 68%);
+  background-size: 12px 12px, auto;
+}

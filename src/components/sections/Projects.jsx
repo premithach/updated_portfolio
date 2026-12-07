@@ -827,9 +827,20 @@ function Projects() {
       >
         <div className="mx-auto max-w-6xl">
           <span id="work-showcase" aria-hidden="true" className="block" />
-          <h2 id="projects-heading" className="comic-heading mb-5 font-display text-4xl font-semibold tracking-[-0.045em] text-heading sm:text-5xl">
-            Projects
-          </h2>
+          <div className="mb-5 flex min-w-0 items-center justify-between gap-3">
+            <h2 id="projects-heading" className="comic-heading font-display text-4xl font-semibold tracking-[-0.045em] text-heading sm:text-5xl">
+              Projects
+            </h2>
+            <img
+              src="/project-stickers.webp"
+              alt=""
+              width="384"
+              height="256"
+              loading="lazy"
+              decoding="async"
+              className="project-stickers h-auto w-24 shrink-0 sm:w-32"
+            />
+          </div>
           <div className="grid gap-5 md:grid-cols-2">
             <ProjectCard
               {...testAutomationProject}
